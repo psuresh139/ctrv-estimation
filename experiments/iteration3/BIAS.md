@@ -1,0 +1,17 @@
+# What a speed offset can tell us
+
+The [previous synthetic study](../../results/iteration2/summary.csv) found 0.556 m mean outage position RMSE with clean robust wheel fusion and 2.261 m with a persistent +0.4 m/s offset. In the four archived clean traces, longitudinal speed uncertainty immediately before GPS loss was 0.62–0.92 m/s. Comparing the four clean and four biased robust traces, the mean wheel innovation over each outage changed by less than 0.01 m/s in every pair. The initial speed correction absorbed much of the offset. Tuning the outlier gate alone is unlikely to recover it.
+
+## Measurement model
+
+Use one tracker per continuous outage. The wheel reads body speed plus an unknown additive offset and independent noise of standard deviation 0.20 m/s. An instantaneous measurement identifies their sum. Absolute offset inference from the wheel alone depends on the upstream prior and on subsequent vehicle dynamics. The bias starts at zero mean with 0.30 m/s standard deviation and follows a random walk with 0.025 m/s standard deviation per 0.1 s tick. These are exploratory prior choices. The process noise allows later changes, but a sudden step can take time to track.
+
+`Bias.update(x,p,z)` performs a joint speed-plus-bias correction. `AnchoredBias.update(x,p,z,anchor)` first applies the independent same-time ground-speed reading if available, with standard deviation 0.15 m/s. With an anchor, the difference between the two measurements directly informs offset regardless of speed. The serial joint update accounts for their shared speed and uses each sample once. Both channels have the previous 3–5 standard deviation taper and Joseph covariance update. The reported innovation, NIS and weight apply to the wheel after any anchor. No fault label, planned onset, command perturbation or truth enters either estimator.
+
+The upstream UKF still propagates eight states. Between readings, retain speed-bias covariance c under a unit speed persistence approximation. Reconstruct other cross covariances as P[:,2] c / P[2,2], bounding |c| below the square root of the product of speed and bias variances to maintain positive semidefiniteness. The returned eight-state covariance is the joint posterior marginal. This projection discards correlations that do not pass through speed. It can misstate position uncertainty, especially during turns and long outages. Check coverage empirically. A full nine-state prediction would propagate these correlations through the dynamics.
+
+## Evaluation
+
+Compare the wheel-only tracker to round-two robust fusion. Separately compare the anchored tracker to `fuse_anchor` followed by ordinary robust wheel fusion on matched observations. Compare clean, positive and negative persistent offsets, delayed steps and slip bursts. Report signed terminal bias error, bias RMSE after onset, speed interval coverage, outage position RMSE, slip rejections, reacquisition and physical failures. Check that anchor and wheel noise match across paired runs after subtracting their respective true speeds and offsets offline. Added-sensor gains depend on independent, unbiased ground speed. Shared slip or common calibration errors break that assumption.
+
+Six local measurement tests passed with `python experiments/iteration3/test_bias.py`. They include equivalence to simultaneous Gaussian conditioning, an ambiguous wheel-only reading, a late negative step, slip rejection preserving the anchor, contraction of the incoming covariance and invalid readings. Desktop experiments assess trajectory behavior.
