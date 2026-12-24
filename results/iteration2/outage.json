@@ -1,0 +1,136 @@
+{
+  "commit": "8eabe6a05140e2ba4695bc9c3067938129e96c0d",
+  "seed": 5604,
+  "seconds": 18.0,
+  "grid": 1e-09,
+  "atol": 1e-05,
+  "rtol": 1e-05,
+  "scores": {
+    "reference": {
+      "outage_pos_rmse_m": 0.3273989745358787,
+      "first_fix_s": 0.0,
+      "stable_s": 0.0,
+      "physical_pct": 0.0,
+      "cross_track_rmse_m": 0.8945009310843419,
+      "solver_fallback_pct": 0.0,
+      "rejected": [
+        30,
+        31,
+        32,
+        33,
+        34
+      ]
+    },
+    "rounded_cpu": {
+      "outage_pos_rmse_m": 0.3245516578860907,
+      "first_fix_s": 0.0,
+      "stable_s": 0.0,
+      "physical_pct": 0.0,
+      "cross_track_rmse_m": 0.9142608784218278,
+      "solver_fallback_pct": 0.0,
+      "rejected": [
+        30,
+        31,
+        32,
+        33,
+        34
+      ]
+    },
+    "rounded_gpu": {
+      "outage_pos_rmse_m": 0.3245516578860907,
+      "first_fix_s": 0.0,
+      "stable_s": 0.0,
+      "physical_pct": 0.0,
+      "cross_track_rmse_m": 0.9142608784218278,
+      "solver_fallback_pct": 0.0,
+      "rejected": [
+        30,
+        31,
+        32,
+        33,
+        34
+      ]
+    }
+  },
+  "gpu_vs_cpu": {
+    "diff": {
+      "commands": {
+        "max_abs": 0.0,
+        "outside": 0,
+        "first_step": null
+      },
+      "true_states": {
+        "max_abs": 0.0,
+        "outside": 0,
+        "first_step": null
+      },
+      "estimated_states": {
+        "max_abs": 0.0,
+        "outside": 0,
+        "first_step": null
+      },
+      "covariances": {
+        "max_abs": 0.0,
+        "outside": 0,
+        "first_step": null
+      }
+    },
+    "gate_mismatches": 0,
+    "fallback_mismatches": 0,
+    "passed": true
+  },
+  "cpu_vs_reference": {
+    "diff": {
+      "commands": {
+        "max_abs": 2.3299292977829316,
+        "outside": 333,
+        "first_step": 3
+      },
+      "true_states": {
+        "max_abs": 0.6389151471326389,
+        "outside": 1391,
+        "first_step": 4
+      },
+      "estimated_states": {
+        "max_abs": 0.5141700078970073,
+        "outside": 1377,
+        "first_step": 4
+      },
+      "covariances": {
+        "max_abs": 0.28775275599697503,
+        "outside": 4882,
+        "first_step": 4
+      }
+    },
+    "gate_mismatches": 0,
+    "fallback_mismatches": 0,
+    "passed": false
+  },
+  "gpu_vs_reference": {
+    "diff": {
+      "commands": {
+        "max_abs": 2.3299292977829316,
+        "outside": 333,
+        "first_step": 3
+      },
+      "true_states": {
+        "max_abs": 0.6389151471326389,
+        "outside": 1391,
+        "first_step": 4
+      },
+      "estimated_states": {
+        "max_abs": 0.5141700078970073,
+        "outside": 1377,
+        "first_step": 4
+      },
+      "covariances": {
+        "max_abs": 0.28775275599697503,
+        "outside": 4882,
+        "first_step": 4
+      }
+    },
+    "gate_mismatches": 0,
+    "fallback_mismatches": 0,
+    "passed": false
+  }
+}

@@ -72,7 +72,7 @@ for v, name, col in [("legacy", "Original", orange), ("stall", "Restart only", t
         b.plot(r["times"], r["true_states"][:, 2], color=col, lw=2, label=name)
 b.set_xlim(51, 65)
 b.set_ylim(-0.3, 10)
-b.axvline(54.3, color=gray, ls="--", lw=1)
+b.axvline(54.3, ymax=.81, color=gray, ls="--", lw=1)
 b.text(54.6, 6.6, "First override", color=gray)
 setup(
     b, "02   Stationary braking  ·  forward speed (m/s)", "Time (s)   /   replay 5401"
@@ -115,7 +115,7 @@ d.set_ylim(-5.4, 5.3)
 d.text(10, -4.85, "GPS missing", color=gray, ha="center")
 setup(
     d,
-    "04   Controller comparison  ·  acceleration demand (m/s²)",
+    "04   Feedback  ·  acceleration demand (m/s²)",
     "Time (s)   /   slip burst 5604",
 )
 fig.savefig(out, dpi=165)
