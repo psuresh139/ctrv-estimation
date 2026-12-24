@@ -1,0 +1,120 @@
+#!/usr/bin/env bash
+# Mac to ComputeLab. The existing SSH alias logs into Windows, so Git runs via WSL.
+set -euo pipefail
+cd "$(dirname "$0")"
+repo=computelab:/home/sures/computelab/ctrv-lab/repo.git
+base=/home/sures/computelab/ctrv-lab
+link=(ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=10)
+remote() {
+    "${link[@]}" -T computelab "wsl.exe -d Ubuntu-24.04 --cd $base/src -- /bin/bash -se $*"
+}
+guard() {
+    [[ $(git remote get-url --push --all desktop) == "$repo" ]] || {
+        echo 'Unexpected push destination. Check git remote -v.' >&2; exit 1;
+    }
+    [[ $(git symbolic-ref -q --short HEAD) == main ]] || {
+        echo 'Sync publishes committed main only. Switch to main first.' >&2; exit 1;
+    }
+    if [[ -n $(git status --porcelain) ]]; then
+        echo 'Uncommitted Mac edits detected. Review and commit selected changes first.' >&2
+        exit 1
+    fi
+}
+check_tree() {
+    remote <<'WSL'
+git status --short --branch
+if [[ $(git symbolic-ref -q --short HEAD) != main || -n $(git status --porcelain) ]]; then
+    echo 'Desktop checkout has local changes or is off main. No update made.' >&2
+    exit 1
+fi
+git fetch --quiet origin main
+if ! git merge-base --is-ancestor HEAD FETCH_HEAD; then
+    echo 'Desktop has unpublished commits. Review them before syncing.' >&2
+    exit 1
+fi
+WSL
+}
+case "${1:-help}" in
+configure)
+    if ! git remote get-url desktop >/dev/null 2>&1; then
+        git remote add desktop "$repo"
+    fi
+    [[ $(git remote get-url desktop) == "$repo" ]] || exit 1
+    git config remote.desktop.receivepack 'wsl.exe -d Ubuntu-24.04 git-receive-pack'
+    git config remote.desktop.uploadpack 'wsl.exe -d Ubuntu-24.04 git-upload-pack'
+    git config core.sshCommand 'ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=10'
+    git config pull.ff only
+    ;;
+status)
+    echo "Mac $(git rev-parse --short HEAD)"
+    git status --short --branch
+    git ls-remote desktop refs/heads/main
+    remote <<'WSL'
+source tools/wsl-env.sh
+echo "WSL $PWD $(git rev-parse --short HEAD)"
+git status --short --branch
+nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader
+nvcc --version | tail -2
+"$PY" -c 'import torch; print("PyTorch", torch.__version__, "CUDA available", torch.cuda.is_available()); assert torch.cuda.is_available()'
+WSL
+    ;;
+sync)
+    guard
+    check_tree
+    sha=$(git rev-parse HEAD)
+    git push -u desktop main:main
+    remote "$sha" <<'WSL'
+test "$(git symbolic-ref -q --short HEAD)" = main
+test -z "$(git status --porcelain)"
+git fetch origin main
+test "$(git rev-parse FETCH_HEAD)" = "$1"
+git merge --ff-only FETCH_HEAD
+test "$(git rev-parse HEAD)" = "$1"
+echo "WSL checkout matches $1"
+WSL
+    exec ./desktop verify
+    ;;
+verify)
+    remote "$(git rev-parse HEAD)" <<'WSL'
+set -o pipefail
+umask 077
+test "$(git rev-parse HEAD)" = "$1" || { echo 'Different commits. Sync first.' >&2; exit 1; }
+test -z "$(git status --porcelain)" || { echo 'Review desktop edits first.' >&2; exit 1; }
+source tools/wsl-env.sh
+logdir=$(mktemp -d "$CTRV_RUNS/check-$(git rev-parse --short HEAD)-XXXXXXXX")
+echo "Check folder: ${logdir##*/}"
+trap 'cat "$logdir/verify.txt"' EXIT
+(
+  set -e
+  git rev-parse HEAD
+  date -u
+  nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader
+  nvcc --version
+  "$PY" -c 'import torch,numpy,scipy; print("numpy",numpy.__version__,"scipy",scipy.__version__,"torch",torch.__version__); assert torch.cuda.is_available(); assert torch.arange(4,device="cuda").sum().item()==6; print("CUDA device check passed")'
+  ./build.sh
+  "$PY" tests/invariants.py
+  "$PY" tests/gates.py
+  echo "Passed"
+) >"$logdir/verify.txt" 2>&1
+WSL
+    ;;
+shell)
+    exec "${link[@]}" -t computelab "wsl.exe -d Ubuntu-24.04 --cd $base/src -- /bin/bash --rcfile ./tools/wsl-env.sh -i"
+    ;;
+get)
+    name=${2:-}
+    [[ $name =~ ^[a-zA-Z0-9][a-zA-Z0-9._-]*$ ]] || { echo 'Supply one run directory name.' >&2; exit 1; }
+    umask 077
+    mkdir -p runs
+    dest=runs/$name.tar.gz
+    [[ ! -e $dest ]] || { echo "$dest already exists" >&2; exit 1; }
+    tmp=$(mktemp runs/.incoming.XXXXXXXX)
+    trap 'rm -f "$tmp"' EXIT
+    "${link[@]}" -T computelab "wsl.exe -d Ubuntu-24.04 -- tar -czf - -C $base/runs -- $name" >"$tmp"
+    gzip -t "$tmp"
+    tar -tzf "$tmp" >/dev/null
+    mv -n "$tmp" "$dest"
+    echo "Saved $dest"
+    ;;
+*) echo './desktop {status|sync|verify|shell|get RUN_NAME|configure}' ;;
+esac

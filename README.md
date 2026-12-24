@@ -4,6 +4,10 @@
 
 [Assessment and results](ASSESSMENT.md) · [Executed notebook](Explore.ipynb) · [Raw study](results/study/runs.csv) · [Fresh seeds](results/replication/runs.csv)
 
+## Laptop and desktop
+
+[ComputeLab handoff](DESKTOP.md) covers the private Git remote, WSL build, CUDA check and result downloads. Run `./desktop status` on the Mac and `./desktop sync` after committing changes.
+
 ## Start here
 
 The project runs independently of the source folders except for the optional Python comparisons. The local folder includes a tested Mac arm64 library in `build` so the notebook works immediately. The portable archive is source-only. Run the following in this directory to rebuild. The notebook contains saved outputs for reading without a compiler.
