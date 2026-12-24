@@ -195,6 +195,8 @@ def run_vehicle_simulation(
             command = intervention.control(
                 estimated[k], covariance[k], command, previous, cap, surface
             )
+        if diagnostic["fallback"] and hasattr(intervention, "on_fallback"):
+            command = intervention.on_fallback(estimated[k], command)
         diagnostic["computation_s"] = perf_counter() - tick
         previous = command
         commands.append(command)

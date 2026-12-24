@@ -29,6 +29,7 @@ from run2 import (
 from bias import Bias, AnchoredBias, fuse_anchor
 from lateral import Lateral
 from lateral2 import Shield
+from ctrv.constants import DT
 
 # FRESH here refers to the four archived round-two cases.
 OLD = FRESH
@@ -58,6 +59,9 @@ SUPPLEMENT += [
 ]
 
 
+RECHECK = [(case, s, "delayed", "limited") for case, s in NEW]
+
+
 def offset(fault, i):
     return {
         "clean": 0.0,
@@ -71,6 +75,9 @@ def offset(fault, i):
 class Experiment(Trial):
     def __init__(self, fault, variant):
         super().__init__(fault, "robust")
+        self.limited = variant == "limited"
+        if self.limited:
+            variant = "shield_joint"
         self.variant = variant
         self.brake = False
         self.offset_xy = np.zeros(2)
@@ -83,6 +90,20 @@ class Experiment(Trial):
             if variant in ("joint", "combined", "shield_joint")
             else Bias() if variant == "model" else None
         )
+
+    def on_fallback(self, x, u):
+        if not self.limited:
+            return u
+        # Reuse the startup demand slew budget from the current actuator estimate.
+        # Preserve braking. The command must remain inside the original envelope.
+        out = u.copy()
+        center = float(x[7])
+        out[1] = np.clip(
+            center + np.clip(u[1] - center, -0.2 * DT, 0.2 * DT),
+            -np.deg2rad(35),
+            np.deg2rad(35),
+        )
+        return out
 
     def planning_belief(self, x):
         if self.variant != "position":
@@ -108,6 +129,7 @@ class Experiment(Trial):
                 stress_ay=info["predicted_ay"],
                 nonlinear=info.get("evaluated", False),
             )
+        d["pre_fallback_limit"] = out.copy()
         return out
 
     def wheel(self, x, p, z, anchor=None):
@@ -168,6 +190,11 @@ def one(job):
             intervention=hook,
         )
         row.update(score(r))
+        row["fallback_status"] = [
+            (i, d["status"])
+            for i, d in enumerate(r["controller_diagnostics"])
+            if d["fallback"]
+        ]
         extra = hook.arrays()
         fields = [
             "times",
@@ -189,6 +216,7 @@ def one(job):
             **extra,
             gated=[i["gated"] for i in r["innovations"]],
             fallback=[d["fallback"] for d in r["controller_diagnostics"]],
+            solver_iterations=[d["iterations"] for d in r["controller_diagnostics"]],
             controller_s=[d["computation_s"] for d in r["controller_diagnostics"]],
             lateral=[
                 d["actual_lateral_acceleration"] for d in r["vehicle_diagnostics"]
@@ -212,10 +240,14 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("out", type=Path)
     parser.add_argument("--workers", type=int, default=8)
-    parser.add_argument("--supplement", action="store_true")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--supplement", action="store_true")
+    group.add_argument("--recheck", action="store_true")
     args = parser.parse_args()
     if args.supplement:
         JOBS = SUPPLEMENT
+    if args.recheck:
+        JOBS = RECHECK
     OUT = args.out
     OUT.mkdir(parents=True, exist_ok=False)
     manifest = dict(
