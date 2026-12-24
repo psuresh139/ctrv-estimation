@@ -1,0 +1,62 @@
+[
+  {
+    "mu": 0.24,
+    "workers": 0,
+    "count": 34,
+    "max_difference": 3.4872093320620356e-10,
+    "axis": 5,
+    "actuator_accel": -2.3789897152332156,
+    "friction_limit": 2.3544,
+    "peak_cov_error": 3.874353342488146e-10
+  },
+  {
+    "mu": 0.24,
+    "workers": 1,
+    "count": 0,
+    "max_difference": 5.247911209326633e-16,
+    "axis": 2,
+    "actuator_accel": -4.092898565312245,
+    "friction_limit": 2.3544,
+    "peak_cov_error": 1.5265566588595902e-16
+  },
+  {
+    "mu": 0.55,
+    "workers": 0,
+    "count": 0,
+    "max_difference": 2.537520974593699e-15,
+    "axis": 1,
+    "actuator_accel": -3.0444136035306046,
+    "friction_limit": 5.395500000000001,
+    "peak_cov_error": 6.615801656506548e-16
+  },
+  {
+    "mu": 0.55,
+    "workers": 1,
+    "count": 0,
+    "max_difference": 2.654126918244515e-16,
+    "axis": 5,
+    "actuator_accel": -0.5130301724602164,
+    "friction_limit": 5.395500000000001,
+    "peak_cov_error": 8.264331059770758e-17
+  },
+  {
+    "mu": 0.9,
+    "workers": 0,
+    "count": 0,
+    "max_difference": 2.5445140786062304e-15,
+    "axis": 1,
+    "actuator_accel": -3.0444136035306046,
+    "friction_limit": 8.829,
+    "peak_cov_error": 9.278602192130947e-16
+  },
+  {
+    "mu": 0.9,
+    "workers": 1,
+    "count": 0,
+    "max_difference": 2.671474153004283e-16,
+    "axis": 2,
+    "actuator_accel": -1.9902196459276968,
+    "friction_limit": 8.829,
+    "peak_cov_error": 3.0184188481996443e-16
+  }
+]

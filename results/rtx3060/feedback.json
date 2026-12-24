@@ -1,0 +1,153 @@
+{
+  "commit": "be8aef143801d4c0238d46cb8c68162f1879e233",
+  "steps": 60,
+  "rtol": 1e-05,
+  "atol": 1e-05,
+  "records": [
+    {
+      "seed": 701,
+      "python": {
+        "wall_s": 6.196076112006267,
+        "controller_p50_ms": 78.97754450095817,
+        "controller_p95_ms": 84.69549929941422,
+        "deadline_miss_pct": 1.6666666666666667
+      },
+      "cuda_horizon": {
+        "wall_s": 5.0644813449980575,
+        "controller_p50_ms": 60.56159350191592,
+        "controller_p95_ms": 62.98796059963934,
+        "deadline_miss_pct": 0.0
+      },
+      "diff": {
+        "commands": {
+          "max_abs": 2.4233117463579035e-05,
+          "outside": 5
+        },
+        "true_states": {
+          "max_abs": 1.765874728819599e-05,
+          "outside": 4
+        },
+        "estimated_states": {
+          "max_abs": 1.7524254712332488e-05,
+          "outside": 4
+        },
+        "covariances": {
+          "max_abs": 3.418365922547295e-06,
+          "outside": 0
+        }
+      },
+      "gate_mismatches": 0,
+      "fallback_mismatches": 0,
+      "passed": false
+    },
+    {
+      "seed": 702,
+      "cuda_horizon": {
+        "wall_s": 4.75325729999895,
+        "controller_p50_ms": 55.911137998919,
+        "controller_p95_ms": 61.589284397632575,
+        "deadline_miss_pct": 0.0
+      },
+      "python": {
+        "wall_s": 5.865301826997893,
+        "controller_p50_ms": 75.75697500215028,
+        "controller_p95_ms": 78.4527193995018,
+        "deadline_miss_pct": 1.6666666666666667
+      },
+      "diff": {
+        "commands": {
+          "max_abs": 0.028645070831349928,
+          "outside": 30
+        },
+        "true_states": {
+          "max_abs": 0.001174264412973136,
+          "outside": 80
+        },
+        "estimated_states": {
+          "max_abs": 0.0038095436006092553,
+          "outside": 70
+        },
+        "covariances": {
+          "max_abs": 0.0014495490422010704,
+          "outside": 108
+        }
+      },
+      "gate_mismatches": 0,
+      "fallback_mismatches": 0,
+      "passed": false
+    },
+    {
+      "seed": 703,
+      "python": {
+        "wall_s": 5.996462916999008,
+        "controller_p50_ms": 77.21752550060046,
+        "controller_p95_ms": 86.43623104871949,
+        "deadline_miss_pct": 1.6666666666666667
+      },
+      "cuda_horizon": {
+        "wall_s": 4.812497790000634,
+        "controller_p50_ms": 56.71139150217641,
+        "controller_p95_ms": 63.25339030117902,
+        "deadline_miss_pct": 0.0
+      },
+      "diff": {
+        "commands": {
+          "max_abs": 0.00045575593245761326,
+          "outside": 8
+        },
+        "true_states": {
+          "max_abs": 1.2959746102492176e-05,
+          "outside": 0
+        },
+        "estimated_states": {
+          "max_abs": 9.202619117909538e-05,
+          "outside": 6
+        },
+        "covariances": {
+          "max_abs": 4.103104371411259e-05,
+          "outside": 4
+        }
+      },
+      "gate_mismatches": 0,
+      "fallback_mismatches": 0,
+      "passed": false
+    },
+    {
+      "seed": 704,
+      "cuda_horizon": {
+        "wall_s": 4.912662569993699,
+        "controller_p50_ms": 58.22854399957578,
+        "controller_p95_ms": 63.97494374978123,
+        "deadline_miss_pct": 0.0
+      },
+      "python": {
+        "wall_s": 6.418835741002113,
+        "controller_p50_ms": 83.64773249923019,
+        "controller_p95_ms": 86.51720135094365,
+        "deadline_miss_pct": 3.3333333333333335
+      },
+      "diff": {
+        "commands": {
+          "max_abs": 3.8401331854842624e-05,
+          "outside": 1
+        },
+        "true_states": {
+          "max_abs": 5.15108111764917e-06,
+          "outside": 0
+        },
+        "estimated_states": {
+          "max_abs": 5.148241471020221e-06,
+          "outside": 0
+        },
+        "covariances": {
+          "max_abs": 1.9549607441771144e-06,
+          "outside": 0
+        }
+      },
+      "gate_mismatches": 0,
+      "fallback_mismatches": 0,
+      "passed": false
+    }
+  ],
+  "passed": false
+}
