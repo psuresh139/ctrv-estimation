@@ -175,13 +175,26 @@ if __name__ == "__main__":
     parser.add_argument("--start", type=int, default=5400)
     parser.add_argument("--seeds", type=int, default=3)
     parser.add_argument("--cases", nargs="+", choices=CASES, default=["late", "early"])
+    parser.add_argument(
+        "--extension",
+        action="store_true",
+        help="run the three additional tightening policies",
+    )
     args = parser.parse_args()
     OUT = args.output
     OUT.mkdir()
     PREPARED = fixture()
     checks()
     jobs = list(
-        product(args.cases, range(args.start, args.start + args.seeds), POLICIES)
+        product(
+            args.cases,
+            range(args.start, args.start + args.seeds),
+            (
+                ["uncertainty_wheel", "recover_tight", "recover_tight_wheel"]
+                if args.extension
+                else POLICIES
+            ),
+        )
     )
     (OUT / "manifest.json").write_text(
         json.dumps(

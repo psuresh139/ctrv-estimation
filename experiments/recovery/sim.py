@@ -49,9 +49,21 @@ def run_vehicle_simulation(
     acceleration_constraints=None,
 ):
     variant = policy
-    recovery = Recovery() if variant in ("recover", "recover_wheel") else None
-    wheel = variant in ("speed_wheel", "recover_wheel")
+    recovery = (
+        Recovery()
+        if variant
+        in ("recover", "recover_wheel", "recover_tight", "recover_tight_wheel")
+        else None
+    )
+    wheel = variant in (
+        "speed_wheel",
+        "recover_wheel",
+        "uncertainty_wheel",
+        "recover_tight_wheel",
+    )
     policy = "speed" if recovery or wheel else variant
+    if variant in ("uncertainty_wheel", "recover_tight", "recover_tight_wheel"):
+        policy = "uncertainty"
     if policy not in POLICIES or estimator not in ("ekf", "ukf"):
         raise ValueError("Unknown vehicle policy or estimator")
     if (
