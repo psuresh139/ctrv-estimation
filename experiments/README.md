@@ -83,3 +83,38 @@ python experiments/iteration2/plot.py runs/round2-0a6e279 runs/outage-8eabe6a bu
 ```
 
 See [the report](../ITERATION2.md), [control audit](iteration2/CONTROL.md), [perception audit](iteration2/PERCEPTION.md) and [solver diagnostic](cuda/PARITY2.md).
+
+## Bias, steering and slip diagnostics
+
+Use the same pinned WSL environment, REVISION, CPY, PYTHONPATH and fresh run folder as above. The main and supplemental comparisons ran from 4329c10 and 1697982. The fallback replays used 12bd02d. Later code adds diagnostics to the earlier suites. For byte-level provenance use the original revisions. Simulation timing under concurrent workers is not a benchmark.
+
+```bash
+export PYTHONPATH="$PWD/experiments/iteration3:$PWD/experiments/iteration2:$PWD/experiments/cuda:$PYTHONPATH"
+"$CPY" -m unittest test_run3 test_lateral2 test_lateral test_bias test_trial test_control test_perception test_parity2
+"$CPY" experiments/iteration3/run3.py "$run/main" --workers 8
+"$CPY" experiments/iteration3/run3.py "$run/extra" --supplement --workers 6
+"$CPY" experiments/iteration3/run3.py "$run/fallback" --recheck --workers 2
+"$CPY" experiments/iteration3/event.py "$CTRV_RUNS/round2-0a6e279" "$run/event"
+```
+
+To rescore the distributed runs, start from the project root. Use the extracted archive or place the downloaded tarballs in runs/. The script requires assertions and compares saved history exactly. A folder containing different runs can fail these checks.
+
+```bash
+for name in round2-0a6e279 round3-4329c10 extra-1697982 fallback-12bd02d event-1697982; do
+  if [ ! -d "runs/$name" ]; then tar -xzf "runs/$name.tar.gz" -C runs; fi
+done
+python experiments/iteration3/check3.py runs/round2-0a6e279 runs/round3-4329c10 runs/extra-1697982 runs/fallback-12bd02d build/round3
+python experiments/iteration3/plot3.py runs/round2-0a6e279 runs/round3-4329c10 runs/extra-1697982 build/round3/overview.png
+```
+
+### Variant key
+
+All arms use the continuous-course round-two startup and restart guard. The baseline `robust` rejects wheel outliers. Archived `guard` uses ordinary fusion. The diagnostic `brake` and `position` branches isolate the demand and planning effects of accepting slip. The `drop` branch skips the five samples entirely. Those three are excluded from policy selection.
+
+- `model` estimates wheel bias without extra speed data. `direct` gives the original estimator a separate noisy speed reading every second. `joint` uses both streams to estimate bias.
+- `lateral` uses the first steering trim. `shield` uses nonlinear prediction. Both retain baseline wheel fusion. `combined` and `shield_joint` respectively pair these steering choices with the joint estimator.
+- `limited` repeats the two delayed `shield_joint` cases with demand slew limiting only on a solver fallback. It was developed after observing a failure. Report it separately.
+
+The tables identify archived rows and repeat runs. Summary means give equal weight to each route. Reject counts exclude scripted drops. The anchor count is the number of reference readings supplied. Bias diagnostics are blank where no bias is estimated. For delayed offsets the bias RMSE window begins at onset. Along and across errors use the true body axes during the final six seconds of loss for evaluation. No trace-derived truth enters the controller.
+
+[Round-three findings](../ITERATION3.md) · [Observation model](iteration3/BIAS.md) · [Initial steering analysis](iteration3/LATERAL.md)

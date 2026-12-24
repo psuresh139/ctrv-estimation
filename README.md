@@ -1,6 +1,8 @@
 # CTRV Lab
 
-**Latest desktop review** · [Startup, stall recovery, wheel faults and CUDA feedback](ITERATION2.md) · [Figure](results/iteration2/overview.png) · [32 audited routes](results/iteration2/runs.csv)
+**Latest desktop review** · [Speed bias, steering and slip](ITERATION3.md) · [Figure](results/iteration3/overview.png) · [Audited comparisons](results/iteration3/summary.csv)
+
+**Round two** · [Startup, stall recovery, wheel faults and CUDA feedback](ITERATION2.md) · [Figure](results/iteration2/overview.png) · [32 audited routes](results/iteration2/runs.csv)
 
 **Desktop study** · [Sensor-loss recovery and RTX 3060 benchmarks](RECOVERY.md) · [Figure](results/recovery/overview.png) · [Run instructions](experiments/README.md)
 
