@@ -1,5 +1,7 @@
 # CTRV Lab
 
+**Desktop study** · [Sensor-loss recovery and RTX 3060 benchmarks](RECOVERY.md) · [Figure](results/recovery/overview.png) · [Run instructions](experiments/README.md)
+
 **Use the five-state C++ core for iteration. Keep the eight-state Python MPC as the reference.** The native tracker reproduces the Python reference within the tested tolerances. The experimental bicycle predictor matches individual evaluations, but replacing it in feedback changes the control trace.
 
 [Assessment and results](ASSESSMENT.md) · [Executed notebook](Explore.ipynb) · [Raw study](results/study/runs.csv) · [Fresh seeds](results/replication/runs.csv)

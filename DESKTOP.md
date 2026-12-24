@@ -17,7 +17,7 @@ git commit -m "Describe the change"
 ./desktop sync
 ```
 
-Skip the example edit and commit if your work is already committed. Sync pushes clean local main, fast-forwards the WSL checkout to the same commit, rebuilds Linux C++, checks CUDA with a four-element tensor and runs the native and Python smoke tests. It prints a unique check folder. The build and tests cover the CPU implementation. No CUDA control kernel exists yet.
+Skip the example edit and commit if your work is already committed. Sync pushes clean local main, fast-forwards the WSL checkout to the same commit, rebuilds Linux C++, checks CUDA with a four-element tensor and runs the native and Python smoke tests. It prints a unique check folder. The build and tests cover the CPU implementation. The experimental CUDA predictor has a [separate benchmark](experiments/README.md).
 
 - `./desktop status` shows the Mac commit, the actual remote main ref, the WSL checkout, GPU and CUDA availability. The local branch status can be stale until a fetch.
 - `./desktop verify` repeats checks without pushing. A failed build leaves the pushed commit and log in place. Fix forward and sync again.
@@ -35,7 +35,7 @@ Skip the example edit and commit if your work is already committed. Sync pushes 
 | Project-local Eigen headers | `/home/sures/computelab/ctrv-lab/deps/eigen/usr/include/eigen3` |
 | Desktop Python | `/home/sures/computelab/envs/gpu/bin/python` |
 
-For a Codex session on the desktop, open the **src** directory in WSL and run `source tools/wsl-env.sh` in Bash. The script sets `$PY`, `$CTRV_RUNS`, CUDA paths, single-threaded BLAS and Eigen for this shell only. Use a fresh run subdirectory per experiment and record the Git commit and environment. Do not update the checkout mid-run. The shared GPU environment has different NumPy and SciPy versions from the Mac. For a controlled comparison use a separate pinned environment and record the toolchain on each machine. The original Python bicycle simulator and older notebooks live in separate Mac folders and are not part of this repository.
+For a Codex session on the desktop, open the **src** directory in WSL and run `source tools/wsl-env.sh` in Bash. The script sets `$PY`, `$CTRV_RUNS`, CUDA paths, single-threaded BLAS and Eigen for this shell only. Use a fresh run subdirectory per experiment and record the Git commit and environment. Do not update the checkout mid-run. The shared GPU environment has different NumPy and SciPy versions from the Mac. For a controlled comparison use a separate pinned environment and record the toolchain on each machine. The original checkout and notebooks stay on the Mac. A pinned copy of the Python simulator now lives under `experiments/reference`.
 
 ## If you edit on the desktop
 

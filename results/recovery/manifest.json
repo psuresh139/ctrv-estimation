@@ -1,0 +1,332 @@
+{
+  "jobs": [
+    [
+      "late",
+      5400,
+      "mpc"
+    ],
+    [
+      "late",
+      5400,
+      "speed"
+    ],
+    [
+      "late",
+      5400,
+      "uncertainty"
+    ],
+    [
+      "late",
+      5400,
+      "recover"
+    ],
+    [
+      "late",
+      5400,
+      "speed_wheel"
+    ],
+    [
+      "late",
+      5400,
+      "recover_wheel"
+    ],
+    [
+      "late",
+      5401,
+      "mpc"
+    ],
+    [
+      "late",
+      5401,
+      "speed"
+    ],
+    [
+      "late",
+      5401,
+      "uncertainty"
+    ],
+    [
+      "late",
+      5401,
+      "recover"
+    ],
+    [
+      "late",
+      5401,
+      "speed_wheel"
+    ],
+    [
+      "late",
+      5401,
+      "recover_wheel"
+    ],
+    [
+      "late",
+      5402,
+      "mpc"
+    ],
+    [
+      "late",
+      5402,
+      "speed"
+    ],
+    [
+      "late",
+      5402,
+      "uncertainty"
+    ],
+    [
+      "late",
+      5402,
+      "recover"
+    ],
+    [
+      "late",
+      5402,
+      "speed_wheel"
+    ],
+    [
+      "late",
+      5402,
+      "recover_wheel"
+    ],
+    [
+      "early",
+      5400,
+      "mpc"
+    ],
+    [
+      "early",
+      5400,
+      "speed"
+    ],
+    [
+      "early",
+      5400,
+      "uncertainty"
+    ],
+    [
+      "early",
+      5400,
+      "recover"
+    ],
+    [
+      "early",
+      5400,
+      "speed_wheel"
+    ],
+    [
+      "early",
+      5400,
+      "recover_wheel"
+    ],
+    [
+      "early",
+      5401,
+      "mpc"
+    ],
+    [
+      "early",
+      5401,
+      "speed"
+    ],
+    [
+      "early",
+      5401,
+      "uncertainty"
+    ],
+    [
+      "early",
+      5401,
+      "recover"
+    ],
+    [
+      "early",
+      5401,
+      "speed_wheel"
+    ],
+    [
+      "early",
+      5401,
+      "recover_wheel"
+    ],
+    [
+      "early",
+      5402,
+      "mpc"
+    ],
+    [
+      "early",
+      5402,
+      "speed"
+    ],
+    [
+      "early",
+      5402,
+      "uncertainty"
+    ],
+    [
+      "early",
+      5402,
+      "recover"
+    ],
+    [
+      "early",
+      5402,
+      "speed_wheel"
+    ],
+    [
+      "early",
+      5402,
+      "recover_wheel"
+    ]
+  ],
+  "scenarios": {
+    "early": [
+      5.0,
+      10.0
+    ],
+    "late": [
+      15.0,
+      10.0
+    ],
+    "nominal": [
+      15.0,
+      0.0
+    ]
+  },
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+  "numpy": "2.2.6",
+  "scipy": "1.15.3",
+  "osqp": "1.0.4",
+  "workers": 6,
+  "commit": "31c4940983f0cbbeea4788c77733fc33be43b428",
+  "dt": 0.1,
+  "horizon": 20,
+  "mu": 0.9,
+  "filter": "ukf",
+  "prediction": "bounded",
+  "wheel_sigma": 0.2,
+  "extension": {
+    "jobs": [
+      [
+        "late",
+        5400,
+        "uncertainty_wheel"
+      ],
+      [
+        "late",
+        5400,
+        "recover_tight"
+      ],
+      [
+        "late",
+        5400,
+        "recover_tight_wheel"
+      ],
+      [
+        "late",
+        5401,
+        "uncertainty_wheel"
+      ],
+      [
+        "late",
+        5401,
+        "recover_tight"
+      ],
+      [
+        "late",
+        5401,
+        "recover_tight_wheel"
+      ],
+      [
+        "late",
+        5402,
+        "uncertainty_wheel"
+      ],
+      [
+        "late",
+        5402,
+        "recover_tight"
+      ],
+      [
+        "late",
+        5402,
+        "recover_tight_wheel"
+      ],
+      [
+        "early",
+        5400,
+        "uncertainty_wheel"
+      ],
+      [
+        "early",
+        5400,
+        "recover_tight"
+      ],
+      [
+        "early",
+        5400,
+        "recover_tight_wheel"
+      ],
+      [
+        "early",
+        5401,
+        "uncertainty_wheel"
+      ],
+      [
+        "early",
+        5401,
+        "recover_tight"
+      ],
+      [
+        "early",
+        5401,
+        "recover_tight_wheel"
+      ],
+      [
+        "early",
+        5402,
+        "uncertainty_wheel"
+      ],
+      [
+        "early",
+        5402,
+        "recover_tight"
+      ],
+      [
+        "early",
+        5402,
+        "recover_tight_wheel"
+      ]
+    ],
+    "scenarios": {
+      "early": [
+        5.0,
+        10.0
+      ],
+      "late": [
+        15.0,
+        10.0
+      ],
+      "nominal": [
+        15.0,
+        0.0
+      ]
+    },
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "osqp": "1.0.4",
+    "workers": 6,
+    "commit": "09f4b7b56b0c0dca99b5b9d69cb36c2e508a0abf",
+    "dt": 0.1,
+    "horizon": 20,
+    "mu": 0.9,
+    "filter": "ukf",
+    "prediction": "bounded",
+    "wheel_sigma": 0.2
+  }
+}

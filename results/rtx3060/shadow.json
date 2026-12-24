@@ -1,0 +1,726 @@
+{
+  "commit": "2ec3b133979b2de30a7d0b9fa9abeac86871c9d5",
+  "seed": 702,
+  "records": [
+    {
+      "step": 0,
+      "max_quantile_diff": 2.220446049250313e-15,
+      "python_iters": 2675,
+      "gpu_iters": 2675,
+      "delta": [
+        0.0,
+        -1.1102230246251565e-16
+      ],
+      "mismatch": false,
+      "fallback_changed": false
+    },
+    {
+      "step": 1,
+      "max_quantile_diff": 3.241851231905457e-14,
+      "python_iters": 1425,
+      "gpu_iters": 1425,
+      "delta": [
+        0.0,
+        0.0
+      ],
+      "mismatch": false,
+      "fallback_changed": false
+    },
+    {
+      "step": 2,
+      "max_quantile_diff": 8.881784197001252e-15,
+      "python_iters": 375,
+      "gpu_iters": 375,
+      "delta": [
+        0.0,
+        -3.469446951953614e-18
+      ],
+      "mismatch": false,
+      "fallback_changed": false
+    },
+    {
+      "step": 3,
+      "max_quantile_diff": 7.993605777301127e-15,
+      "python_iters": 250,
+      "gpu_iters": 250,
+      "delta": [
+        -3.552713678800501e-15,
+        -6.938893903907228e-18
+      ],
+      "mismatch": false,
+      "fallback_changed": false
+    },
+    {
+      "step": 4,
+      "max_quantile_diff": 3.552713678800501e-15,
+      "python_iters": 175,
+      "gpu_iters": 175,
+      "delta": [
+        0.0,
+        4.5102810375396984e-17
+      ],
+      "mismatch": false,
+      "fallback_changed": false
+    },
+    {
+      "step": 5,
+      "max_quantile_diff": 1.7763568394002505e-15,
+      "python_iters": 225,
+      "gpu_iters": 225,
+      "delta": [
+        0.0,
+        0.0
+      ],
+      "mismatch": false,
+      "fallback_changed": false
+    },
+    {
+      "step": 6,
+      "max_quantile_diff": 1.7763568394002505e-15,
+      "python_iters": 200,
+      "gpu_iters": 200,
+      "delta": [
+        0.0,
+        0.0
+      ],
+      "mismatch": false,
+      "fallback_changed": false
+    },
+    {
+      "step": 7,
+      "max_quantile_diff": 2.6645352591003757e-15,
+      "python_iters": 150,
+      "gpu_iters": 150,
+      "delta": [
+        0.0,
+        0.0
+      ],
+      "mismatch": false,
+      "fallback_changed": false
+    },
+    {
+      "step": 8,
+      "max_quantile_diff": 5.329070518200751e-15,
+      "python_iters": 150,
+      "gpu_iters": 150,
+      "delta": [
+        0.0,
+        -4.163336342344337e-17
+      ],
+      "mismatch": false,
+      "fallback_changed": false
+    },
+    {
+      "step": 9,
+      "max_quantile_diff": 2.6645352591003757e-15,
+      "python_iters": 150,
+      "gpu_iters": 150,
+      "delta": [
+        0.0,
+        0.0
+      ],
+      "mismatch": false,
+      "fallback_changed": false
+    },
+    {
+      "step": 10,
+      "max_quantile_diff": 1.7763568394002505e-15,
+      "python_iters": 150,
+      "gpu_iters": 150,
+      "delta": [
+        0.0,
+        0.0
+      ],
+      "mismatch": false,
+      "fallback_changed": false
+    },
+    {
+      "step": 11,
+      "max_quantile_diff": 0.0005643171999332175,
+      "python_iters": 150,
+      "gpu_iters": 150,
+      "delta": [
+        -1.5543122344752192e-15,
+        -4.85722573273506e-17
+      ],
+      "mismatch": false,
+      "fallback_changed": false
+    },
+    {
+      "step": 12,
+      "max_quantile_diff": 3.552713678800501e-15,
+      "python_iters": 150,
+      "gpu_iters": 150,
+      "delta": [
+        -4.440892098500626e-15,
+        -8.673617379884035e-18
+      ],
+      "mismatch": false,
+      "fallback_changed": false
+    },
+    {
+      "step": 13,
+      "max_quantile_diff": 3.1086244689504383e-15,
+      "python_iters": 175,
+      "gpu_iters": 175,
+      "delta": [
+        0.0,
+        3.469446951953614e-17
+      ],
+      "mismatch": false,
+      "fallback_changed": false
+    },
+    {
+      "step": 14,
+      "max_quantile_diff": 3.552713678800501e-15,
+      "python_iters": 425,
+      "gpu_iters": 425,
+      "delta": [
+        0.0,
+        1.3877787807814457e-17
+      ],
+      "mismatch": false,
+      "fallback_changed": false
+    },
+    {
+      "step": 15,
+      "max_quantile_diff": 3.1086244689504383e-15,
+      "python_iters": 450,
+      "gpu_iters": 450,
+      "delta": [
+        -3.1086244689504383e-15,
+        5.551115123125783e-17
+      ],
+      "mismatch": false,
+      "fallback_changed": false
+    },
+    {
+      "step": 16,
+      "max_quantile_diff": 0.0005572895741532413,
+      "python_iters": 350,
+      "gpu_iters": 350,
+      "delta": [
+        -6.679469648096514e-05,
+        3.9254046759612526e-07
+      ],
+      "mismatch": true,
+      "fallback_changed": false
+    },
+    {
+      "step": 17,
+      "max_quantile_diff": 3.1086244689504383e-15,
+      "python_iters": 450,
+      "gpu_iters": 450,
+      "delta": [
+        0.0,
+        -1.3877787807814457e-17
+      ],
+      "mismatch": false,
+      "fallback_changed": false
+    },
+    {
+      "step": 18,
+      "max_quantile_diff": 2.6645352591003757e-15,
+      "python_iters": 275,
+      "gpu_iters": 275,
+      "delta": [
+        8.881784197001252e-16,
+        0.0
+      ],
+      "mismatch": false,
+      "fallback_changed": false
+    },
+    {
+      "step": 19,
+      "max_quantile_diff": 0.0021351184649369692,
+      "python_iters": 450,
+      "gpu_iters": 400,
+      "delta": [
+        8.558879027731336e-05,
+        -1.6890859128038116e-09
+      ],
+      "mismatch": true,
+      "fallback_changed": false
+    },
+    {
+      "step": 20,
+      "max_quantile_diff": 0.019053785964501024,
+      "python_iters": 375,
+      "gpu_iters": 300,
+      "delta": [
+        6.661338147750939e-16,
+        1.3877787807814457e-17
+      ],
+      "mismatch": false,
+      "fallback_changed": false
+    },
+    {
+      "step": 21,
+      "max_quantile_diff": 3.1086244689504383e-15,
+      "python_iters": 325,
+      "gpu_iters": 350,
+      "delta": [
+        5.773159728050814e-15,
+        -4.163336342344337e-17
+      ],
+      "mismatch": false,
+      "fallback_changed": false
+    },
+    {
+      "step": 22,
+      "max_quantile_diff": 0.0004843060655166376,
+      "python_iters": 275,
+      "gpu_iters": 200,
+      "delta": [
+        -1.8050929319501918e-05,
+        1.6273082742435108e-09
+      ],
+      "mismatch": true,
+      "fallback_changed": false
+    },
+    {
+      "step": 23,
+      "max_quantile_diff": 2.6645352591003757e-15,
+      "python_iters": 250,
+      "gpu_iters": 200,
+      "delta": [
+        4.440892098500626e-16,
+        -5.204170427930421e-17
+      ],
+      "mismatch": false,
+      "fallback_changed": false
+    },
+    {
+      "step": 24,
+      "max_quantile_diff": 3.1086244689504383e-15,
+      "python_iters": 275,
+      "gpu_iters": 250,
+      "delta": [
+        0.0,
+        3.642919299551295e-17
+      ],
+      "mismatch": false,
+      "fallback_changed": false
+    },
+    {
+      "step": 25,
+      "max_quantile_diff": 3.552713678800501e-15,
+      "python_iters": 275,
+      "gpu_iters": 250,
+      "delta": [
+        -4.440892098500626e-16,
+        -2.42861286636753e-17
+      ],
+      "mismatch": false,
+      "fallback_changed": false
+    },
+    {
+      "step": 26,
+      "max_quantile_diff": 3.1086244689504383e-15,
+      "python_iters": 275,
+      "gpu_iters": 300,
+      "delta": [
+        -1.1102230246251565e-16,
+        -4.5102810375396984e-17
+      ],
+      "mismatch": false,
+      "fallback_changed": false
+    },
+    {
+      "step": 27,
+      "max_quantile_diff": 3.1086244689504383e-15,
+      "python_iters": 325,
+      "gpu_iters": 325,
+      "delta": [
+        0.0,
+        6.245004513516506e-17
+      ],
+      "mismatch": false,
+      "fallback_changed": false
+    },
+    {
+      "step": 28,
+      "max_quantile_diff": 2.6645352591003757e-15,
+      "python_iters": 300,
+      "gpu_iters": 325,
+      "delta": [
+        1.7763568394002505e-15,
+        -4.163336342344337e-17
+      ],
+      "mismatch": false,
+      "fallback_changed": false
+    },
+    {
+      "step": 29,
+      "max_quantile_diff": 2.6645352591003757e-15,
+      "python_iters": 225,
+      "gpu_iters": 225,
+      "delta": [
+        0.0,
+        2.0816681711721685e-17
+      ],
+      "mismatch": false,
+      "fallback_changed": false
+    },
+    {
+      "step": 30,
+      "max_quantile_diff": 0.009276905050087603,
+      "python_iters": 725,
+      "gpu_iters": 725,
+      "delta": [
+        -2.741980367360064e-05,
+        -1.4912130683771702e-05
+      ],
+      "mismatch": true,
+      "fallback_changed": false
+    },
+    {
+      "step": 31,
+      "max_quantile_diff": 2.220446049250313e-15,
+      "python_iters": 300,
+      "gpu_iters": 300,
+      "delta": [
+        1.1102230246251565e-15,
+        -2.3592239273284576e-16
+      ],
+      "mismatch": false,
+      "fallback_changed": false
+    },
+    {
+      "step": 32,
+      "max_quantile_diff": 3.1086244689504383e-15,
+      "python_iters": 350,
+      "gpu_iters": 350,
+      "delta": [
+        4.440892098500626e-16,
+        2.7755575615628914e-17
+      ],
+      "mismatch": false,
+      "fallback_changed": false
+    },
+    {
+      "step": 33,
+      "max_quantile_diff": 2.6645352591003757e-15,
+      "python_iters": 300,
+      "gpu_iters": 300,
+      "delta": [
+        4.440892098500626e-16,
+        2.7755575615628914e-17
+      ],
+      "mismatch": false,
+      "fallback_changed": false
+    },
+    {
+      "step": 34,
+      "max_quantile_diff": 4.440892098500626e-15,
+      "python_iters": 275,
+      "gpu_iters": 275,
+      "delta": [
+        5.773159728050814e-15,
+        -1.8041124150158794e-16
+      ],
+      "mismatch": false,
+      "fallback_changed": false
+    },
+    {
+      "step": 35,
+      "max_quantile_diff": 2.6645352591003757e-15,
+      "python_iters": 375,
+      "gpu_iters": 375,
+      "delta": [
+        0.0,
+        -6.938893903907228e-17
+      ],
+      "mismatch": false,
+      "fallback_changed": false
+    },
+    {
+      "step": 36,
+      "max_quantile_diff": 3.1086244689504383e-15,
+      "python_iters": 275,
+      "gpu_iters": 275,
+      "delta": [
+        -4.440892098500626e-16,
+        3.191891195797325e-16
+      ],
+      "mismatch": false,
+      "fallback_changed": false
+    },
+    {
+      "step": 37,
+      "max_quantile_diff": 3.9968028886505635e-15,
+      "python_iters": 250,
+      "gpu_iters": 250,
+      "delta": [
+        -4.440892098500626e-16,
+        -1.3877787807814457e-17
+      ],
+      "mismatch": false,
+      "fallback_changed": false
+    },
+    {
+      "step": 38,
+      "max_quantile_diff": 3.552713678800501e-15,
+      "python_iters": 300,
+      "gpu_iters": 300,
+      "delta": [
+        -1.3322676295501878e-15,
+        -1.3877787807814457e-17
+      ],
+      "mismatch": false,
+      "fallback_changed": false
+    },
+    {
+      "step": 39,
+      "max_quantile_diff": 2.9976021664879227e-15,
+      "python_iters": 300,
+      "gpu_iters": 300,
+      "delta": [
+        8.881784197001252e-16,
+        -1.3877787807814457e-17
+      ],
+      "mismatch": false,
+      "fallback_changed": false
+    },
+    {
+      "step": 40,
+      "max_quantile_diff": 3.1086244689504383e-15,
+      "python_iters": 425,
+      "gpu_iters": 425,
+      "delta": [
+        2.220446049250313e-16,
+        0.0
+      ],
+      "mismatch": false,
+      "fallback_changed": false
+    },
+    {
+      "step": 41,
+      "max_quantile_diff": 3.9968028886505635e-15,
+      "python_iters": 425,
+      "gpu_iters": 425,
+      "delta": [
+        -1.3322676295501878e-15,
+        0.0
+      ],
+      "mismatch": false,
+      "fallback_changed": false
+    },
+    {
+      "step": 42,
+      "max_quantile_diff": 2.220446049250313e-15,
+      "python_iters": 450,
+      "gpu_iters": 450,
+      "delta": [
+        5.10702591327572e-15,
+        2.7755575615628914e-17
+      ],
+      "mismatch": false,
+      "fallback_changed": false
+    },
+    {
+      "step": 43,
+      "max_quantile_diff": 2.6645352591003757e-15,
+      "python_iters": 300,
+      "gpu_iters": 300,
+      "delta": [
+        4.440892098500626e-16,
+        -1.3877787807814457e-17
+      ],
+      "mismatch": false,
+      "fallback_changed": false
+    },
+    {
+      "step": 44,
+      "max_quantile_diff": 3.9968028886505635e-15,
+      "python_iters": 325,
+      "gpu_iters": 325,
+      "delta": [
+        -3.552713678800501e-15,
+        0.0
+      ],
+      "mismatch": false,
+      "fallback_changed": false
+    },
+    {
+      "step": 45,
+      "max_quantile_diff": 2.220446049250313e-15,
+      "python_iters": 300,
+      "gpu_iters": 300,
+      "delta": [
+        2.220446049250313e-16,
+        0.0
+      ],
+      "mismatch": false,
+      "fallback_changed": false
+    },
+    {
+      "step": 46,
+      "max_quantile_diff": 3.1086244689504383e-15,
+      "python_iters": 375,
+      "gpu_iters": 375,
+      "delta": [
+        6.661338147750939e-16,
+        0.0
+      ],
+      "mismatch": false,
+      "fallback_changed": false
+    },
+    {
+      "step": 47,
+      "max_quantile_diff": 3.6637359812630166e-15,
+      "python_iters": 350,
+      "gpu_iters": 350,
+      "delta": [
+        4.440892098500626e-15,
+        0.0
+      ],
+      "mismatch": false,
+      "fallback_changed": false
+    },
+    {
+      "step": 48,
+      "max_quantile_diff": 4.884981308350689e-15,
+      "python_iters": 525,
+      "gpu_iters": 525,
+      "delta": [
+        -1.9984014443252818e-15,
+        1.3877787807814457e-17
+      ],
+      "mismatch": false,
+      "fallback_changed": false
+    },
+    {
+      "step": 49,
+      "max_quantile_diff": 2.6645352591003757e-15,
+      "python_iters": 325,
+      "gpu_iters": 325,
+      "delta": [
+        4.440892098500626e-16,
+        -4.85722573273506e-17
+      ],
+      "mismatch": false,
+      "fallback_changed": false
+    },
+    {
+      "step": 50,
+      "max_quantile_diff": 2.6645352591003757e-15,
+      "python_iters": 350,
+      "gpu_iters": 350,
+      "delta": [
+        4.440892098500626e-16,
+        0.0
+      ],
+      "mismatch": false,
+      "fallback_changed": false
+    },
+    {
+      "step": 51,
+      "max_quantile_diff": 3.3861802251067274e-15,
+      "python_iters": 475,
+      "gpu_iters": 475,
+      "delta": [
+        0.0,
+        2.7755575615628914e-17
+      ],
+      "mismatch": false,
+      "fallback_changed": false
+    },
+    {
+      "step": 52,
+      "max_quantile_diff": 2.220446049250313e-15,
+      "python_iters": 325,
+      "gpu_iters": 325,
+      "delta": [
+        -6.217248937900877e-15,
+        2.7755575615628914e-17
+      ],
+      "mismatch": false,
+      "fallback_changed": false
+    },
+    {
+      "step": 53,
+      "max_quantile_diff": 4.829470157119431e-15,
+      "python_iters": 350,
+      "gpu_iters": 375,
+      "delta": [
+        3.552713678800501e-15,
+        -8.326672684688674e-17
+      ],
+      "mismatch": false,
+      "fallback_changed": false
+    },
+    {
+      "step": 54,
+      "max_quantile_diff": 3.552713678800501e-15,
+      "python_iters": 425,
+      "gpu_iters": 525,
+      "delta": [
+        -5.773159728050814e-15,
+        -4.926614671774132e-16
+      ],
+      "mismatch": false,
+      "fallback_changed": false
+    },
+    {
+      "step": 55,
+      "max_quantile_diff": 2.6645352591003757e-15,
+      "python_iters": 350,
+      "gpu_iters": 350,
+      "delta": [
+        -8.881784197001252e-16,
+        -1.6653345369377348e-16
+      ],
+      "mismatch": false,
+      "fallback_changed": false
+    },
+    {
+      "step": 56,
+      "max_quantile_diff": 0.013956557627224253,
+      "python_iters": 400,
+      "gpu_iters": 400,
+      "delta": [
+        -0.0007774621032272666,
+        6.067433730716498e-07
+      ],
+      "mismatch": true,
+      "fallback_changed": false
+    },
+    {
+      "step": 57,
+      "max_quantile_diff": 3.9968028886505635e-15,
+      "python_iters": 375,
+      "gpu_iters": 375,
+      "delta": [
+        7.327471962526033e-15,
+        -4.0245584642661925e-16
+      ],
+      "mismatch": false,
+      "fallback_changed": false
+    },
+    {
+      "step": 58,
+      "max_quantile_diff": 0.10329176668516737,
+      "python_iters": 325,
+      "gpu_iters": 350,
+      "delta": [
+        0.003142959734784956,
+        0.00015078811911502232
+      ],
+      "mismatch": true,
+      "fallback_changed": false
+    },
+    {
+      "step": 59,
+      "max_quantile_diff": 3.9968028886505635e-15,
+      "python_iters": 350,
+      "gpu_iters": 350,
+      "delta": [
+        -2.4424906541753444e-15,
+        -2.7755575615628914e-17
+      ],
+      "mismatch": false,
+      "fallback_changed": false
+    }
+  ]
+}

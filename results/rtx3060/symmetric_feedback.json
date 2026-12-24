@@ -1,0 +1,153 @@
+{
+  "commit": "2ec3b133979b2de30a7d0b9fa9abeac86871c9d5",
+  "steps": 60,
+  "rtol": 1e-05,
+  "atol": 1e-05,
+  "records": [
+    {
+      "seed": 701,
+      "python": {
+        "wall_s": 7.799964874997386,
+        "controller_p50_ms": 97.29725449869875,
+        "controller_p95_ms": 124.8407462509931,
+        "deadline_miss_pct": 38.333333333333336
+      },
+      "cuda_horizon": {
+        "wall_s": 6.238495694997255,
+        "controller_p50_ms": 72.58698450095835,
+        "controller_p95_ms": 92.62855570377722,
+        "deadline_miss_pct": 3.3333333333333335
+      },
+      "diff": {
+        "commands": {
+          "max_abs": 5.011670471954943e-07,
+          "outside": 0
+        },
+        "true_states": {
+          "max_abs": 1.3459231440471342e-07,
+          "outside": 0
+        },
+        "estimated_states": {
+          "max_abs": 1.1237528751983916e-07,
+          "outside": 0
+        },
+        "covariances": {
+          "max_abs": 7.266869617161831e-08,
+          "outside": 0
+        }
+      },
+      "gate_mismatches": 0,
+      "fallback_mismatches": 0,
+      "passed": true
+    },
+    {
+      "seed": 702,
+      "cuda_horizon": {
+        "wall_s": 6.238702859998739,
+        "controller_p50_ms": 70.33537399911438,
+        "controller_p95_ms": 97.5880738467822,
+        "deadline_miss_pct": 1.6666666666666667
+      },
+      "python": {
+        "wall_s": 7.78520209499402,
+        "controller_p50_ms": 100.09838700352702,
+        "controller_p95_ms": 117.29073374954166,
+        "deadline_miss_pct": 50.0
+      },
+      "diff": {
+        "commands": {
+          "max_abs": 0.0002978819040422298,
+          "outside": 9
+        },
+        "true_states": {
+          "max_abs": 4.793862210658584e-05,
+          "outside": 15
+        },
+        "estimated_states": {
+          "max_abs": 4.9166743334994045e-05,
+          "outside": 17
+        },
+        "covariances": {
+          "max_abs": 1.2131082408162186e-05,
+          "outside": 0
+        }
+      },
+      "gate_mismatches": 0,
+      "fallback_mismatches": 0,
+      "passed": false
+    },
+    {
+      "seed": 703,
+      "python": {
+        "wall_s": 7.9582750009940355,
+        "controller_p50_ms": 103.716223500669,
+        "controller_p95_ms": 128.6992793477111,
+        "deadline_miss_pct": 58.333333333333336
+      },
+      "cuda_horizon": {
+        "wall_s": 6.0867213050005375,
+        "controller_p50_ms": 71.74159349960973,
+        "controller_p95_ms": 90.70435220237412,
+        "deadline_miss_pct": 3.3333333333333335
+      },
+      "diff": {
+        "commands": {
+          "max_abs": 9.590318309771195e-07,
+          "outside": 0
+        },
+        "true_states": {
+          "max_abs": 2.47217003757072e-07,
+          "outside": 0
+        },
+        "estimated_states": {
+          "max_abs": 3.3218900874487645e-07,
+          "outside": 0
+        },
+        "covariances": {
+          "max_abs": 1.3707662049888825e-07,
+          "outside": 0
+        }
+      },
+      "gate_mismatches": 0,
+      "fallback_mismatches": 0,
+      "passed": true
+    },
+    {
+      "seed": 704,
+      "cuda_horizon": {
+        "wall_s": 6.181401409994578,
+        "controller_p50_ms": 71.95036749908468,
+        "controller_p95_ms": 95.21379580328357,
+        "deadline_miss_pct": 1.6666666666666667
+      },
+      "python": {
+        "wall_s": 7.928564434994769,
+        "controller_p50_ms": 99.99929949844955,
+        "controller_p95_ms": 122.80870810282067,
+        "deadline_miss_pct": 50.0
+      },
+      "diff": {
+        "commands": {
+          "max_abs": 9.502398777477827e-06,
+          "outside": 0
+        },
+        "true_states": {
+          "max_abs": 6.796484343429832e-06,
+          "outside": 0
+        },
+        "estimated_states": {
+          "max_abs": 6.617876807293865e-06,
+          "outside": 0
+        },
+        "covariances": {
+          "max_abs": 3.28356754009107e-07,
+          "outside": 0
+        }
+      },
+      "gate_mismatches": 0,
+      "fallback_mismatches": 0,
+      "passed": true
+    }
+  ],
+  "passed": false
+}
