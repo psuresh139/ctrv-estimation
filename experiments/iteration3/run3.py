@@ -174,17 +174,17 @@ class Experiment(Trial):
         return state, cov
 
 
-def one(job):
+def run_job(job, trial_type, prepared, out):
     case, seed, fault, variant = job
     tag = "-".join(map(str, job))
     row = dict(case=case, seed=seed, fault=fault, variant=variant, policy=POLICY)
     start = perf_counter()
     try:
-        hook = Experiment(fault, variant)
+        hook = trial_type(fault, variant)
         r = simulate(
             seed=seed,
             policy=POLICY,
-            prepared=PREPARED,
+            prepared=prepared,
             scenario=SensorScenario(case, *CASES[case]),
             prediction_model="bounded",
             intervention=hook,
@@ -210,7 +210,7 @@ def one(job):
             "loop_times",
         ]
         np.savez_compressed(
-            OUT / (tag + ".npz"),
+            out / (tag + ".npz"),
             **{k: r[k] for k in fields},
             **r["components"],
             **extra,
@@ -218,6 +218,7 @@ def one(job):
             fallback=[d["fallback"] for d in r["controller_diagnostics"]],
             solver_iterations=[d["iterations"] for d in r["controller_diagnostics"]],
             controller_s=[d["computation_s"] for d in r["controller_diagnostics"]],
+            yaw_accel=[d['actual_yaw_acceleration'] for d in r['vehicle_diagnostics']],
             lateral=[
                 d["actual_lateral_acceleration"] for d in r["vehicle_diagnostics"]
             ],
@@ -227,13 +228,17 @@ def one(job):
     except Exception:
         row["error"] = traceback.format_exc()
     row["wall_s"] = perf_counter() - start
-    tmp = OUT / (tag + ".tmp")
+    tmp = out / (tag + ".tmp")
     tmp.write_text(
         json.dumps(row, indent=2, allow_nan=False, default=lambda v: v.item())
     )
-    tmp.replace(OUT / (tag + ".json"))
+    tmp.replace(out / (tag + ".json"))
     print(tag, round(row["wall_s"], 1), row["error"] or "ok", flush=True)
     return not row["error"]
+
+
+def one(job):
+    return run_job(job, Experiment, PREPARED, OUT)
 
 
 if __name__ == "__main__":

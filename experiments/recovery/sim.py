@@ -172,6 +172,8 @@ def run_vehicle_simulation(
             )
         if recovery:
             cap = recovery.cap(cap, belief, covariance[k])
+        if recovery and hasattr(intervention, "govern"):
+            cap = intervention.govern(path, index, belief, cap, reanchors[-1], recovery.lost)
         X, U = rolling_reference(
             path,
             progress,
@@ -270,7 +272,7 @@ def run_vehicle_simulation(
         if wheel and not gps:
             update = wheel_update if intervention is None else intervention.wheel
             measurements = [true[k + 1, 2] + wheel_noise[k]]
-            if anchors and missing_ticks % 10 == 0:
+            if anchors and missing_ticks % 10 == getattr(intervention, "anchor_phase", 0):
                 measurements.append(true[k + 1, 2] + anchor_noise[k])
             estimated[k + 1], covariance[k + 1] = update(
                 estimated[k + 1], covariance[k + 1], *measurements
