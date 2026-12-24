@@ -1,0 +1,44 @@
+{
+  "steps": 60,
+  "wall_s": 3.959452584036626,
+  "seed": 701,
+  "policy": "uncertainty",
+  "estimator": "ukf",
+  "controller_p95_ms": 58.456203562673174,
+  "deadline_miss_pct": 1.6666666666666667,
+  "fallback_pct": 0.0,
+  "measurements": {
+    "vehicle_linearization": {
+      "calls": 60,
+      "mean_ms_per_tick": 5.874127785985668
+    },
+    "command_moments": {
+      "calls": 60,
+      "mean_ms_per_tick": 15.907254933457201
+    },
+    "envelope_gradients": {
+      "calls": 1200,
+      "mean_ms_per_tick": 11.961727073260894
+    },
+    "acceleration_quantiles": {
+      "calls": 1200,
+      "mean_ms_per_tick": 4.076970772196849
+    },
+    "setup": {
+      "calls": 1,
+      "mean_ms_per_tick": 0.011940267480288943
+    },
+    "solve": {
+      "calls": 60,
+      "mean_ms_per_tick": 8.615325005181754
+    },
+    "command": {
+      "calls": 60,
+      "mean_ms_per_tick": 50.9528264044396
+    },
+    "vehicle_filter_step": {
+      "calls": 60,
+      "mean_ms_per_tick": 11.830209102481604
+    }
+  }
+}

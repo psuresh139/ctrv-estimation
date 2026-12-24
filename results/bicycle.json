@@ -1,0 +1,172 @@
+{
+  "batch20": [
+    {
+      "mu": 0.24,
+      "max_shift_error": 2.636779683484747e-16,
+      "max_cov_error": 2.7137580377312176e-16,
+      "median_ms": {
+        "python": 15.789646015036851,
+        "cpp": 4.447875020559877
+      }
+    },
+    {
+      "mu": 0.55,
+      "max_shift_error": 2.0713682505335562e-16,
+      "max_cov_error": 1.6653345369377348e-16,
+      "median_ms": {
+        "python": 15.733270993223414,
+        "cpp": 4.875646030995995
+      }
+    },
+    {
+      "mu": 0.9,
+      "max_shift_error": 4.3021142204224816e-16,
+      "max_cov_error": 2.671474153004283e-16,
+      "median_ms": {
+        "python": 15.749792015412822,
+        "cpp": 4.8312710132449865
+      }
+    }
+  ],
+  "steps_per_run": 60,
+  "integrated": [
+    {
+      "seed": 701,
+      "python": {
+        "elapsed_s": 3.9066357919946313,
+        "solver_fallback_pct": 0.0,
+        "controller_time_p50_ms": 47.4418964877259,
+        "controller_time_p95_ms": 57.703214208595426,
+        "deadline_miss_pct": 1.6666666666666667
+      },
+      "cpp": {
+        "elapsed_s": 2.8928018329897895,
+        "solver_fallback_pct": 0.0,
+        "controller_time_p50_ms": 36.1062080191914,
+        "controller_time_p95_ms": 46.002665226114914,
+        "deadline_miss_pct": 0.0
+      },
+      "max_abs_diff": {
+        "commands": 3.8245789232088656e-05,
+        "true_states": 1.332652092522757e-05,
+        "estimated_states": 1.1807932307927871e-05,
+        "covariances": 2.7921880147996347e-06
+      },
+      "outside_tolerance": {
+        "commands": 8,
+        "true_states": 1,
+        "estimated_states": 0,
+        "covariances": 0
+      },
+      "different_fallbacks": 0,
+      "different_iteration_counts": 21,
+      "passed": false
+    },
+    {
+      "seed": 702,
+      "cpp": {
+        "elapsed_s": 2.9901189589872956,
+        "solver_fallback_pct": 0.0,
+        "controller_time_p50_ms": 38.85243751574308,
+        "controller_time_p95_ms": 58.13177772215566,
+        "deadline_miss_pct": 1.6666666666666667
+      },
+      "python": {
+        "elapsed_s": 3.9607833749614656,
+        "solver_fallback_pct": 0.0,
+        "controller_time_p50_ms": 49.27435450372286,
+        "controller_time_p95_ms": 58.49393160024189,
+        "deadline_miss_pct": 1.6666666666666667
+      },
+      "max_abs_diff": {
+        "commands": 0.005386327318565032,
+        "true_states": 0.0016978739238782126,
+        "estimated_states": 0.0007548571076113064,
+        "covariances": 0.0015628899066006952
+      },
+      "outside_tolerance": {
+        "commands": 71,
+        "true_states": 268,
+        "estimated_states": 256,
+        "covariances": 147
+      },
+      "different_fallbacks": 0,
+      "different_iteration_counts": 37,
+      "passed": false
+    },
+    {
+      "seed": 703,
+      "python": {
+        "elapsed_s": 3.882932999986224,
+        "solver_fallback_pct": 0.0,
+        "controller_time_p50_ms": 49.686708487570286,
+        "controller_time_p95_ms": 54.229935436160304,
+        "deadline_miss_pct": 1.6666666666666667
+      },
+      "cpp": {
+        "elapsed_s": 2.9359269159613177,
+        "solver_fallback_pct": 0.0,
+        "controller_time_p50_ms": 40.131354006007314,
+        "controller_time_p95_ms": 43.508888946962536,
+        "deadline_miss_pct": 0.0
+      },
+      "max_abs_diff": {
+        "commands": 0.0004558114388140133,
+        "true_states": 1.982235528474874e-05,
+        "estimated_states": 9.203861559892168e-05,
+        "covariances": 4.656193795771202e-05
+      },
+      "outside_tolerance": {
+        "commands": 14,
+        "true_states": 1,
+        "estimated_states": 6,
+        "covariances": 3
+      },
+      "different_fallbacks": 0,
+      "different_iteration_counts": 38,
+      "passed": false
+    },
+    {
+      "seed": 704,
+      "cpp": {
+        "elapsed_s": 2.8289705829811282,
+        "solver_fallback_pct": 0.0,
+        "controller_time_p50_ms": 37.19922949676402,
+        "controller_time_p95_ms": 41.30019344447646,
+        "deadline_miss_pct": 0.0
+      },
+      "python": {
+        "elapsed_s": 3.867897415999323,
+        "solver_fallback_pct": 0.0,
+        "controller_time_p50_ms": 48.373416502727196,
+        "controller_time_p95_ms": 53.91975975071543,
+        "deadline_miss_pct": 1.6666666666666667
+      },
+      "max_abs_diff": {
+        "commands": 3.574210827217428e-05,
+        "true_states": 1.5056449729836108e-05,
+        "estimated_states": 1.4941480968276577e-05,
+        "covariances": 1.5254349275739543e-05
+      },
+      "outside_tolerance": {
+        "commands": 3,
+        "true_states": 6,
+        "estimated_states": 6,
+        "covariances": 0
+      },
+      "different_fallbacks": 0,
+      "different_iteration_counts": 1,
+      "passed": false
+    }
+  ],
+  "shadow": {
+    "calls": 120,
+    "max_shift_and_cov_error": [
+      5.932459520375036e-15,
+      8.429671891074797e-16
+    ]
+  },
+  "loop_atol": 1e-05,
+  "loop_rtol": 1e-05,
+  "passed": false
+}

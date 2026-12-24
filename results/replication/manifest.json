@@ -1,0 +1,32 @@
+{
+  "split": true,
+  "start": 3000,
+  "seeds": 40,
+  "workers": 3,
+  "platform": "macOS-15.5-arm64-arm-64bit-Mach-O",
+  "python": "3.13.5",
+  "numpy": "2.2.6",
+  "scipy": "1.15.3",
+  "files": {
+    "CMakeLists.txt": "76fdc498fa9bd38a028a0afa298e9bc4cba1d1b5cdf69fc525b83eb22c242914",
+    "data/cota.csv": "91f74957cd33e44dd1785fdda501cf36536dd17653ffc8c482993a17577f98eb",
+    "data/slalom.csv": "48b9e6517e51bd0f4b716541dfaa24ff55a03bf135f73174654f79a41346b8c3",
+    "include/ctrv/bicycle.hpp": "f78a950f0f22115b1707ffa674ac24334f154f4aab39ac8622963af12ca83e1e",
+    "include/ctrv/core.hpp": "307240e9c958c2edf9bcbc0916ec80d32f35ccf978ca44b8644ec89f8f82f24a",
+    "python/bench.py": "762e43fe750ec3bed70c16005e689ea3f397b3201c7014b735b8a307ebbfde33",
+    "python/bicycle.py": "b95ed2b33c6fe0b1cf4e370637ee9fdd8beceed681a2ab6fe7f0cc1ff8119a58",
+    "python/compare_vehicle.py": "e712441cec7ae5e88664fd8b1cc926589c743e0f2937e4f2f1aca02eddf66a1f",
+    "python/lab.py": "37206c7c0ed77bad1ed1fdb2564a83a6acfbac56c8140e9a46eae250017b864f",
+    "python/profile_vehicle.py": "13d3f51c98753cee0464f89e701c49aa4c6b23ac87ef89343d7c2d8b9b89d3c0",
+    "python/reference.py": "751d4bfa8c921e5c62bd690e283d3bd309500df79286ce71b044f9ab667808ca",
+    "src/bicycle.cpp": "b8d9376f6c8b2f8db3d85de71d69d5e4b5421f7c4cc18fe333323a63ecf08aa2",
+    "src/control.cpp": "f800b828321fecb463cbc9f1ab36ae11e724881da246eff9d15784e8b9f7fd86",
+    "src/filter.cpp": "083cbb801169f022a1e7fc448774806f317d7571cd4b8a394045aa67047b5a9c",
+    "src/model.cpp": "8b12215263117b6f2ba73dc59b96d6d768b6ee71fbb6bfda1c6d0875c9900e19",
+    "src/simulation.cpp": "998f9816ceccb6d6caee7d4baf0a0517924b0e229af99ec4b4c0c6d4d01a763b"
+  },
+  "library_sha256": "0ca19659ba262be970df9c71673233ba46822ff1abf9b04c0336c08b10c69633",
+  "runs": 3840,
+  "failures": 0,
+  "wall_s": 3.66779375000624
+}
