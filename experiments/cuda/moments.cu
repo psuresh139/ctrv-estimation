@@ -27,7 +27,9 @@ __device__ Force axle(double vx, double vy, double a, double delta, double w,
                       double mu) {
   const double budget = mu * 1500. * 9.81 * w;
   double fx = clip(1500. * a * w, -budget, budget);
-  double avail = sqrt(fmax(0., budget * budget - fx * fx));
+  // Factoring the difference of squares keeps residual grip exactly zero
+  // at saturation, including when CUDA contracts a multiply and subtract.
+  double avail = sqrt((budget - fabs(fx)) * (budget + fabs(fx)));
   double slip = delta - atan2(vy, sqrt(vx * vx + .25));
   double v2 = vx * vx + vy * vy;
   return {fx, sqrt(v2 / (v2 + .25)) * avail *
