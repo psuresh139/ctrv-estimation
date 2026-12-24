@@ -77,6 +77,7 @@ class Trial:
         return {
             key: np.asarray([d[key] for d in stream])
             for stream in (self.actions, self.readings)
+            if stream
             for key in stream[0]
         }
 

@@ -55,3 +55,31 @@ The CUDA library is a synchronous benchmark adapter with one reusable workspace,
 | 2ec3b13 | Matched-input diagnosis and symmetric-root probe |
 
 The core `tests/audit.py` protects the older five-state studies. Those manifests remain unchanged. All new source sits under `experiments/`.
+
+## Control and perception review
+
+Use the WSL environment variables above with a fresh run directory. These are development experiments on a continuous course without traffic, planned stops or obstacles. The controller overrides are disabled unless a trial explicitly requests them.
+
+```bash
+export PYTHONPATH="$PWD/experiments/iteration2:$PWD/experiments/cuda:$PYTHONPATH"
+"$CPY" -m unittest test_control test_perception test_trial test_parity2
+"$CPY" experiments/iteration2/run2.py "$run/routes" --workers 8
+bash experiments/cuda/build.sh
+"$CPY" experiments/cuda/parity2.py "$run/parity2.json"
+"$CPY" experiments/cuda/outage.py "$run/outage"
+```
+
+The 32 routes used 0a6e279, the short CUDA pairs a6b90db, and the GPS-loss CUDA probe 8eabe6a. The latter overlapped CPU trials. Use these runs for numerical comparison only. The original desktop results are in separate folders named round2-0a6e279, parity2-a6b90db and outage-8eabe6a. Fixed seeds are published development cases.
+
+To audit the published results on the Mac, extract the tarballs in runs/ from the study archive. From the project root use a new output path. The stall check deliberately compares against the original desktop archive exactly. Changing the numerical environment can break that check.
+
+```bash
+for name in combined-09f4b7b round2-0a6e279 outage-8eabe6a; do
+  tar -xzf "runs/$name.tar.gz" -C runs
+done
+python experiments/iteration2/check.py runs/round2-0a6e279 runs/combined-09f4b7b build/review
+python experiments/iteration2/check_gpu.py runs/outage-8eabe6a
+python experiments/iteration2/plot.py runs/round2-0a6e279 runs/outage-8eabe6a build/review/overview.png
+```
+
+See [the report](../ITERATION2.md), [control audit](iteration2/CONTROL.md), [perception audit](iteration2/PERCEPTION.md) and [solver diagnostic](cuda/PARITY2.md).
