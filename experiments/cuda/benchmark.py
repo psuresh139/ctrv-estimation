@@ -120,7 +120,7 @@ def validate(bench, x, u, mu):
         )
     )
     delta = {}
-    for w in (0, 1, 4, 8):
+    for w in (0, 1, 4, 8, 16):
         got = bench.run(x, u, mu, w)
         for a, b in zip(got, ref):
             if not (np.isfinite(a).all() and np.isfinite(b).all()):
@@ -136,7 +136,7 @@ def measure(b, x, u, repeats):
     for n in [1, 20, 160, 640, 2560]:
         a = x[:n]
         c = u[:n]
-        workers = [0, 1, 4, 8] if n > 1 else [0, 1]
+        workers = [0, 1, 4, 8, 16] if n > 1 else [0, 1]
         for w in workers:
             b.run(a, c, 0.9, w)
         for i in range(repeats):
