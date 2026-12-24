@@ -4,6 +4,7 @@ from pathlib import Path
 import sys, json, os
 import numpy as np
 from lateral import Lateral
+from lateral2 import Shield
 from ctrv.vehicle import step_vehicle
 
 
@@ -21,10 +22,18 @@ def evaluate(source, k=64):
             d["speed_caps"][k],
             0.9,
         )
+        alt2, info2 = Shield().apply(
+            y,
+            np.diag(d["variance"][k]),
+            u,
+            d["commands"][k - 1],
+            d["speed_caps"][k],
+            0.9,
+        )
         applied = d["applied_commands"][k]
         perturbation = applied - u
         rows = []
-        for name, cmd in (("original", u), ("trimmed", alt)):
+        for name, cmd in (("original", u), ("trimmed", alt), ("shield", alt2)):
             for noise, mask in (
                 ("both", [1, 1]),
                 ("steering", [0, 1]),
@@ -60,6 +69,8 @@ def evaluate(source, k=64):
             estimated_speed=y[2],
             demand=u.tolist(),
             trimmed=alt.tolist(),
+            shield=alt2.tolist(),
+            shield_stress=info2["predicted_ay"],
             stress=info["predicted_ay"],
             cases=rows,
         )

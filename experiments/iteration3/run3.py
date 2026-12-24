@@ -28,6 +28,7 @@ from run2 import (
 )
 from bias import Bias, AnchoredBias, fuse_anchor
 from lateral import Lateral
+from lateral2 import Shield
 
 # FRESH here refers to the four archived round-two cases.
 OLD = FRESH
@@ -41,6 +42,19 @@ JOBS += [
     for case, s in NEW
     for f in ("clean", "burst", "negative", "delayed")
     for v in ("robust", "lateral", "combined")
+]
+
+
+SUPPLEMENT = [(case, s, "clean", "shield") for case, s in OLD]
+SUPPLEMENT += [(case, s, "burst", "position") for case, s in OLD]
+SUPPLEMENT += [
+    (case, s, f, "shield_joint")
+    for case, s in NEW
+    for f in ("clean", "burst", "negative", "delayed")
+]
+SUPPLEMENT += [(case, s, "clean", "shield") for case, s in NEW]
+SUPPLEMENT += [
+    (case, s, f, "shield") for case, s in NEW for f in ("burst", "negative", "delayed")
 ]
 
 
@@ -59,13 +73,23 @@ class Experiment(Trial):
         super().__init__(fault, "robust")
         self.variant = variant
         self.brake = False
-        self.use_anchor = variant in ("direct", "joint", "combined")
+        self.offset_xy = np.zeros(2)
+        self.use_anchor = variant in ("direct", "joint", "combined", "shield_joint")
         self.lateral = Lateral() if variant in ("lateral", "combined") else None
+        if variant in ("shield", "shield_joint"):
+            self.lateral = Shield()
         self.tracker = (
             AnchoredBias()
-            if variant in ("joint", "combined")
+            if variant in ("joint", "combined", "shield_joint")
             else Bias() if variant == "model" else None
         )
+
+    def planning_belief(self, x):
+        if self.variant != "position":
+            return x
+        shifted = x.copy()
+        shifted[:2] += self.offset_xy
+        return shifted
 
     def control(self, x, p, u, previous, cap, mu):
         out = super().control(x, p, u, previous, cap, mu)
@@ -79,7 +103,11 @@ class Experiment(Trial):
         self.brake = False
         if self.lateral is not None:
             out, info = self.lateral.apply(x, p, out, previous, cap, mu)
-            d.update(trimmed=info["modified"], stress_ay=info["predicted_ay"])
+            d.update(
+                trimmed=info["modified"],
+                stress_ay=info["predicted_ay"],
+                nonlinear=info.get("evaluated", False),
+            )
         return out
 
     def wheel(self, x, p, z, anchor=None):
@@ -100,8 +128,15 @@ class Experiment(Trial):
                 x, p, _ = fuse_anchor(x, p, anchor)
             state, cov, diag = fuse(x, p, z)
         self.brake = self.variant == "brake" and diag["weight"] == 0.0
+        # Isolate the position channel of a slip. A diagnostic only.
+        # Integrate rejected speed residuals along the current estimated heading.
+        if self.variant == "position" and diag["weight"] == 0.0:
+            self.offset_xy += (
+                0.1 * diag["innovation_mps"] * np.array([np.cos(x[3]), np.sin(x[3])])
+            )
         self.readings.append(
             dict(
+                planning_offset=self.offset_xy.copy(),
                 wheel_reading=z,
                 shift=shift,
                 dropped=dropped,
@@ -177,7 +212,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("out", type=Path)
     parser.add_argument("--workers", type=int, default=8)
+    parser.add_argument("--supplement", action="store_true")
     args = parser.parse_args()
+    if args.supplement:
+        JOBS = SUPPLEMENT
     OUT = args.out
     OUT.mkdir(parents=True, exist_ok=False)
     manifest = dict(

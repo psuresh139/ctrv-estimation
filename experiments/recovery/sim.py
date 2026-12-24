@@ -146,15 +146,19 @@ def run_vehicle_simulation(
     for k in range(steps):
         tick = perf_counter()
         surface = patch_mu if patch_mu is not None and 15 <= times[k] < 25 else mu
+        belief = estimated[k]
+        # Diagnostic perturbations affect planning only, never estimator history.
+        if recovery and recovery.lost and hasattr(intervention, "planning_belief"):
+            belief = intervention.planning_belief(belief)
         # Local nearest-path search avoids distant branch jumps. Projection
         # is monotonic, while lateral error remains in the tracking objective.
         end = min(len(path["arc"]), index + 40)
         distance = np.sum(
-            (path["states"][index:end, :2] - estimated[k, :2]) ** 2, axis=1
+            (path["states"][index:end, :2] - belief[:2]) ** 2, axis=1
         )
         reanchors.append(bool(recovery and recovery.reanchor))
         index = (
-            recovery.index(path, index, estimated[k])
+            recovery.index(path, index, belief)
             if recovery
             else index + int(np.argmin(distance))
         )
@@ -164,10 +168,10 @@ def run_vehicle_simulation(
         cap = limits.max_speed
         if selected is not None and selected.speed_control:
             cap, _, _ = selected.speed_cap(
-                estimated[k], covariance[k], nominal, path["curvature"][index], surface
+                belief, covariance[k], nominal, path["curvature"][index], surface
             )
         if recovery:
-            cap = recovery.cap(cap, estimated[k], covariance[k])
+            cap = recovery.cap(cap, belief, covariance[k])
         X, U = rolling_reference(
             path,
             progress,
@@ -178,7 +182,7 @@ def run_vehicle_simulation(
             surface,
         )
         command, diagnostic = controller.command(
-            estimated[k],
+            belief,
             covariance[k],
             X,
             U,
