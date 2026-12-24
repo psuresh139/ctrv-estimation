@@ -47,6 +47,7 @@ def run_vehicle_simulation(
     prepared=None,
     prediction_model="bounded",
     acceleration_constraints=None,
+    intervention=None,
 ):
     variant = policy
     recovery = (
@@ -179,6 +180,10 @@ def run_vehicle_simulation(
             selected,
             speed_cap=cap if selected is not None and selected.speed_control else None,
         )
+        if intervention is not None:
+            command = intervention.control(
+                estimated[k], covariance[k], command, previous, cap, surface
+            )
         diagnostic["computation_s"] = perf_counter() - tick
         previous = command
         commands.append(command)
@@ -250,7 +255,8 @@ def run_vehicle_simulation(
         if recovery:
             recovery.observe(gps, info["gated"])
         if wheel and not gps:
-            estimated[k + 1], covariance[k + 1] = wheel_update(
+            update = wheel_update if intervention is None else intervention.wheel
+            estimated[k + 1], covariance[k + 1] = update(
                 estimated[k + 1], covariance[k + 1], true[k + 1, 2] + wheel_noise[k]
             )
         innovations.append(info)
