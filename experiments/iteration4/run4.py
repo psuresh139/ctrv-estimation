@@ -30,7 +30,16 @@ DEV += [
     for c, s in NEW
     for f in ("clean", "burst", "negative", "delayed")
 ]
-SUITES = {"dev": DEV}
+# Both fresh seeds see both onsets. Reference readings arrive between fault boundaries.
+PHASE = {5800: 3, 5801: 7}
+FRESH = [
+    (c, s, f, v)
+    for c in ("early", "late")
+    for s in PHASE
+    for f in ("clean", "burst", "negative", "delayed")
+    for v in ("baseline", "stack")
+]
+SUITES = {"dev": DEV, "fresh": FRESH}
 
 
 class Route(Experiment):
@@ -41,9 +50,15 @@ class Route(Experiment):
             "yaw_limit": "limited",
         }.get(variant, "shield")
         super().__init__(fault, base)
-        self.path = ReturnPath(variant if variant in ("preview", "settle") else None)
-        self.yaw = Yaw() if variant in ("yaw", "yaw_limit") else None
-        self.adapt = variant in ("estimate", "adaptive")
+        self.path = ReturnPath(
+            "settle"
+            if variant == "stack"
+            else variant if variant in ("preview", "settle") else None
+        )
+        if variant in ("baseline", "stack"):
+            self.limited = True
+        self.yaw = Yaw() if variant in ("yaw", "yaw_limit", "stack") else None
+        self.adapt = variant in ("estimate", "adaptive", "stack")
         self.anchor_phase = 0
         if self.adapt:
             self.use_anchor = True
@@ -76,7 +91,12 @@ class Route(Experiment):
 
 
 def one(job):
-    return run_job(job, Route, PREPARED, OUT)
+    def make(fault, variant):
+        trial = Route(fault, variant)
+        trial.anchor_phase = PHASE.get(job[1], 0)
+        return trial
+
+    return run_job(job, make, PREPARED, OUT)
 
 
 if __name__ == "__main__":
@@ -94,6 +114,7 @@ if __name__ == "__main__":
         suite=args.suite,
         anchor_sd_mps=0.15,
         anchor_period_ticks=10,
+        anchor_phase_by_seed={s: PHASE.get(s, 0) for _, s, _, _ in jobs},
         scenarios=CASES,
         policy=POLICY,
         python=platform.python_version(),
