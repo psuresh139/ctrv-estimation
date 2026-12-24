@@ -132,6 +132,13 @@ def run_vehicle_simulation(
     wheel_noise = np.random.default_rng(np.random.SeedSequence([seed, 41209])).normal(
         0, 0.2, steps
     )
+    # Optional independent synthetic ground speed at 1 Hz during loss.
+    anchors = getattr(intervention, "use_anchor", False)
+    if anchors:
+        anchor_noise = np.random.default_rng(np.random.SeedSequence([seed, 87231])).normal(
+            0, .15, steps
+        )
+    missing_ticks = 0
     gps_mask = []
     indices = []
     reanchors = []
@@ -256,9 +263,15 @@ def run_vehicle_simulation(
             recovery.observe(gps, info["gated"])
         if wheel and not gps:
             update = wheel_update if intervention is None else intervention.wheel
+            measurements = [true[k + 1, 2] + wheel_noise[k]]
+            if anchors and missing_ticks % 10 == 0:
+                measurements.append(true[k + 1, 2] + anchor_noise[k])
             estimated[k + 1], covariance[k + 1] = update(
-                estimated[k + 1], covariance[k + 1], true[k + 1, 2] + wheel_noise[k]
+                estimated[k + 1], covariance[k + 1], *measurements
             )
+            missing_ticks += 1
+        else:
+            missing_ticks = 0
         innovations.append(info)
         loop_times.append(perf_counter() - tick)
         # Completion is evaluated from truth; it does not steer the controller.
