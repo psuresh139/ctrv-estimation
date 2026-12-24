@@ -34,7 +34,7 @@ def tighten(upper, lower):
     return result
 
 
-def simulate(bench, prepared, seed, cuda, grid):
+def simulate(bench, prepared, seed, cuda, grid, *, runner=run_vehicle_simulation, seconds=6.):
     trace = []
     original = bu.command_moments
     setup, update, warm = osqp.OSQP.setup, osqp.OSQP.update, osqp.OSQP.warm_start
@@ -69,10 +69,11 @@ def simulate(bench, prepared, seed, cuda, grid):
           patch.object(osqp.OSQP, "setup", lambda self, **kw: setup(self, **capture(kw))),
           patch.object(osqp.OSQP, "update", lambda self, **kw: update(self, **capture(kw))),
           patch.object(osqp.OSQP, "warm_start", start)):
-        result = run_vehicle_simulation(seed=seed, prepared=prepared, estimator="ukf",
+        result = runner(seed=seed, prepared=prepared, estimator="ukf",
                                         policy="uncertainty", prediction_model="bounded",
-                                        duration=6.)
-    if len(trace) != 60 or (cuda and calls != 60):
+                                        duration=seconds)
+    ticks = round(seconds * 10)
+    if len(trace) != ticks or (cuda and calls != ticks):
         raise RuntimeError("Incomplete horizon or QP capture")
     return result, trace
 
