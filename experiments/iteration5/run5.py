@@ -34,11 +34,15 @@ DEV = [("early", s, f) for s in (5800, 5801) for f in ("clean", "delayed")]
 SUITES["pilot"] = [(*job, v) for job in DEV for v in ("release", "guide")]
 
 
+GAINS = {"guide": 0.085, "half": 0.04, "medium": 0.06}
+SUITES["gentle"] = [(*job, v) for job in DEV for v in ("half", "medium")]
+
+
 class Rejoin(Route):
     def __init__(self, fault, variant):
         super().__init__(fault, "stack")
         self.release = Release()
-        self.guidance = Guidance() if variant == "guide" else None
+        self.guidance = Guidance(GAINS[variant]) if variant in GAINS else None
         self.age = None
 
     def govern_belief(self, path, index, x, p, cap, accepted, lost):

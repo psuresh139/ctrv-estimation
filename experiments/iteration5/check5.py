@@ -50,7 +50,9 @@ def record(folder, job, manifest):
         np.testing.assert_array_equal(d["return_tick"][i:], np.arange(len(x) - 1 - i))
         np.testing.assert_array_equal(d["after_guard"][:, 0], d["after_guide"][:, 0])
         delta = d["after_guide"][:, 1] - d["after_guard"][:, 1]
-        assert np.max(abs(delta)) <= 0.085 + 1e-12
+        assert (
+            np.max(abs(delta)) <= {"half": 0.04, "medium": 0.06}.get(v, 0.085) + 1e-12
+        )
         assert np.max(abs(np.diff(delta))) <= 0.012 + 1e-12
         assert (delta[:i] == 0.0).all() and (delta[i + 73 :] == 0.0).all()
         if v == "release":
@@ -194,7 +196,15 @@ if __name__ == "__main__":
             ),
             Path(out),
         )
-    elif kind in ("guide", "release"):
+    elif kind == "gentle":
+        review(
+            PILOT,
+            dict(
+                stack=root / "fresh4-3eeaa74", half=root / folder, medium=root / folder
+            ),
+            Path(out),
+        )
+    elif kind in ("guide", "release", "half", "medium"):
         ref = root / "reference5-1c4d302"
         review(CASES, {"baseline": ref, "stack": ref, kind: root / folder}, Path(out))
     else:

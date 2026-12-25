@@ -6,7 +6,8 @@ from ctrv.constants import DT
 
 
 class Guidance:
-    def __init__(self):
+    def __init__(self, gain=0.085):
+        self.gain = gain
         self.trim = 0.0
 
     def apply(self, x, p, u, alignment, age):
@@ -24,7 +25,7 @@ class Guidance:
             bound = np.arctan2(2.05 * L.wheelbase, speed**2)
             side = -np.sign(e)
             room = max(0.0, bound - side * u[1])
-            target = side * min(room, 0.085 * strength)
+            target = side * min(room, self.gain * strength)
         self.trim += np.clip(target - self.trim, -0.12 * DT, 0.12 * DT)
         # Always obey the base hard envelope. The existing Shield, yaw and
         # fallback screens follow this candidate in that order.
