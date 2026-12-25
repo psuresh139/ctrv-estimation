@@ -118,3 +118,37 @@ All arms use the continuous-course round-two startup and restart guard. The base
 The tables identify archived rows and repeat runs. Summary means give equal weight to each route. Reject counts exclude scripted drops. The anchor count is the number of reference readings supplied. Bias diagnostics are blank where no bias is estimated. For delayed offsets the bias RMSE window begins at onset. Along and across errors use the true body axes during the final six seconds of loss for evaluation. No trace-derived truth enters the controller.
 
 [Round-three findings](../ITERATION3.md) · [Observation model](iteration3/BIAS.md) · [Initial steering analysis](iteration3/LATERAL.md)
+
+## Adaptive bias, GPS return and yaw acceleration
+
+Use the pinned CPY and environment from the desktop setup above. The development batch ran at b29f56a. The new-seed batch and reversal replay used 3eeaa74. The detector stress test ran at a4a7bd1. Use a new run directory. Original reports use the named archives so a later rerun does not overwrite historical data.
+
+```bash
+export PYTHONPATH="$PWD/experiments/iteration4:$PWD/experiments/iteration3:$PWD/experiments/iteration2:$PWD/experiments/cuda:$PYTHONPATH"
+"$CPY" -m unittest test_route test_adaptive test_yaw test_run3 test_lateral2 test_lateral test_bias test_trial test_control test_perception test_parity2
+"$CPY" experiments/iteration4/run4.py dev "$run/dev" --workers 8
+"$CPY" experiments/iteration4/run4.py fresh "$run/fresh" --workers 8
+"$CPY" experiments/iteration4/reversal.py "$CTRV_RUNS" "$run/reversal"
+"$CPY" experiments/iteration4/contrast.py "$run/contrast"
+```
+
+For the distributed archive, extract the following in the project root. The Mac audit requires NumPy, SciPy and assertions enabled. The figure uses Matplotlib. Use a new build directory for each audit.
+
+```bash
+for name in round2-0a6e279 extra-1697982 fallback-12bd02d dev4-b29f56a fresh4-3eeaa74; do
+  if [ ! -d "runs/$name" ]; then tar -xzf "runs/$name.tar.gz" -C runs; fi
+done
+python experiments/iteration4/check4.py runs build/round4
+PYTHONPATH="$PWD/experiments/reference" python experiments/iteration4/plot4.py runs build/round4
+```
+
+Each row pair identifies an experiment by comparison, case, seed and fault. The development rows reuse archived controls, including the same four clean routes for the preview and alignment comparisons. Count the reused baseline once per contrast. In the fresh rows each route is new.
+
+- `preview` and `settle` add curvature preview and, for the latter, an alignment condition. Both use the prior Shield controller and wheel outlier rejection.
+- `yaw` and `yaw_limit` isolate the reversal limiter. Their prior controllers use joint fusion with Shield, respectively without and with fallback limiting.
+- `estimate` and `adaptive` add switched bias estimation to the robust wheel estimator, respectively without and with Shield. Both use a separate speed reference at 1 Hz. Switch time is relative to the start of signal loss. The position correction includes the ordinary wheel update on the activation sample.
+- In the fresh comparison `baseline` uses robust wheel fusion, Shield and the fallback limiter. `stack` adds adaptive estimation with the independent reference, the yaw limiter and the alignment-based return policy.
+- Distances and time are scored separately. The next-40-metre score weights squared cross-track error by travel, splitting the last step at 40 m. Unsettled time counts samples in the first ten seconds from the accepted fix with position or tracking error above 2 m. The earlier stable-time metric instead marks the start of the first qualifying two-second interval.
+- The detector-only study uses independent paired errors and no upstream vehicle filter. It does not simulate closed-loop dynamics. Its checks of shifts, slip and late bias are separate from the 56 routes.
+
+[Findings](../ITERATION4.md) · [Adaptive estimator](iteration4/ADAPTIVE.md) · [Yaw model](iteration4/YAW.md)

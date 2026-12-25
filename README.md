@@ -1,6 +1,8 @@
 # CTRV Lab
 
-**Latest desktop review** · [Speed bias, steering and slip](ITERATION3.md) · [Figure](results/iteration3/overview.png) · [Audited comparisons](results/iteration3/summary.csv)
+**Latest desktop review** · [Adaptive bias, GPS return and yaw](ITERATION4.md) · [Figure](results/iteration4/overview.png) · [Matched outcomes](results/iteration4/summary.csv)
+
+**Round three** · [Speed bias, steering and slip](ITERATION3.md) · [Figure](results/iteration3/overview.png) · [Audited comparisons](results/iteration3/summary.csv)
 
 **Round two** · [Startup, stall recovery, wheel faults and CUDA feedback](ITERATION2.md) · [Figure](results/iteration2/overview.png) · [32 audited routes](results/iteration2/runs.csv)
 

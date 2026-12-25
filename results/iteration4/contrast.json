@@ -1,0 +1,49 @@
+{
+  "commit": "a4a7bd10a72d2c454267713b12137b71ffcd8e4c",
+  "n": 20000,
+  "seed": 814031,
+  "results": [
+    {
+      "fault": "clean",
+      "activations": 460,
+      "premature": 0,
+      "on_or_after": 460,
+      "median_delay_s": 6.4
+    },
+    {
+      "fault": "burst",
+      "activations": 425,
+      "premature": 0,
+      "on_or_after": 425,
+      "median_delay_s": 6.7
+    },
+    {
+      "fault": "small",
+      "activations": 8821,
+      "premature": 0,
+      "on_or_after": 8821,
+      "median_delay_s": 6.3
+    },
+    {
+      "fault": "positive",
+      "activations": 19747,
+      "premature": 0,
+      "on_or_after": 19747,
+      "median_delay_s": 3.6
+    },
+    {
+      "fault": "negative",
+      "activations": 19736,
+      "premature": 0,
+      "on_or_after": 19736,
+      "median_delay_s": 3.6
+    },
+    {
+      "fault": "delayed",
+      "activations": 17293,
+      "premature": 87,
+      "on_or_after": 17206,
+      "median_delay_s": 3.1
+    }
+  ]
+}
