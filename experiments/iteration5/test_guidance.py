@@ -2,7 +2,7 @@
 
 import unittest
 import numpy as np
-from run5 import Rejoin, SUITES
+from run5 import Rejoin, SUITES, crossing
 from guidance import Guidance
 from check5 import CASES
 
@@ -42,6 +42,19 @@ class GuidanceTest(unittest.TestCase):
         np.testing.assert_array_equal(
             Guidance().apply(self.x, self.p, self.u, self.alignment, 0), self.u
         )
+
+    def test_crossing(self):
+        for s in (-1, 1):
+            self.x[2], self.x[4], self.x[7] = 10.0, -0.15 * s, -0.03 * s
+            self.u[1] = 0.04 * s
+            np.testing.assert_allclose(
+                crossing(self.x, self.p, self.u), [0.5, 0.01 * s]
+            )
+            self.x[4] *= -1.0
+            np.testing.assert_array_equal(crossing(self.x, self.p, self.u), self.u)
+            self.x[4] *= -1.0
+            self.x[2] = 4.0
+            np.testing.assert_array_equal(crossing(self.x, self.p, self.u), self.u)
 
     def test_matching(self):
         self.assertEqual(

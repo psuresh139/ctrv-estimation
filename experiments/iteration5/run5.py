@@ -46,9 +46,38 @@ SUITES["replay"] = [
 ]
 
 
+SUITES["guard"] = [(*job, "guard") for job in SCENARIOS]
+SUITES["prior"] = [(*job[:3], "guard") for job in SUITES["replay"]]
+# Untouched validation with the same phase design on an additional two seeds.
+PHASE.update({6000: 2, 6001: 8})
+SUITES["validation"] = [
+    ("early" if (s + i) % 2 == 0 else "late", s, f, v)
+    for s in (6000, 6001)
+    for i, f in enumerate(FAULTS)
+    for v in ("stack", "guard")
+]
+
+
+def crossing(x, p, u):
+    """Avoid a large demand jump across neutral before yaw changes sign."""
+    out = u.copy()
+    sign = np.sign(u[1])
+    if (
+        x[2] + 2 * np.sqrt(p[2, 2]) >= 8.0
+        and sign * x[4] < -0.04
+        and sign * x[7] <= 0.0
+        and sign * (u[1] - x[7]) > 0.04
+    ):
+        out[1] = x[7] + sign * 0.04
+    return out
+
+
 class Rejoin(Route):
     def __init__(self, fault, variant):
         super().__init__(fault, "stack")
+        self.protected = variant == "guard"
+        if self.protected:
+            variant = WINNER
         self.release = Release()
         self.guidance = Guidance(GAINS[variant]) if variant in GAINS else None
         self.age = None
@@ -63,6 +92,9 @@ class Rejoin(Route):
             self.age += 1
         self.alignment = assess(path, index, x, p)
         result = self.release.update(path, index, x, p, cap, accepted, lost)
+        if self.protected and self.age is not None:
+            # Leave headroom for speed error and actuator lag on fast straights.
+            result = min(result, 12.5)
         if not 0.0 < result <= cap:
             raise ValueError("Recovery must respect the upstream cap")
         return result
@@ -73,7 +105,12 @@ class Rejoin(Route):
         )
         if self.guidance is None:
             return u.copy()
-        return self.guidance.apply(x, p, u, self.alignment, self.age)
+        out = self.guidance.apply(x, p, u, self.alignment, self.age)
+        if self.protected:
+            self.actions[-1]["before_crossing"] = out.copy()
+            if self.age is not None:
+                out = crossing(x, p, out)
+        return out
 
 
 def one(job):
