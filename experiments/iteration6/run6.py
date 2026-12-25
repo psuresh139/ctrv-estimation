@@ -61,6 +61,15 @@ SUITES["additional"] = [
 ]
 
 
+PHASE.update({6200: 1, 6201: 7})
+SUITES["validation"] = [
+    ("early" if (s + i) % 2 == 0 else "late", s, f, v)
+    for s in (6200, 6201)
+    for i, f in enumerate(run5.FAULTS)
+    for v in ("center", "smooth")
+]
+
+
 class Candidate(run5.Rejoin):
     def __init__(self, fault, variant):
         super().__init__(fault, "center")
