@@ -187,3 +187,36 @@ python experiments/iteration5/compare5.py build/round5
 The audit expects new output directories and assertions enabled. For a local rerun, provide the new candidate directory name as the third argument and put its paired reference under the expected archive name in a separate audit root. Keep all historic archives intact.
 
 [Findings](../ITERATION5.md) · [Alignment](iteration5/ALIGNMENT.md) · [Speed release](iteration5/RELEASE.md)
+
+## Round six · Recovering time and testing steering reversals
+
+Use the WSL setup at the top of this guide and a new run directory. The desktop used separate source snapshots, eight workers except for ten on regression, four on bends and two on additional and braking, and the pinned CPU reference. `center` is the previous guarded controller including the round-five restart correction. The `combined` controller is identical between the regression and fresh suites.
+
+```bash
+export PYTHONPATH="$PWD/experiments/iteration6:$PWD/experiments/iteration5:$PWD/experiments/iteration4:$PWD/experiments/iteration3:$PWD/experiments/iteration2:$PWD/experiments/cuda:$PYTHONPATH"
+"$CPY" -m unittest test_round6 test_pace test_yaw6 test_guidance test_alignment test_release test_route test_adaptive test_yaw test_run3 test_lateral2 test_lateral test_bias test_trial test_control test_perception test_parity2
+for suite in reference pilot pace held regression fresh bends additional validation braking confirmation; do
+  workers=8
+  if [ "$suite" = regression ]; then workers=10; fi
+  if [ "$suite" = bends ]; then workers=4; fi
+  if [ "$suite" = additional ] || [ "$suite" = braking ]; then workers=2; fi
+  "$CPY" experiments/iteration6/run6.py "$suite" "$run/$suite" --workers "$workers"
+done
+```
+
+The archived versions are 45963ee (new references), a9247b0 (steering and acceleration separately), 6faf5f1 (immediate speed changes), 5b773da (delayed speed changes), 2a08df5 (revised yaw check and historical reruns) and 13becac (fresh comparison). The first two pilots are independent interventions on different cases. The immediate and delayed speed tests also include the first yaw check. Read the original and incident summaries separately. The fresh suite is the first untouched comparison. The bend probe was recorded at 4330a6b and de4ab5f. It is evaluated separately on two more untouched seeds at ca3ca93. The final braking replay and four additional confirmation pairs ran at 933c1fa. The composite check reconstructs the path from the simulation modules and also requires OSQP.
+
+To audit the bundled runs from the extracted root with NumPy, SciPy and Matplotlib, use the following commands with assertions enabled. For new runs, put the reference under the expected directory name in a separate audit root and preserve the archived comparison directories.
+
+```bash
+for name in prior5-5e02d4a guard5-5e02d4a validation5-5e02d4a center5-521370c reference6-45963ee pilot6-a9247b0 pace6-6faf5f1 held6-5b773da regression6-2a08df5 fresh6-13becac bends6-4330a6b additional6-de4ab5f validation6-ca3ca93 braking6-933c1fa confirmation6-933c1fa; do
+  if [ ! -d "runs/$name" ]; then tar -xzf "runs/$name.tar.gz" -C runs; fi
+done
+for name in pilot6-a9247b0 pace6-6faf5f1 held6-5b773da regression6-2a08df5 fresh6-13becac bends6-4330a6b additional6-de4ab5f validation6-ca3ca93 braking6-933c1fa confirmation6-933c1fa; do
+  python experiments/iteration6/check6.py runs "$name" "build/round6/${name%6-*}"
+done
+python experiments/iteration6/composite6.py runs build/round6
+python experiments/iteration6/plot6.py build/round6
+```
+
+[Results](../ITERATION6.md) · [Speed policy](iteration6/PACE.md) · [Yaw protection](iteration6/YAW.md)

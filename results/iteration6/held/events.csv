@@ -1,0 +1,5 @@
+case,seed,fault,variant,time_s,metric,value,limit,fallback,yaw_screen,yaw_risk,steer_noise_rad
+early,5903,burst,previous,33.0,yaw_acceleration,1.5664775947252498,1.5,False,False,0.0,0.05389056561923362
+early,5903,burst,held,33.0,yaw_acceleration,1.563479641444476,1.5,False,False,0.0,0.053890565619233624
+early,5903,delayed,previous,33.0,yaw_acceleration,1.5603779841842162,1.5,False,False,0.0,0.05389056561923362
+early,5903,delayed,held,33.0,yaw_acceleration,1.5584152881913482,1.5,False,False,0.0,0.05389056561923362

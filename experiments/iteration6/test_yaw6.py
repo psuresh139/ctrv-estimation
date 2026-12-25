@@ -12,7 +12,7 @@ sys.path[:0] = [
     str(HERE.parent / "iteration4"),
     str(HERE.parent / "reference"),
 ]
-from yaw6 import protect
+from yaw6 import protect, braking_reversal
 
 
 class ReversalTest(unittest.TestCase):
@@ -70,6 +70,21 @@ class ReversalTest(unittest.TestCase):
         self.prev[1] = -0.01
         self.x[5] = -0.01
         np.testing.assert_array_equal(amended(), self.u)
+
+    def test_braking_reversal(self):
+        self.x[6] = -2.0
+        self.u[1] = 0.065
+        self.prev[1] = -0.01
+        for s in (1, -1):
+            x = self.x.copy()
+            x[[4, 5, 7]] *= s
+            cmd = self.u * [1, s]
+            prev = self.prev * [1, s]
+            np.testing.assert_allclose(
+                braking_reversal(x, self.p, cmd, prev), [-0.5, s * 0.033]
+            )
+            x[6] = 0.0
+            np.testing.assert_array_equal(braking_reversal(x, self.p, cmd, prev), cmd)
 
     def test_invalid_uncertainty(self):
         self.p[7, 7] = -0.1

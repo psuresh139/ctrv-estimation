@@ -3,6 +3,7 @@ import numpy as np
 from run6 import Candidate, SUITES, FRESH
 from check6 import FRESH as CASES
 from drive import assist
+from slowdown import smooth
 
 
 class RecoveryTests(unittest.TestCase):
@@ -15,6 +16,36 @@ class RecoveryTests(unittest.TestCase):
             self.assertTrue(
                 set(s for _, s, _, _ in SUITES[name]).isdisjoint(k[1] for k in CASES)
             )
+
+    def test_final_validation_disjoint(self):
+        used = {
+            s
+            for k, jobs in SUITES.items()
+            if k not in ("validation", "braking")
+            for _, s, _, _ in jobs
+        }
+        group = SUITES["validation"]
+        self.assertTrue(used.isdisjoint({s for _, s, _, _ in group}))
+        self.assertEqual(len(set(group)), 16)
+        self.assertEqual(
+            {k[:3] for k in group if k[3] == "smooth"},
+            {k[:3] for k in group if k[3] == "center"},
+        )
+
+    def test_bend(self):
+        z = np.zeros((20, 8))
+        z[:, 2] = 6.0
+        z[8:, 2] = 5.0
+        path = dict(arc=np.arange(20.0), states=z)
+        x = np.zeros(8)
+        x[6] = -1.0
+        x[2] = 3.0
+        p = np.eye(8) * 0.25
+        self.assertEqual(smooth(path, 0, x, p, 5.8, 0.04), 5.0)
+        self.assertEqual(smooth(path, 0, x, p, 4.6, 0.04), 4.6)
+        self.assertEqual(smooth(path, 0, x, p, 5.8, 0.01), 5.8)
+        x[2] = 4.1
+        self.assertEqual(smooth(path, 0, x, p, 5.8, 0.04), 5.8)
 
     def test_accel(self):
         x = np.zeros(8)

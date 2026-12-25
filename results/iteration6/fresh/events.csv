@@ -1,0 +1,5 @@
+case,seed,fault,variant,time_s,metric,value,limit,fallback,yaw_screen,yaw_risk,steer_noise_rad
+late,6102,burst,previous,11.200000000000001,lateral_acceleration,-3.0144295494899054,-3,False,False,0.0,-0.06062378235504537
+late,6102,burst,combined,11.200000000000001,lateral_acceleration,-3.0144295494899054,-3,False,False,0.0,-0.06062378235504537
+late,6102,delayed,previous,11.200000000000001,lateral_acceleration,-3.0144295494899054,-3,False,False,0.0,-0.06062378235504537
+late,6102,delayed,combined,11.200000000000001,lateral_acceleration,-3.0144295494899054,-3,False,False,0.0,-0.06062378235504537

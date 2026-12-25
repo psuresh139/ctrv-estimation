@@ -7,7 +7,22 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "iteration5"))
 from check5 import record, violations, aggregate, write, KEYS
 
-PHASE = {5800: 3, 5801: 7, 5903: 9, 6001: 8, 6100: 0, 6101: 3, 6102: 5, 6103: 8}
+PHASE = {
+    5800: 3,
+    5801: 7,
+    5903: 9,
+    6001: 8,
+    6100: 0,
+    6101: 3,
+    6102: 5,
+    6103: 8,
+    6200: 1,
+    6201: 7,
+    6300: 2,
+    6301: 4,
+    6302: 6,
+    6303: 9,
+}
 FAULTS = ("clean", "burst", "negative", "delayed")
 OLD = [(c, s, f) for c in ("early", "late") for s in (5800, 5801) for f in FAULTS]
 FRESH = [
@@ -52,10 +67,28 @@ def trace(d, r):
     np.testing.assert_array_equal(a[:, 0], b[:, 0])
     np.testing.assert_array_equal(c[:, 1], b[:, 1])
     np.testing.assert_array_equal(c[:, 0], d["after_guide"][:, 0])
-    dy = b[:, 1] - a[:, 1]
+    protected = d.get("before_braking", b)
+    if "before_braking" in d:
+        x = d["estimated_states"][:-1]
+        sd = np.sqrt(d["variance"][:-1])
+        side = np.sign(protected[:, 1])
+        prev = np.r_[0.0, d["commands"][:-1, 1]]
+        active = (
+            (d["return_tick"] >= 0)
+            & (x[:, 6] <= -1)
+            & (x[:, 2] + 2 * sd[:, 2] >= 8)
+            & (side * prev <= 0)
+            & (side * x[:, 7] < 0)
+            & (side * x[:, 4] < -sd[:, 4])
+            & (side * (protected[:, 1] - x[:, 7]) > 0.06)
+        )
+        expected = np.where(active, x[:, 7] + side * 0.04, protected[:, 1])
+        np.testing.assert_allclose(b[:, 1], expected, rtol=0, atol=1e-12)
+        np.testing.assert_array_equal(protected[:, 0], b[:, 0])
+    dy = protected[:, 1] - a[:, 1]
     da = c[:, 0] - b[:, 0]
     assert not np.any(dy[:i]) and max(abs(dy)) <= 0.012 + 1e-12
-    assert np.all(abs(b[:, 1]) <= abs(a[:, 1]) + 1e-12)
+    assert np.all(abs(protected[:, 1]) <= abs(a[:, 1]) + 1e-12)
     assert min(da) >= 0 and max(da) <= 1.5 + 1e-12
     used = da > 0
     assert np.all(
@@ -79,6 +112,38 @@ def check(root, folder, out):
     jobs = list(map(tuple, meta["jobs"]))
     if suite == "pilot":
         expected = [(*k, "yaw") for k in INCIDENTS] + [(*k, "drive") for k in PILOT]
+    elif suite == "bends":
+        expected = [
+            ("early", 5800, "negative", "smooth"),
+            ("early", 5801, "burst", "smooth"),
+            ("early", 5801, "clean", "smooth"),
+            ("late", 5800, "delayed", "smooth"),
+        ]
+    elif suite == "additional":
+        expected = [
+            ("early", 6102, "negative", "smooth"),
+            ("early", 6103, "delayed", "smooth"),
+        ]
+    elif suite == "braking":
+        expected = [("late", 6201, f, "braking") for f in ("clean", "negative")]
+    elif suite == "confirmation":
+        expected = [
+            (c, s, f, v)
+            for s, c, f in zip(
+                range(6300, 6304), ("early", "late", "early", "late"), FAULTS
+            )
+            for v in ("center", "braking")
+        ]
+    elif suite == "validation":
+        expected = [
+            ("early" if f in group else "late", s, f, v)
+            for s, group in [
+                (6200, {"negative", "clean"}),
+                (6201, {"burst", "delayed"}),
+            ]
+            for f in FAULTS
+            for v in ("center", "smooth")
+        ]
     elif suite == "fresh":
         expected = [(*k, "combined") for k in FRESH]
         reference = json.loads(
@@ -98,9 +163,20 @@ def check(root, folder, out):
     rows = []
     hits = []
     for c, s, f, v in jobs:
+        if v == "center":
+            continue
         job = (c, s, f)
         ref = None
-        for name, arm in (prior(job), (folder, v)):
+        ref_pair = prior(job)
+        if suite in ("validation", "confirmation"):
+            ref_pair = (folder, "center")
+        if suite == "braking":
+            ref_pair = ("validation6-ca3ca93", "smooth")
+        if suite == "bends":
+            ref_pair = ("regression6-2a08df5", "combined")
+        if suite == "additional":
+            ref_pair = ("fresh6-13becac", "combined")
+        for name, arm in (ref_pair, (folder, v)):
             path = root / name
             if name not in manifests:
                 manifests[name] = json.loads((path / "manifest.json").read_text())
@@ -112,6 +188,24 @@ def check(root, folder, out):
             events = list(violations(d))
             assert r["success"] == (r["completed"] and not events)
             trace(d, r)
+            if arm in ("smooth", "braking"):
+                mask = d["unsmoothed"] != d["speed_caps"]
+                assert np.all(d["unsmoothed"] >= d["speed_caps"])
+                assert np.all(
+                    (d["advance_m"][mask] >= 45)
+                    & (d["return_tick"][mask] >= 100)
+                    & (d["curve_ahead"][mask] > 0.015)
+                    & (d["estimated_states"][:-1, 6][mask] < -0.5)
+                )
+                if suite in ("bends", "additional"):
+                    start = np.flatnonzero(mask)[0]
+                    np.testing.assert_array_equal(
+                        ref["commands"][:start], d["commands"][:start]
+                    )
+                    np.testing.assert_array_equal(
+                        ref["speed_caps"][: start + 1], d["unsmoothed"][: start + 1]
+                    )
+
             r.update(source=name, variant=arm if ref is not None else "previous")
             hits.extend({**{k: r[k] for k in KEYS}, **hit} for hit in events)
             rows.append(r)
@@ -148,6 +242,8 @@ def check(root, folder, out):
                 np.testing.assert_array_equal(
                     ref["speed_caps"][: first + 1], d["speed_caps"][: first + 1]
                 )
+            if suite == "braking":
+                assert first == 554
             if arm == "yaw":
                 assert first == (329 if s == 5903 else 292)
     out.mkdir(parents=True, exist_ok=False)
