@@ -8,6 +8,7 @@ import run5
 import numpy as np
 from drive import assist
 from yaw6 import protect
+from pace import Pace
 
 PHASE = {**run5.PHASE, 6100: 0, 6101: 3, 6102: 5, 6103: 8}
 FRESH = [
@@ -30,11 +31,21 @@ SUITES["pilot"] = [(*job, "yaw") for job in INCIDENTS] + [
 ]
 
 
+SUITES["pace"] = [(*job, "pace") for job in PILOT + INCIDENTS]
+
+
 class Candidate(run5.Rejoin):
     def __init__(self, fault, variant):
         super().__init__(fault, "center")
         self.mode = variant
-        self.drive = variant == "drive"
+        self.drive = variant in ("drive", "pace")
+        if variant == "pace":
+            self.release = Pace()
+
+    def speed_ceiling(self, result):
+        if self.mode == "pace":
+            return result
+        return super().speed_ceiling(result)
 
     def govern_belief(self, path, index, x, p, cap, accepted, lost):
         result = super().govern_belief(path, index, x, p, cap, accepted, lost)
