@@ -152,3 +152,37 @@ Each row pair identifies an experiment by comparison, case, seed and fault. The 
 - The detector-only study uses independent paired errors and no upstream vehicle filter. It does not simulate closed-loop dynamics. Its checks of shifts, slip and late bias are separate from the 56 routes.
 
 [Findings](../ITERATION4.md) · [Adaptive estimator](iteration4/ADAPTIVE.md) · [Yaw model](iteration4/YAW.md)
+
+## Round five · GPS recovery time and route tracking
+
+From the WSL setup at the top of this file, use the pinned Python environment with the original reference and Python paths. The first frozen selection is called `half` in the traces. The gain is 0.040 rad. The previous controllers are `baseline` and `stack` as defined above.
+
+```bash
+export PYTHONPATH="$PWD/experiments/iteration5:$PWD/experiments/iteration4:$PWD/experiments/iteration3:$PWD/experiments/iteration2:$PWD/experiments/cuda:$PYTHONPATH"
+"$CPY" -m unittest test_guidance test_alignment test_release test_route test_adaptive test_yaw test_run3 test_lateral2 test_lateral test_bias test_trial test_control test_perception test_parity2
+for suite in reference pilot gentle fresh replay guard validation prior center; do
+  "$CPY" experiments/iteration5/run5.py "$suite" "$run/$suite" --workers 8
+done
+```
+
+The recorded runs used snapshots 1c4d302 (fresh references), cae84f3 (speed only and 0.085 rad), da8d543 (0.040 and 0.060 rad), and 167a0f6 (selected setting on new and previous cases). After scoring the first fresh suite, revision 5e02d4a added the guarded setting. The guard and prior suites reuse the two existing sets of cases. Only validation uses new seeds for the guarded setting. A separate single-case centering probe ran at 521370c. Check it against the three recorded guarded batches. See manifests for exact revisions and runtime versions. The pilots use four early returns on the older seeds. They and the complete replay share the same previously archived reference runs. Check the recorded archives without running any simulations as follows, from the extracted project root with NumPy, SciPy and Matplotlib available.
+
+```bash
+for name in fresh4-3eeaa74 pilot5-cae84f3 gentle5-da8d543 reference5-1c4d302 fresh5-167a0f6 replay5-167a0f6 guard5-5e02d4a validation5-5e02d4a prior5-5e02d4a center5-521370c; do
+  if [ ! -d "runs/$name" ]; then tar -xzf "runs/$name.tar.gz" -C runs; fi
+done
+python experiments/iteration5/check5.py runs half fresh5-167a0f6 build/round5
+python experiments/iteration5/check5.py runs pilot pilot5-cae84f3 build/round5/pilot
+python experiments/iteration5/check5.py runs gentle gentle5-da8d543 build/round5/gentle
+python experiments/iteration5/check5.py runs replay replay5-167a0f6 build/round5/replay
+python experiments/iteration5/check5.py runs guard guard5-5e02d4a build/round5/guard
+python experiments/iteration5/check5.py runs validation validation5-5e02d4a build/round5/validation
+python experiments/iteration5/check5.py runs prior prior5-5e02d4a build/round5/prior
+python experiments/iteration5/center5.py runs center5-521370c build/round5/center
+python experiments/iteration5/plot5.py build/round5
+python experiments/iteration5/compare5.py build/round5
+```
+
+The audit expects new output directories and assertions enabled. For a local rerun, provide the new candidate directory name as the third argument and put its paired reference under the expected archive name in a separate audit root. Keep all historic archives intact.
+
+[Findings](../ITERATION5.md) · [Alignment](iteration5/ALIGNMENT.md) · [Speed release](iteration5/RELEASE.md)

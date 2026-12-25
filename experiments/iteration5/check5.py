@@ -84,7 +84,8 @@ def record(folder, job, manifest):
         np.testing.assert_array_equal(d["return_tick"][i:], np.arange(len(x) - 1 - i))
         np.testing.assert_array_equal(d["after_guard"][:, 0], d["after_guide"][:, 0])
         before = d["after_guide"]
-        if v == "guard":
+        if v in ("guard", "center"):
+            after = d["before_center"] if v == "center" else d["after_guide"]
             before = d["before_crossing"]
             assert np.all(d["speed_caps"][i:] <= 12.5)
             np.testing.assert_array_equal(before[:, 0], d["after_guide"][:, 0])
@@ -102,14 +103,15 @@ def record(folder, job, manifest):
                 side * np.minimum(side * before[:, 1], side * z[:, 7] + 0.04),
                 before[:, 1],
             )
-            np.testing.assert_allclose(
-                d["after_guide"][:, 1], expected, rtol=0, atol=1e-12
-            )
-            crossing = d["after_guide"][:, 1] - before[:, 1]
+            np.testing.assert_allclose(after[:, 1], expected, rtol=0, atol=1e-12)
+            crossing = after[:, 1] - before[:, 1]
         delta = before[:, 1] - d["after_guard"][:, 1]
         assert (
             np.max(abs(delta))
-            <= {"half": 0.04, "guard": 0.04, "medium": 0.06}.get(v, 0.085) + 1e-12
+            <= {"half": 0.04, "guard": 0.04, "center": 0.04, "medium": 0.06}.get(
+                v, 0.085
+            )
+            + 1e-12
         )
         assert np.max(abs(np.diff(delta))) <= 0.012 + 1e-12
         assert (delta[:i] == 0.0).all() and (delta[i + 73 :] == 0.0).all()
