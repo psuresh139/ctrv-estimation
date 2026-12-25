@@ -22,7 +22,7 @@ assert len(index) == 48 and len(keys) == 16
 ink, gray, blue, green, red = "#183446", "#536B7B", "#4265AC", "#007568", "#B5492E"
 fig, axes = plt.subplots(1, 3, figsize=(14, 8))
 fig.subplots_adjust(left=0.185, right=0.97, top=0.735, bottom=0.15, wspace=0.23)
-fig.text(0.038, 0.923, "Recovery after GPS returns", size=23, weight="bold", color=ink)
+fig.text(0.038, 0.923, "First test of GPS recovery", size=23, weight="bold", color=ink)
 fig.text(
     0.038,
     0.869,
@@ -30,7 +30,7 @@ fig.text(
     size=12,
     color=gray,
 )
-symbols = [("x", gray, "Baseline"), ("o", blue, "Round 4"), ("D", green, "Round 5")]
+symbols = [("x", gray, "Baseline"), ("o", blue, "Round 4"), ("D", green, "First candidate")]
 handles = [
     Line2D([], [], marker=m, ls="", color=c, label=s, ms=7) for m, c, s in symbols
 ]

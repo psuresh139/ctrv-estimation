@@ -56,13 +56,51 @@ class GuidanceTest(unittest.TestCase):
             self.x[2] = 4.0
             np.testing.assert_array_equal(crossing(self.x, self.p, self.u), self.u)
 
+    def test_guard_only_after_acceptance(self):
+        trial = Rejoin("burst", "guard")
+        arc = np.arange(100.0)
+        states = np.zeros((len(arc), 8))
+        states[:, 0] = arc
+        path = dict(arc=arc, states=states, curvature=0 * arc)
+        self.x[2] = 10.0
+
+        def limit(cap=14.0, accepted=False, lost=False):
+            return trial.govern_belief(path, 0, self.x, self.p, cap, accepted, lost)
+
+        self.assertEqual(limit(), 14.0)
+        self.assertEqual(limit(lost=True), 14.0)
+        self.assertEqual(limit(accepted=True), 12.5)
+        self.assertEqual(limit(8.0), 8.0)
+        self.assertEqual(limit(), 12.5)
+        self.assertEqual(limit(lost=True), 14.0)
+        self.assertEqual(limit(), 14.0)
+
+    def test_validation_is_separate(self):
+        cases = SUITES["validation"]
+        used = {
+            job[1]
+            for suite, jobs in SUITES.items()
+            if suite != "validation"
+            for job in jobs
+        }
+        self.assertTrue(used.isdisjoint({job[1] for job in cases}))
+        self.assertEqual(len(set(cases)), 16)
+        for seed in (6000, 6001):
+            for v in ("stack", "guard"):
+                jobs = [(c, f) for c, s, f, arm in cases if s == seed and v == arm]
+                self.assertEqual(
+                    {f for c, f in jobs}, {"clean", "burst", "negative", "delayed"}
+                )
+                self.assertEqual(sum(c == "early" for c, f in jobs), 2)
+        self.assertEqual({(*c, "guard") for c in CASES}, set(SUITES["guard"]))
+
     def test_matching(self):
         self.assertEqual(
             set(SUITES["reference"]),
             {(*c, v) for c in CASES for v in ("baseline", "stack")},
         )
         self.assertEqual(set(SUITES["fresh"]), {(*c, "half") for c in CASES})
-        for v in ("release", "guide", "medium", "half"):
+        for v in ("release", "guide", "medium", "half", "guard"):
             r = Rejoin("burst", v)
             self.assertTrue(r.adapt and r.limited and r.use_anchor)
             self.assertIsNotNone(r.yaw)
