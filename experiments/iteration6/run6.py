@@ -37,12 +37,15 @@ SUITES["pace"] = [(*job, "pace") for job in PILOT + INCIDENTS]
 SUITES["held"] = [(*job, "held") for job in PILOT + INCIDENTS]
 
 
+SUITES["regression"] = [(*job, "combined") for job in INCIDENTS + OLD]
+
+
 class Candidate(run5.Rejoin):
     def __init__(self, fault, variant):
         super().__init__(fault, "center")
         self.mode = variant
-        self.drive = variant in ("drive", "pace", "held")
-        if variant == "held":
+        self.drive = variant in ("drive", "pace", "held", "combined")
+        if variant in ("held", "combined"):
             self.later = Pace()
         if variant == "pace":
             self.release = Pace()
@@ -59,7 +62,7 @@ class Candidate(run5.Rejoin):
         self.advance = (
             0.0 if self.age is None else float(path["arc"][index] - self.fix_arc)
         )
-        if self.mode == "held":
+        if self.mode in ("held", "combined"):
             later = self.later.update(path, index, x, p, cap, accepted, lost)
             if self.age is not None and self.age >= 100 and self.advance >= 45.0:
                 result = later
@@ -73,7 +76,9 @@ class Candidate(run5.Rejoin):
             after_crossing=out.copy(), advance_m=self.advance, curve_ahead=self.bend
         )
         if self.age is not None and self.mode != "drive":
-            out = protect(x, p, out, previous, cap, mu)
+            out = protect(
+                x, p, out, previous, cap, mu, uncertain=self.mode == "combined"
+            )
         d["after_protect"] = out.copy()
         if (
             self.drive

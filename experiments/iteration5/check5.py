@@ -56,7 +56,7 @@ def violations(d):
             )
 
 
-def record(folder, job, manifest):
+def record(folder, job, manifest, *, phase=None):
     c, s, f, v = job
     name = folder / "-".join(map(str, job))
     r = json.loads(name.with_suffix(".json").read_text())
@@ -65,7 +65,12 @@ def record(folder, job, manifest):
     with np.load(name.with_suffix(".npz"), allow_pickle=False) as z:
         # All release candidates inherit the same sensor, yaw and fallback rules.
         role = "baseline" if v == "baseline" else "stack"
-        item = score(dict(r, variant=role), z, manifest, phase=PHASE[s])
+        item = score(
+            dict(r, variant=role),
+            z,
+            manifest,
+            phase=PHASE[s] if phase is None else phase,
+        )
         d = dict(z)
     i = int(np.flatnonzero(d["reanchors"])[0])
     x = d["true_states"]
@@ -82,13 +87,17 @@ def record(folder, job, manifest):
     if v not in ("baseline", "stack"):
         np.testing.assert_array_equal(d["return_tick"][:i], -1)
         np.testing.assert_array_equal(d["return_tick"][i:], np.arange(len(x) - 1 - i))
-        np.testing.assert_array_equal(d["after_guard"][:, 0], d["after_guide"][:, 0])
+        extended = "after_crossing" in d
+        original = d["after_crossing"] if extended else d["after_guide"]
+        np.testing.assert_array_equal(d["after_guard"][:, 0], original[:, 0])
         before = d["after_guide"]
-        if v in ("guard", "center"):
+        if extended or v in ("guard", "center"):
             after = d["before_center"] if v == "center" else d["after_guide"]
+            if extended:
+                after = original
             before = d["before_crossing"]
-            assert np.all(d["speed_caps"][i:] <= 12.5)
-            np.testing.assert_array_equal(before[:, 0], d["after_guide"][:, 0])
+            assert np.all(d["speed_caps"][i:] <= (13.75 if extended else 12.5))
+            np.testing.assert_array_equal(before[:, 0], original[:, 0])
             z = d["estimated_states"][:-1]
             sd = np.sqrt(d["variance"][:-1, 2])
             side = np.sign(before[:, 1])
@@ -109,7 +118,7 @@ def record(folder, job, manifest):
         assert (
             np.max(abs(delta))
             <= {"half": 0.04, "guard": 0.04, "center": 0.04, "medium": 0.06}.get(
-                v, 0.085
+                v, 0.04 if extended else 0.085
             )
             + 1e-12
         )
