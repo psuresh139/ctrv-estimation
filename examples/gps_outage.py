@@ -14,7 +14,7 @@ import lab
 from bench import Track
 
 
-def main(out, seed):
+def main(out, seed, replay=False):
     track = Track("slalom")
     n = len(track.path) - 1
     time = .1 * (np.arange(n) + 1)
@@ -25,15 +25,23 @@ def main(out, seed):
     plt.rcParams.update({"axes.spines.top": False, "axes.spines.right": False,
                          "axes.titleweight": "bold", "font.size": 10})
     fig, axs = plt.subplots(2, 2, figsize=(11, 6.4), layout="constrained")
-    fig.suptitle("Tracking a synthetic slalom through GPS loss", fontsize=17, weight="bold")
+    title = "Comparing estimators on a fixed GPS-outage replay" if replay else "Tracking a synthetic slalom through GPS loss"
+    fig.suptitle(title, fontsize=17, weight="bold")
     route, est, track_ax, control = axs.flat
     route.plot(*track.path[:, :2].T, color="#748781", linewidth=1, label="Reference")
-    metrics = {"scenario":"gps_loss_10s","seed":seed,"gps_missing_steps":len(missing),"filters":{}}
+    metrics = {"scenario":"gps_loss_10s","seed":seed,"gps_missing_steps":len(missing),"mode":"fixed_replay" if replay else "closed_loop","filters":{}}
+    shared = None
     for method, color in (("ekf", "#176C64"), ("ukf", "#AE5429")):
-        r = lab.simulate(track.path, track.gains[1], draws, method=method, gated=2)
+        r = lab.simulate(track.path, track.gains[1], draws, method=method, gated=2, replay=replay)
         assert all(np.isfinite(r[k]).all() for k in ("truth", "estimate", "p", "u"))
         np.testing.assert_array_equal(r["dof"], np.where(gps, 3, 1))
         t, x, u = r["truth"], r["estimate"], r["u"]
+        if replay:
+            if shared is None:
+                shared = {key: r[key] for key in ("truth", "u", "z")}
+            else:
+                for key, expected in shared.items():
+                    np.testing.assert_array_equal(r[key], expected)
         error = np.linalg.norm(t[:, :2]-x[:, :2], axis=1)
         cross, _ = track.project(t[:, :2])
         label = method.upper()
@@ -66,5 +74,6 @@ if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("output",type=Path)
     cli.add_argument("--seed",type=int,default=2400)
+    cli.add_argument("--replay", action="store_true", help="use identical truth feedback for both filter replays")
     args=cli.parse_args()
-    main(args.output,args.seed)
+    main(args.output,args.seed,args.replay)

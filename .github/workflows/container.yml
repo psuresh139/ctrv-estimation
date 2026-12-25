@@ -14,3 +14,6 @@ jobs:
           docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/demo-output:/output" ctrv-estimation
           test -s demo-output/gps-outage.png
           test -s demo-output/metrics.json
+          docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/demo-output:/output" ctrv-estimation python -B examples/gps_outage.py /output/replay --replay
+          test -s demo-output/replay/gps-outage.png
+          test -s demo-output/replay/metrics.json

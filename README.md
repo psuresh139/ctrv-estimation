@@ -12,7 +12,7 @@ mkdir -p demo-output
 docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/demo-output:/output" ctrv-estimation
 ```
 
-The example writes `gps-outage.png` and `metrics.json`. EKF and UKF use shared noise draws on a generated slalom. A compass remains available during the 10-second GPS outage. The estimates feed separate closed loops, so actual trajectories may differ.
+The example writes `gps-outage.png` and `metrics.json`. EKF and UKF use shared noise draws on a generated slalom. A compass remains available during the 10-second GPS outage. The estimates feed separate closed loops, so actual trajectories may differ. Add `--replay` to the native example command to isolate estimation on identical truth, applied commands and observations. Give the replay its own output folder.
 
 For a native build, use CMake 3.18+, a C++17 compiler, Eigen 3.4 headers and Python 3.12. Set `EIGEN3_INCLUDE_DIR` if needed to locate the directory containing `Eigen/Core`.
 
