@@ -122,6 +122,9 @@ class Experiment(Trial):
             out = out.copy()
             out[0] = -5.0
         self.brake = False
+        if hasattr(self, "guide"):
+            out = self.guide(x, p, out, previous, cap, mu)
+            d["after_guide"] = out.copy()
         if self.lateral is not None:
             out, info = self.lateral.apply(x, p, out, previous, cap, mu)
             d.update(

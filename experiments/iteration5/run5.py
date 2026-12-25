@@ -14,6 +14,9 @@ import scipy
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "iteration4"))
 from run4 import Route, CASES, POLICY, fixture, run_job, offset
+from guidance import Guidance
+from alignment import assess
+from release import Release
 
 PHASE = {5900: 1, 5901: 4, 5902: 6, 5903: 9}
 FAULTS = ("clean", "burst", "negative", "delayed")
@@ -26,9 +29,44 @@ SCENARIOS = [
 SUITES = {"reference": [(*job, v) for job in SCENARIOS for v in ("baseline", "stack")]}
 
 
+PHASE.update({5800: 3, 5801: 7})
+DEV = [("early", s, f) for s in (5800, 5801) for f in ("clean", "delayed")]
+SUITES["pilot"] = [(*job, v) for job in DEV for v in ("release", "guide")]
+
+
+class Rejoin(Route):
+    def __init__(self, fault, variant):
+        super().__init__(fault, "stack")
+        self.release = Release()
+        self.guidance = Guidance() if variant == "guide" else None
+        self.age = None
+
+    def govern_belief(self, path, index, x, p, cap, accepted, lost):
+        self.base_cap = cap
+        if lost:
+            self.age = None
+        elif accepted:
+            self.age = 0
+        elif self.age is not None:
+            self.age += 1
+        self.alignment = assess(path, index, x, p)
+        result = self.release.update(path, index, x, p, cap, accepted, lost)
+        if not 0.0 < result <= cap:
+            raise ValueError("Recovery must respect the upstream cap")
+        return result
+
+    def guide(self, x, p, u, previous, cap, mu):
+        self.actions[-1].update(
+            **self.alignment, return_tick=-1 if self.age is None else self.age
+        )
+        if self.guidance is None:
+            return u.copy()
+        return self.guidance.apply(x, p, u, self.alignment, self.age)
+
+
 def one(job):
     def make(fault, variant):
-        trial = Route(fault, variant)
+        trial = (Route if variant in ("baseline", "stack") else Rejoin)(fault, variant)
         trial.anchor_phase = PHASE.get(job[1], 0)
         return trial
 

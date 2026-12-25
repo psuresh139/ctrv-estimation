@@ -172,7 +172,11 @@ def run_vehicle_simulation(
             )
         if recovery:
             cap = recovery.cap(cap, belief, covariance[k])
-        if recovery and hasattr(intervention, "govern"):
+        if recovery and hasattr(intervention, "govern_belief"):
+            cap = intervention.govern_belief(
+                path, index, belief, covariance[k], cap, reanchors[-1], recovery.lost
+            )
+        elif recovery and hasattr(intervention, "govern"):
             cap = intervention.govern(path, index, belief, cap, reanchors[-1], recovery.lost)
         X, U = rolling_reference(
             path,
