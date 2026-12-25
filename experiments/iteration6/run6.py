@@ -9,6 +9,7 @@ import numpy as np
 from drive import assist
 from yaw6 import protect
 from pace import Pace
+from slowdown import smooth
 
 PHASE = {**run5.PHASE, 6100: 0, 6101: 3, 6102: 5, 6103: 8}
 FRESH = [
@@ -44,9 +45,22 @@ SUITES["regression"] = [(*job, "combined") for job in INCIDENTS + OLD]
 SUITES["fresh"] = [(*job, "combined") for job in FRESH]
 
 
+# Development cases whose saved histories activated the slowdown rule.
+BENDS = [
+    ("early", 5800, "negative"),
+    ("early", 5801, "burst"),
+    ("early", 5801, "clean"),
+    ("late", 5800, "delayed"),
+]
+SUITES["bends"] = [(*job, "smooth") for job in BENDS]
+
+
 class Candidate(run5.Rejoin):
     def __init__(self, fault, variant):
         super().__init__(fault, "center")
+        self.smooth = variant == "smooth"
+        if self.smooth:
+            variant = "combined"
         self.mode = variant
         self.drive = variant in ("drive", "pace", "held", "combined")
         if variant in ("held", "combined"):
@@ -72,10 +86,16 @@ class Candidate(run5.Rejoin):
                 result = later
         end = np.searchsorted(path["arc"], path["arc"][index] + 15.0, side="right")
         self.bend = float(np.max(abs(path["curvature"][index:end])))
+        if self.smooth:
+            self.unsmoothed = result
+            if self.age is not None and self.age >= 100 and self.advance >= 45:
+                result = smooth(path, index, x, p, result, self.bend)
         return result
 
     def after_crossing(self, x, p, out, previous, cap, mu):
         d = self.actions[-1]
+        if self.smooth:
+            d["unsmoothed"] = self.unsmoothed
         d.update(
             after_crossing=out.copy(), advance_m=self.advance, curve_ahead=self.bend
         )
