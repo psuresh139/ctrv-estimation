@@ -4,6 +4,8 @@ A CPU benchmark for tracking through simulated sensor outages. The C++17 core ru
 
 ![Native C++ closed-loop slalom with a simulated GPS outage](docs/gps-outage.png)
 
+[View both GPS-outage demos and the metric comparison](docs/gps-outage.md). Start here to see where estimation error and route tracking differ.
+
 ## Run the example
 
 ```sh
