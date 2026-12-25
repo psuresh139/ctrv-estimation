@@ -58,6 +58,10 @@ SUITES["validation"] = [
 ]
 
 
+# Targeted replay of the only guarded case with a confirmed steered stop.
+SUITES["center"] = [("early", 5800, "delayed", "center")]
+
+
 def crossing(x, p, u):
     """Avoid a large demand jump across neutral before yaw changes sign."""
     out = u.copy()
@@ -75,7 +79,10 @@ def crossing(x, p, u):
 class Rejoin(Route):
     def __init__(self, fault, variant):
         super().__init__(fault, "stack")
-        self.protected = variant == "guard"
+        self.center = variant == "center"
+        self.protected = variant in ("guard", "center")
+        self.stop_count = self.center_left = 0
+        self.center_armed = True
         if self.protected:
             variant = WINNER
         self.release = Release()
@@ -110,6 +117,35 @@ class Rejoin(Route):
             self.actions[-1]["before_crossing"] = out.copy()
             if self.age is not None:
                 out = crossing(x, p, out)
+        if self.center:
+            self.actions[-1]["before_center"] = out.copy()
+            # Continuous-motion synthetic course only. A stopped car can keep
+            # asking for a tight turn while the restart logic waits for straight
+            # wheels. Preserve braking and let the original guard decide launch.
+            if x[2] >= 2.0:
+                self.center_armed = True
+            stopped = (
+                self.age is not None
+                and cap >= 3
+                and mu >= 0.5
+                and abs(x[2]) < 0.25
+                and p[2, 2] <= 0.09
+                and p[0, 0] + p[1, 1] <= 1.0
+                and abs(x[4]) < 0.12
+                and abs(x[5]) < 0.25
+                and out[0] < -0.5
+            )
+            if not stopped:
+                self.center_left = 0
+            self.stop_count = (
+                self.stop_count + 1 if stopped and abs(x[7]) >= 0.15 else 0
+            )
+            if self.center_armed and self.stop_count >= 5:
+                self.center_left = 20
+                self.center_armed = False
+            if self.center_left:
+                out[1] = x[7] + np.clip(-x[7], -0.06, 0.06)
+                self.center_left -= 1
         return out
 
 
