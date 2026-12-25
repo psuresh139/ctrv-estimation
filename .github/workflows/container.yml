@@ -1,0 +1,16 @@
+name: CPU container
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t ctrv-estimation .
+      - name: Verify rendered demo
+        run: |
+          mkdir -p "$PWD/demo-output"
+          docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/demo-output:/output" ctrv-estimation
+          test -s demo-output/gps-outage.png
+          test -s demo-output/metrics.json

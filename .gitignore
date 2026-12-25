@@ -1,0 +1,7 @@
+build/
+.venv/
+__pycache__/
+*.pyc
+demo-output/
+runs/
+.DS_Store

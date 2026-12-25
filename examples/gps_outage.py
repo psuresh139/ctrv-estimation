@@ -1,0 +1,70 @@
+"""Run and visualize a seeded GPS outage using the native CTRV library."""
+import argparse
+import json
+from pathlib import Path
+import sys
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "python"))
+import lab
+from bench import Track
+
+
+def main(out, seed):
+    track = Track("slalom")
+    n = len(track.path) - 1
+    time = .1 * (np.arange(n) + 1)
+    draws = lab.disturbances(n, seed, "gps_loss_10s")
+    gps = draws[:, 8].astype(bool)
+    missing = np.flatnonzero(~gps)
+    assert len(missing) == 100 and np.all(draws[:, 9] == 1)
+    plt.rcParams.update({"axes.spines.top": False, "axes.spines.right": False,
+                         "axes.titleweight": "bold", "font.size": 10})
+    fig, axs = plt.subplots(2, 2, figsize=(11, 6.4), layout="constrained")
+    fig.suptitle("Tracking a synthetic slalom through GPS loss", fontsize=17, weight="bold")
+    route, est, track_ax, control = axs.flat
+    route.plot(*track.path[:, :2].T, color="#748781", linewidth=1, label="Reference")
+    metrics = {"scenario":"gps_loss_10s","seed":seed,"gps_missing_steps":len(missing),"filters":{}}
+    for method, color in (("ekf", "#176C64"), ("ukf", "#AE5429")):
+        r = lab.simulate(track.path, track.gains[1], draws, method=method, gated=2)
+        assert all(np.isfinite(r[k]).all() for k in ("truth", "estimate", "p", "u"))
+        np.testing.assert_array_equal(r["dof"], np.where(gps, 3, 1))
+        t, x, u = r["truth"], r["estimate"], r["u"]
+        error = np.linalg.norm(t[:, :2]-x[:, :2], axis=1)
+        cross, _ = track.project(t[:, :2])
+        label = method.upper()
+        route.plot(*t[:, :2].T, color=color, label=label+" truth")
+        route.plot(*x[:, :2].T, color=color, linestyle=":", label=label+" estimate")
+        est.plot(time,error,color=color,label=label)
+        track_ax.plot(time,cross,color=color)
+        control.plot(time,u[:,0],color=color)
+        metrics["filters"][method] = {
+            "outage_position_rmse_m": float(np.sqrt(np.mean(error[~gps]**2))),
+            "route_cross_track_rmse_m": float(np.sqrt(np.mean(cross**2))),
+            "peak_applied_acceleration_mps2": float(np.abs(u[:,0]).max()),
+        }
+    route.set(title="Route and estimated position",xlabel="x (m)",ylabel="y (m)")
+    route.legend(fontsize=8,ncol=2)
+    for ax, title, unit in ((est,"Position estimation error","Error (m)"),
+                            (track_ax,"Distance from the route","Cross-track error (m)"),
+                            (control,"Longitudinal control","Acceleration (m/s²)")):
+        ax.axvspan(time[missing[0]]-.1,time[missing[-1]],color="#E9BD70",alpha=.28,label="GPS unavailable")
+        ax.set(title=title,ylabel=unit,xlabel="Simulated time (s)")
+        ax.grid(alpha=.18)
+    est.legend(fontsize=8)
+    out.mkdir(parents=True,exist_ok=True)
+    fig.savefig(out / "gps-outage.png",dpi=150)
+    (out / "metrics.json").write_text(json.dumps(metrics,indent=2)+"\n")
+    print(json.dumps(metrics))
+
+
+if __name__=="__main__":
+    cli=argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("output",type=Path)
+    cli.add_argument("--seed",type=int,default=2400)
+    args=cli.parse_args()
+    main(args.output,args.seed)
