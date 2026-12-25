@@ -34,11 +34,16 @@ SUITES["pilot"] = [(*job, "yaw") for job in INCIDENTS] + [
 SUITES["pace"] = [(*job, "pace") for job in PILOT + INCIDENTS]
 
 
+SUITES["held"] = [(*job, "held") for job in PILOT + INCIDENTS]
+
+
 class Candidate(run5.Rejoin):
     def __init__(self, fault, variant):
         super().__init__(fault, "center")
         self.mode = variant
-        self.drive = variant in ("drive", "pace")
+        self.drive = variant in ("drive", "pace", "held")
+        if variant == "held":
+            self.later = Pace()
         if variant == "pace":
             self.release = Pace()
 
@@ -54,6 +59,10 @@ class Candidate(run5.Rejoin):
         self.advance = (
             0.0 if self.age is None else float(path["arc"][index] - self.fix_arc)
         )
+        if self.mode == "held":
+            later = self.later.update(path, index, x, p, cap, accepted, lost)
+            if self.age is not None and self.age >= 100 and self.advance >= 45.0:
+                result = later
         end = np.searchsorted(path["arc"], path["arc"][index] + 15.0, side="right")
         self.bend = float(np.max(abs(path["curvature"][index:end])))
         return result
