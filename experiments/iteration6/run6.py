@@ -55,6 +55,12 @@ BENDS = [
 SUITES["bends"] = [(*job, "smooth") for job in BENDS]
 
 
+SUITES["additional"] = [
+    ("early", 6102, "negative", "smooth"),
+    ("early", 6103, "delayed", "smooth"),
+]
+
+
 class Candidate(run5.Rejoin):
     def __init__(self, fault, variant):
         super().__init__(fault, "center")
