@@ -5,6 +5,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "iteration5"))
 import run5
+import numpy as np
+from drive import assist
+from yaw6 import protect
 
 PHASE = {**run5.PHASE, 6100: 0, 6101: 3, 6102: 5, 6103: 8}
 FRESH = [
@@ -15,9 +18,57 @@ FRESH = [
 SUITES = {"reference": [(*job, "center") for job in FRESH]}
 
 
+OLD = [job[:3] for job in run5.SUITES["replay"]]
+INCIDENTS = [("early", 5903, f) for f in ("burst", "delayed")] + [
+    ("early", 6001, "burst")
+]
+PILOT = [(c, s, "clean") for c in ("early", "late") for s in (5800, 5801)] + [
+    ("early", 5800, "delayed")
+]
+SUITES["pilot"] = [(*job, "yaw") for job in INCIDENTS] + [
+    (*job, "drive") for job in PILOT
+]
+
+
+class Candidate(run5.Rejoin):
+    def __init__(self, fault, variant):
+        super().__init__(fault, "center")
+        self.mode = variant
+        self.drive = variant == "drive"
+
+    def govern_belief(self, path, index, x, p, cap, accepted, lost):
+        result = super().govern_belief(path, index, x, p, cap, accepted, lost)
+        if accepted:
+            self.fix_arc = path["arc"][index]
+        self.advance = (
+            0.0 if self.age is None else float(path["arc"][index] - self.fix_arc)
+        )
+        end = np.searchsorted(path["arc"], path["arc"][index] + 15.0, side="right")
+        self.bend = float(np.max(abs(path["curvature"][index:end])))
+        return result
+
+    def after_crossing(self, x, p, out, previous, cap, mu):
+        d = self.actions[-1]
+        d.update(
+            after_crossing=out.copy(), advance_m=self.advance, curve_ahead=self.bend
+        )
+        if self.age is not None and self.mode != "drive":
+            out = protect(x, p, out, previous, cap, mu)
+        d["after_protect"] = out.copy()
+        if (
+            self.drive
+            and self.age is not None
+            and self.age >= 100
+            and self.advance >= 45.0
+            and not d["launch"]
+        ):
+            out = assist(x, p, out, cap, mu, self.alignment, self.bend)
+        return out
+
+
 def one(job):
     def make(fault, variant):
-        trial = run5.Rejoin(fault, variant)
+        trial = (run5.Rejoin if variant == "center" else Candidate)(fault, variant)
         trial.anchor_phase = PHASE[job[1]]
         return trial
 
