@@ -79,6 +79,14 @@ def check(root, folder, out):
     jobs = list(map(tuple, meta["jobs"]))
     if suite == "pilot":
         expected = [(*k, "yaw") for k in INCIDENTS] + [(*k, "drive") for k in PILOT]
+    elif suite == "fresh":
+        expected = [(*k, "combined") for k in FRESH]
+        reference = json.loads(
+            (root / "reference6-45963ee" / "manifest.json").read_text()
+        )
+        assert len(reference["jobs"]) == 16 and set(map(tuple, reference["jobs"])) == {
+            (*k, "center") for k in FRESH
+        }
     elif suite == "regression":
         expected = [(*k, "combined") for k in INCIDENTS + OLD]
     elif suite in ("pace", "held"):
@@ -144,7 +152,16 @@ def check(root, folder, out):
                 assert first == (329 if s == 5903 else 292)
     out.mkdir(parents=True, exist_ok=False)
     write(out / "runs.csv", rows)
-    write(out / "summary.csv", list(aggregate(rows)))
+    if suite == "regression":
+        for label, group in (("original", OLD), ("incidents", INCIDENTS)):
+            rr = [r for r in rows if (r["case"], r["seed"], r["fault"]) in group]
+            write(out / (label + ".csv"), list(aggregate(rr)))
+    elif suite == "pilot":
+        for label, group in (("yaw", INCIDENTS), ("drive", PILOT)):
+            rr = [r for r in rows if (r["case"], r["seed"], r["fault"]) in group]
+            write(out / (label + ".csv"), list(aggregate(rr)))
+    else:
+        write(out / "summary.csv", list(aggregate(rows)))
     if hits:
         write(out / "events.csv", hits)
     (out / "manifests.json").write_text(json.dumps(manifests, indent=2) + "\n")

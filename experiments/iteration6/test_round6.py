@@ -10,6 +10,7 @@ class RecoveryTests(unittest.TestCase):
         self.assertEqual(set(FRESH), set(CASES))
         self.assertEqual(len(CASES), 16)
         self.assertEqual(set(SUITES["reference"]), {(*k, "center") for k in CASES})
+        self.assertEqual(set(SUITES["fresh"]), {(*k, "combined") for k in CASES})
         for name in ("pilot", "pace", "held"):
             self.assertTrue(
                 set(s for _, s, _, _ in SUITES[name]).isdisjoint(k[1] for k in CASES)

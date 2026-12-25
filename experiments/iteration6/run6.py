@@ -40,6 +40,10 @@ SUITES["held"] = [(*job, "held") for job in PILOT + INCIDENTS]
 SUITES["regression"] = [(*job, "combined") for job in INCIDENTS + OLD]
 
 
+# Frozen after the yaw regressions, before inspecting fresh outcomes.
+SUITES["fresh"] = [(*job, "combined") for job in FRESH]
+
+
 class Candidate(run5.Rejoin):
     def __init__(self, fault, variant):
         super().__init__(fault, "center")

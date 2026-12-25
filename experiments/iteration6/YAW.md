@@ -25,3 +25,9 @@ I applied the screen to every post-fix `after_guide` command using the recorded 
 | 6001 slip | 292 | 0.03643 | 0.02443 | 0.718 |
 
 The thresholds were developed with these archives available. The two failed samples barely cross the screen at 1.507 and 1.503 rad/s², making the result sensitive to model and uncertainty changes. One previously safe action also changes. A fixed history cannot reveal the new motion or later interventions. Check all three in closed loop, retain failures and compare fresh seeds separately. Five algebra tests passed for symmetry, command bounds, eligibility, uncertainty sensitivity and invalid inputs.
+
+## After the speed experiment
+
+The initial yaw-only test passed both 5903 runs. The delayed speed policy changed the motion leading into the reversal. At 32.9 s, the estimated steering was still opposite to the request. The previous commands were +0.0103 and +0.0107 rad, below the estimated **actuator** standard deviation of 0.0127 rad. The sign of the commanded value itself is known. The slip case also had estimated lateral velocity +0.0013 m/s with standard deviation 0.0567 m/s, making its sign a weak reason to skip the check. Both events missed the first screen.
+
+The combined candidate uses the known previous command sign and rejects a reversal only when lateral velocity in the new direction exceeds one estimated standard deviation. The remaining speed, yaw, steering and risk checks stay in place. The original and delayed-release pilots use the earlier rule. All results for seed 5903 are development evidence. Its repeated disturbances count as one noise realization.
