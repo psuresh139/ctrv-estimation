@@ -160,9 +160,10 @@ From the WSL setup at the top of this file, use the pinned Python environment wi
 ```bash
 export PYTHONPATH="$PWD/experiments/iteration5:$PWD/experiments/iteration4:$PWD/experiments/iteration3:$PWD/experiments/iteration2:$PWD/experiments/cuda:$PYTHONPATH"
 "$CPY" -m unittest test_guidance test_alignment test_release test_route test_adaptive test_yaw test_run3 test_lateral2 test_lateral test_bias test_trial test_control test_perception test_parity2
-for suite in reference pilot gentle fresh replay guard validation prior center; do
+for suite in reference pilot gentle fresh replay guard validation prior; do
   "$CPY" experiments/iteration5/run5.py "$suite" "$run/$suite" --workers 8
 done
+"$CPY" experiments/iteration5/run5.py center "$run/center" --workers 1
 ```
 
 The recorded runs used snapshots 1c4d302 (fresh references), cae84f3 (speed only and 0.085 rad), da8d543 (0.040 and 0.060 rad), and 167a0f6 (selected setting on new and previous cases). After scoring the first fresh suite, revision 5e02d4a added the guarded setting. The guard and prior suites reuse the two existing sets of cases. Only validation uses new seeds for the guarded setting. A separate single-case centering probe ran at 521370c. Check it against the three recorded guarded batches. See manifests for exact revisions and runtime versions. The pilots use four early returns on the older seeds. They and the complete replay share the same previously archived reference runs. Check the recorded archives without running any simulations as follows, from the extracted project root with NumPy, SciPy and Matplotlib available.

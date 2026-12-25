@@ -161,7 +161,7 @@ Stronger corrections looked good for ten seconds but produced later corridor fai
 
 ## What the scores measure
 
-The desktop ran 129 simulations including 16 pilots, 48 first-test runs, 16 replays of the original cases, 32 guarded reruns of these two groups, 16 validation runs and one targeted steering replay. The desktop ran the eight-state Python MPC with eight CPU workers. Times in the tables are simulated driving times. This experiment measures controller behavior and makes no claim about GPU speedup.
+The desktop ran 129 simulations including 16 pilots, 48 first-test runs, 16 replays of the original cases, 32 guarded reruns of these two groups, 16 validation runs and one targeted steering replay. The eight-state Python MPC used eight CPU workers for each batch and one for the final single-case replay. Times in the tables are simulated driving times. This experiment measures controller behavior and makes no claim about GPU speedup.
 
 Each seed in 5900–5903 and 6000–6001 sees all four wheel conditions and two cases per outage window. Each fault appears twice per window on the first four seeds and once per window on the final two. The faults are clean, +4 m/s for 0.5 s, −0.4 m/s throughout loss and +0.4 m/s beginning four seconds into loss. Round four and round five share the independent simulated 1 Hz ground-speed reference with 0.15 m/s noise. Its phase varies from 0.1 to 0.9 s by seed. Both have the same adaptive bias estimator and physical guards. The baseline predates the adaptive estimator, extra reference, reversal screen and post-fix cap. These are correlated tests on one synthetic course. Seed, phase and outage geometry cannot be isolated with this design.
 
