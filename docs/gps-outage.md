@@ -27,3 +27,13 @@ docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/demo-output:/output" ctrv-es
 ```
 
 The standalone native build and both Docker modes have dedicated validation. The legacy Python-reference UKF mismatch remains an [open research issue](research-evidence.md).
+
+### Native fixed replay
+
+After building the native library and installing the Python requirements as described in the README, run from the repository root:
+
+```sh
+python -B examples/gps_outage.py demo-output/replay --seed 2400 --replay
+```
+
+If the native library was built out of tree, set `CTRV_BUILD` to the build directory. Check `demo-output/replay/metrics.json` alongside the generated `gps-outage.png`. The replay reports the simulated outage window in seconds and emits `exact_shared_input_checks` only after equality of truth, applied commands, and observations has passed. The window uses its start boundary and duration at the simulation's 10 Hz sample rate. Use `mode` to distinguish this record from a closed-loop run. Equal cross-track scores in fixed replay are expected because both estimators see the same realized trajectory.

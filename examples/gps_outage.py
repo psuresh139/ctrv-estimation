@@ -64,6 +64,12 @@ def main(out, seed, replay=False):
         ax.set(title=title,ylabel=unit,xlabel="Simulated time (s)")
         ax.grid(alpha=.18)
     est.legend(fontsize=8)
+    metrics["gps_outage_window_s"] = {
+        "start": float(missing[0] / 10),
+        "end": float((missing[-1] + 1) / 10),
+    }
+    if replay:
+        metrics["exact_shared_input_checks"] = ["truth", "applied_commands", "observations"]
     out.mkdir(parents=True,exist_ok=True)
     fig.savefig(out / "gps-outage.png",dpi=150)
     (out / "metrics.json").write_text(json.dumps(metrics,indent=2)+"\n")
