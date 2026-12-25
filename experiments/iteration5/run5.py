@@ -89,6 +89,12 @@ class Rejoin(Route):
         self.guidance = Guidance(GAINS[variant]) if variant in GAINS else None
         self.age = None
 
+    def speed_ceiling(self, result):
+        return min(result, 12.5)
+
+    def after_crossing(self, x, p, out, previous, cap, mu):
+        return out
+
     def govern_belief(self, path, index, x, p, cap, accepted, lost):
         self.base_cap = cap
         if lost:
@@ -101,7 +107,7 @@ class Rejoin(Route):
         result = self.release.update(path, index, x, p, cap, accepted, lost)
         if self.protected and self.age is not None:
             # Leave headroom for speed error and actuator lag on fast straights.
-            result = min(result, 12.5)
+            result = self.speed_ceiling(result)
         if not 0.0 < result <= cap:
             raise ValueError("Recovery must respect the upstream cap")
         return result
@@ -117,6 +123,7 @@ class Rejoin(Route):
             self.actions[-1]["before_crossing"] = out.copy()
             if self.age is not None:
                 out = crossing(x, p, out)
+            out = self.after_crossing(x, p, out, previous, cap, mu)
         if self.center:
             self.actions[-1]["before_center"] = out.copy()
             # Continuous-motion synthetic course only. A stopped car can keep
@@ -158,13 +165,14 @@ def one(job):
     return run_job(job, make, PREPARED, OUT)
 
 
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("suite", choices=SUITES)
+def run_suite(suites, phases, worker, description):
+    global PREPARED, OUT
+    parser = argparse.ArgumentParser(description=description)
+    parser.add_argument("suite", choices=suites)
     parser.add_argument("out", type=Path)
     parser.add_argument("--workers", type=int, default=8)
     args = parser.parse_args()
-    jobs = SUITES[args.suite]
+    jobs = suites[args.suite]
     OUT = args.out
     OUT.mkdir(parents=True, exist_ok=False)
     manifest = dict(
@@ -173,7 +181,7 @@ if __name__ == "__main__":
         suite=args.suite,
         anchor_sd_mps=0.15,
         anchor_period_ticks=10,
-        anchor_phase_by_seed={s: PHASE.get(s, 0) for _, s, _, _ in jobs},
+        anchor_phase_by_seed={s: phases[s] for _, s, _, _ in jobs},
         scenarios=CASES,
         policy=POLICY,
         python=platform.python_version(),
@@ -191,6 +199,10 @@ if __name__ == "__main__":
     with ProcessPoolExecutor(
         mp_context=mp.get_context("fork"), max_workers=args.workers
     ) as pool:
-        results = list(pool.map(one, jobs))
+        results = list(pool.map(worker, jobs))
     if not all(results):
         raise SystemExit("Incomplete run")
+
+
+if __name__ == "__main__":
+    run_suite(SUITES, PHASE, one, __doc__)
