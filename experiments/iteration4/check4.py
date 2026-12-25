@@ -45,7 +45,7 @@ def noise(seed, channel, sd, n):
     )
 
 
-def score(r, d, manifest):
+def score(r, d, manifest, *, phase=None):
     audit(r, d, manifest)
     k = np.flatnonzero(~d["gps"]) + 1
     n = r["steps"]
@@ -85,7 +85,8 @@ def score(r, d, manifest):
     np.testing.assert_allclose(
         z - shift - x[k, 2], noise(seed, 41209, 0.2, n)[k - 1], atol=1e-12, rtol=0
     )
-    phase = {5800: 3, 5801: 7}.get(seed, 0)
+    if phase is None:
+        phase = {5800: 3, 5801: 7}.get(seed, 0)
     use = v in (
         "estimate",
         "adaptive",
