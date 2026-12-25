@@ -65,3 +65,20 @@ def protect(x, p, u, previous, cap, mu, *, uncertain=False):
         trim = min(abs(u[1]), 0.012, (risk - 0.90 * limit) / gain)
         out[1] -= s * trim
     return out
+
+
+def braking_reversal(x, p, u, previous):
+    """Bound the first cross-neutral demand during simultaneous braking."""
+    out = u.copy()
+    s = np.sign(u[1])
+    if (
+        x[6] <= -1.0
+        and x[2] + 2 * math.sqrt(p[2, 2]) >= 8.0
+        and s * previous[1] <= 0
+        and s * x[7] < 0
+        and s * x[4] < -math.sqrt(p[4, 4])
+        and s * (u[1] - x[7]) > 0.06
+    ):
+        # Reuse the earlier crossing allowance without changing brake demand.
+        out[1] = x[7] + s * 0.04
+    return out

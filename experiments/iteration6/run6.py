@@ -7,7 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "iteration5"))
 import run5
 import numpy as np
 from drive import assist
-from yaw6 import protect
+from yaw6 import protect, braking_reversal
 from pace import Pace
 from slowdown import smooth
 
@@ -70,10 +70,26 @@ SUITES["validation"] = [
 ]
 
 
+# Isolate the late validation failures. Four more draws run both controllers.
+PHASE.update({6300: 2, 6301: 4, 6302: 6, 6303: 9})
+SUITES["braking"] = [("late", 6201, f, "braking") for f in ("clean", "negative")]
+SUITES["confirmation"] = [
+    (c, s, f, v)
+    for c, s, f in [
+        ("early", 6300, "clean"),
+        ("late", 6301, "burst"),
+        ("early", 6302, "negative"),
+        ("late", 6303, "delayed"),
+    ]
+    for v in ("center", "braking")
+]
+
+
 class Candidate(run5.Rejoin):
     def __init__(self, fault, variant):
         super().__init__(fault, "center")
-        self.smooth = variant == "smooth"
+        self.braking = variant == "braking"
+        self.smooth = variant in ("smooth", "braking")
         if self.smooth:
             variant = "combined"
         self.mode = variant
@@ -118,6 +134,10 @@ class Candidate(run5.Rejoin):
             out = protect(
                 x, p, out, previous, cap, mu, uncertain=self.mode == "combined"
             )
+        if self.braking:
+            d["before_braking"] = out.copy()
+            if self.age is not None:
+                out = braking_reversal(x, p, out, previous)
         d["after_protect"] = out.copy()
         if (
             self.drive
