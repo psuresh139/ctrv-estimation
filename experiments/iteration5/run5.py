@@ -38,6 +38,14 @@ GAINS = {"guide": 0.085, "half": 0.04, "medium": 0.06}
 SUITES["gentle"] = [(*job, v) for job in DEV for v in ("half", "medium")]
 
 
+# Selected on 5800 and 5801 before scoring the fresh controllers.
+WINNER = "half"
+SUITES["fresh"] = [(*job, WINNER) for job in SCENARIOS]
+SUITES["replay"] = [
+    (c, s, f, WINNER) for c in ("early", "late") for s in (5800, 5801) for f in FAULTS
+]
+
+
 class Rejoin(Route):
     def __init__(self, fault, variant):
         super().__init__(fault, "stack")

@@ -48,7 +48,8 @@ class GuidanceTest(unittest.TestCase):
             set(SUITES["reference"]),
             {(*c, v) for c in CASES for v in ("baseline", "stack")},
         )
-        for v in ("release", "guide"):
+        self.assertEqual(set(SUITES["fresh"]), {(*c, "half") for c in CASES})
+        for v in ("release", "guide", "medium", "half"):
             r = Rejoin("burst", v)
             self.assertTrue(r.adapt and r.limited and r.use_anchor)
             self.assertIsNotNone(r.yaw)
