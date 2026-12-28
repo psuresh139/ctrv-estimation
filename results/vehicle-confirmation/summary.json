@@ -1,0 +1,3042 @@
+[
+  {
+    "scenario": "friction_patch",
+    "estimator": "ekf",
+    "controller": "mpc",
+    "runs": 5,
+    "failed_runs": 0,
+    "completed_rate": 0.8,
+    "stayed_on_track_rate": 0.0,
+    "success_rate": 0.0,
+    "cross_track_rmse_m_mean": 5.3268513563470306,
+    "cross_track_rmse_m_ci95": [
+      0.42182542312147114,
+      14.623633937323415
+    ],
+    "cross_track_p95_m_mean": null,
+    "cross_track_p95_m_ci95": null,
+    "cross_track_max_m_mean": null,
+    "cross_track_max_m_ci95": null,
+    "estimation_position_rmse_m_mean": 26.42156602541101,
+    "estimation_position_rmse_m_ci95": [
+      0.46919639724368023,
+      78.2941297130423
+    ],
+    "outage_estimation_rmse_m_mean": null,
+    "outage_estimation_rmse_m_ci95": null,
+    "physical_limit_violation_pct_mean": 21.457710970367707,
+    "physical_limit_violation_pct_ci95": [
+      8.530254284735395,
+      44.7807723111176
+    ],
+    "saturation_pct_mean": null,
+    "saturation_pct_ci95": null,
+    "nis_normalized_mean_mean": 8.379089325740503,
+    "nis_normalized_mean_ci95": [
+      1.0056319012964359,
+      23.09179912177202
+    ],
+    "nees_mean_mean": 365.71071126169,
+    "nees_mean_ci95": [
+      8.214961473234812,
+      1079.2514949930496
+    ],
+    "solver_fallback_pct_mean": 0.2956167065014317,
+    "solver_fallback_pct_ci95": [
+      0.12684989429175475,
+      0.4666927254264832
+    ],
+    "normalized_slack_max_mean": 6.47651295538022,
+    "normalized_slack_max_ci95": [
+      2.6880697246130354,
+      9.661032934994179
+    ],
+    "normalized_slack_mean_mean": 0.0009521929224206235,
+    "normalized_slack_mean_ci95": [
+      0.0003497095092342813,
+      0.0015852997276106216
+    ],
+    "controller_time_p50_ms_mean": 120.20225437590852,
+    "controller_time_p50_ms_ci95": [
+      115.96860038116574,
+      128.17487926222384
+    ],
+    "controller_time_p95_ms_mean": 179.96437246561976,
+    "controller_time_p95_ms_ci95": [
+      161.16124243359081,
+      201.44668084103614
+    ],
+    "controller_time_max_ms_mean": 315.9447917714715,
+    "controller_time_max_ms_ci95": [
+      285.77803359366953,
+      356.869583344087
+    ],
+    "deadline_miss_pct_mean": 100.0,
+    "deadline_miss_pct_ci95": [
+      100.0,
+      100.0
+    ],
+    "completion_time_s_mean": 47.150000000000006,
+    "tightening_max_mean": 0.0,
+    "speed_cap_mean_mps_mean": 15.0,
+    "speed_max_mps_mean": 14.787636942862864,
+    "tire_utilization_max_mean": 1.0,
+    "nees_normalized_mean_mean": 45.71383890771125,
+    "innovation_gate_pct_mean": 17.3140992567526,
+    "position_interval_coverage_pct_mean": 83.50589327123647,
+    "heading_interval_coverage_pct_mean": 80.57807296244448,
+    "speed_violation_pct_mean": 1.0343005469546678,
+    "yaw_rate_violation_pct_mean": 0.6823027718550106,
+    "yaw_acceleration_violation_pct_mean": 0.931990672223239,
+    "longitudinal_acceleration_violation_pct_mean": 0.3448275862068965,
+    "lateral_acceleration_violation_pct_mean": 6.281995461722169,
+    "steering_violation_pct_mean": 0.0,
+    "steering_rate_violation_pct_mean": 0.0,
+    "track_corridor_violation_pct_mean": 13.700922726270127
+  },
+  {
+    "scenario": "friction_patch",
+    "estimator": "ekf",
+    "controller": "speed",
+    "runs": 5,
+    "failed_runs": 0,
+    "completed_rate": 1.0,
+    "stayed_on_track_rate": 0.0,
+    "success_rate": 0.0,
+    "cross_track_rmse_m_mean": 0.39018754902033026,
+    "cross_track_rmse_m_ci95": [
+      0.31485185982160274,
+      0.4670426194376274
+    ],
+    "cross_track_p95_m_mean": null,
+    "cross_track_p95_m_ci95": null,
+    "cross_track_max_m_mean": null,
+    "cross_track_max_m_ci95": null,
+    "estimation_position_rmse_m_mean": 0.49934248358851197,
+    "estimation_position_rmse_m_ci95": [
+      0.46871000993176476,
+      0.5245371787686554
+    ],
+    "outage_estimation_rmse_m_mean": null,
+    "outage_estimation_rmse_m_ci95": null,
+    "physical_limit_violation_pct_mean": 6.039897319709286,
+    "physical_limit_violation_pct_ci95": [
+      4.156962734894821,
+      8.633995716918173
+    ],
+    "saturation_pct_mean": null,
+    "saturation_pct_ci95": null,
+    "nis_normalized_mean_mean": 1.016913254868576,
+    "nis_normalized_mean_ci95": [
+      1.0036437990140357,
+      1.0289592961596845
+    ],
+    "nees_mean_mean": 9.64883221395372,
+    "nees_mean_ci95": [
+      6.971237783612762,
+      12.711620796846171
+    ],
+    "solver_fallback_pct_mean": 4.814184516416425,
+    "solver_fallback_pct_ci95": [
+      4.173784977908689,
+      5.230218138353501
+    ],
+    "normalized_slack_max_mean": 0.9723034785666469,
+    "normalized_slack_max_ci95": [
+      0.45149652541873875,
+      2.0139173848624634
+    ],
+    "normalized_slack_mean_mean": 0.00048691938274150574,
+    "normalized_slack_mean_ci95": [
+      0.00022418741604883236,
+      0.000891732321744309
+    ],
+    "controller_time_p50_ms_mean": 120.4703958821483,
+    "controller_time_p50_ms_ci95": [
+      105.41970839258283,
+      135.30788337811828
+    ],
+    "controller_time_p95_ms_mean": 246.42971461056717,
+    "controller_time_p95_ms_ci95": [
+      220.5265480070374,
+      268.64902080851596
+    ],
+    "controller_time_max_ms_mean": 446.2601502193138,
+    "controller_time_max_ms_ci95": [
+      295.8960332442075,
+      699.9711587792262
+    ],
+    "deadline_miss_pct_mean": 76.04395467782304,
+    "deadline_miss_pct_ci95": [
+      57.15735673967871,
+      95.98343685300208
+    ],
+    "completion_time_s_mean": 49.52,
+    "tightening_max_mean": 0.0,
+    "speed_cap_mean_mps_mean": 8.005038226185778,
+    "speed_max_mps_mean": 14.744400193170062,
+    "tire_utilization_max_mean": 1.0,
+    "nees_normalized_mean_mean": 1.206104026744215,
+    "innovation_gate_pct_mean": 1.2044687999848798,
+    "position_interval_coverage_pct_mean": 98.60510097030578,
+    "heading_interval_coverage_pct_mean": 97.73304647840594,
+    "speed_violation_pct_mean": 0.49689440993788814,
+    "yaw_rate_violation_pct_mean": 0.03968253968253968,
+    "yaw_acceleration_violation_pct_mean": 0.7226328141246656,
+    "longitudinal_acceleration_violation_pct_mean": 0.0,
+    "lateral_acceleration_violation_pct_mean": 4.941012261382154,
+    "steering_violation_pct_mean": 0.0,
+    "steering_rate_violation_pct_mean": 0.0,
+    "track_corridor_violation_pct_mean": 0.0
+  },
+  {
+    "scenario": "friction_patch",
+    "estimator": "ekf",
+    "controller": "tightening",
+    "runs": 5,
+    "failed_runs": 0,
+    "completed_rate": 0.6,
+    "stayed_on_track_rate": 0.0,
+    "success_rate": 0.0,
+    "cross_track_rmse_m_mean": 10.2559426281674,
+    "cross_track_rmse_m_ci95": [
+      1.6993625324634603,
+      22.21267195702395
+    ],
+    "cross_track_p95_m_mean": null,
+    "cross_track_p95_m_ci95": null,
+    "cross_track_max_m_mean": null,
+    "cross_track_max_m_ci95": null,
+    "estimation_position_rmse_m_mean": 61.96567816209686,
+    "estimation_position_rmse_m_ci95": [
+      0.5152612306260146,
+      127.7696099627382
+    ],
+    "outage_estimation_rmse_m_mean": null,
+    "outage_estimation_rmse_m_ci95": null,
+    "physical_limit_violation_pct_mean": 27.783030079173393,
+    "physical_limit_violation_pct_ci95": [
+      0.22765688776539852,
+      57.019188493185105
+    ],
+    "saturation_pct_mean": null,
+    "saturation_pct_ci95": null,
+    "nis_normalized_mean_mean": 23.79630756318066,
+    "nis_normalized_mean_ci95": [
+      1.048169350856641,
+      47.68623393588923
+    ],
+    "nees_mean_mean": 596.6416995096042,
+    "nees_mean_ci95": [
+      12.705405315560515,
+      1346.050800915163
+    ],
+    "solver_fallback_pct_mean": 6.7173792149287745,
+    "solver_fallback_pct_ci95": [
+      0.35186958555107684,
+      13.09504568348767
+    ],
+    "normalized_slack_max_mean": 16.53194138841957,
+    "normalized_slack_max_ci95": [
+      7.093214867979372,
+      25.625709893553186
+    ],
+    "normalized_slack_mean_mean": 0.8864760371076539,
+    "normalized_slack_mean_ci95": [
+      0.0035679190220611738,
+      1.7843164909381497
+    ],
+    "controller_time_p50_ms_mean": 125.52129589021206,
+    "controller_time_p50_ms_ci95": [
+      108.80956270266324,
+      142.09922067821026
+    ],
+    "controller_time_p95_ms_mean": 233.45651135779917,
+    "controller_time_p95_ms_ci95": [
+      211.05236089555547,
+      269.23051405814476
+    ],
+    "controller_time_max_ms_mean": 646.109700226225,
+    "controller_time_max_ms_ci95": [
+      357.25556681863964,
+      946.1160752456635
+    ],
+    "deadline_miss_pct_mean": 75.99145898400153,
+    "deadline_miss_pct_ci95": [
+      56.85352794951878,
+      95.43103448275863
+    ],
+    "completion_time_s_mean": 52.93333333333334,
+    "tightening_max_mean": 17.531941548231952,
+    "speed_cap_mean_mps_mean": 15.0,
+    "speed_max_mps_mean": 12.815207359823528,
+    "tire_utilization_max_mean": 1.0,
+    "nees_normalized_mean_mean": 74.58021243870053,
+    "innovation_gate_pct_mean": 33.251271489938446,
+    "position_interval_coverage_pct_mean": 66.92068396675973,
+    "heading_interval_coverage_pct_mean": 63.67150058685845,
+    "speed_violation_pct_mean": 0.0,
+    "yaw_rate_violation_pct_mean": 0.0,
+    "yaw_acceleration_violation_pct_mean": 0.16279741161745148,
+    "longitudinal_acceleration_violation_pct_mean": 0.10775862068965518,
+    "lateral_acceleration_violation_pct_mean": 0.4650602537628365,
+    "steering_violation_pct_mean": 0.0,
+    "steering_rate_violation_pct_mean": 0.0,
+    "track_corridor_violation_pct_mean": 27.56465517241379
+  },
+  {
+    "scenario": "friction_patch",
+    "estimator": "ekf",
+    "controller": "uncertainty",
+    "runs": 5,
+    "failed_runs": 0,
+    "completed_rate": 0.8,
+    "stayed_on_track_rate": 0.0,
+    "success_rate": 0.0,
+    "cross_track_rmse_m_mean": 6.351388342381763,
+    "cross_track_rmse_m_ci95": [
+      0.8315202222641043,
+      17.177119926410008
+    ],
+    "cross_track_p95_m_mean": null,
+    "cross_track_p95_m_ci95": null,
+    "cross_track_max_m_mean": null,
+    "cross_track_max_m_ci95": null,
+    "estimation_position_rmse_m_mean": 17.69113925549251,
+    "estimation_position_rmse_m_ci95": [
+      0.49548703575589165,
+      52.0486603922357
+    ],
+    "outage_estimation_rmse_m_mean": null,
+    "outage_estimation_rmse_m_ci95": null,
+    "physical_limit_violation_pct_mean": 14.442224067481146,
+    "physical_limit_violation_pct_ci95": [
+      0.17383149764285025,
+      42.90767775184058
+    ],
+    "saturation_pct_mean": null,
+    "saturation_pct_ci95": null,
+    "nis_normalized_mean_mean": 4.5824400159801675,
+    "nis_normalized_mean_ci95": [
+      1.004810652855833,
+      11.72985043962165
+    ],
+    "nees_mean_mean": 143.29243347179124,
+    "nees_mean_ci95": [
+      6.879513661472933,
+      415.7879200825595
+    ],
+    "solver_fallback_pct_mean": 13.519832212695084,
+    "solver_fallback_pct_ci95": [
+      0.0,
+      40.416383936833014
+    ],
+    "normalized_slack_max_mean": 7.11629122466393,
+    "normalized_slack_max_ci95": [
+      1.7439608790898018,
+      17.860951915812183
+    ],
+    "normalized_slack_mean_mean": 0.025245337798163174,
+    "normalized_slack_mean_ci95": [
+      0.00738688169666106,
+      0.06068531211429794
+    ],
+    "controller_time_p50_ms_mean": 121.21293330565095,
+    "controller_time_p50_ms_ci95": [
+      94.77797892177477,
+      159.20805428177118
+    ],
+    "controller_time_p95_ms_mean": 202.92758287745528,
+    "controller_time_p95_ms_ci95": [
+      149.803421710385,
+      271.73532620305195
+    ],
+    "controller_time_max_ms_mean": 666.0975082078949,
+    "controller_time_max_ms_ci95": [
+      263.85871642269194,
+      1068.3362999930978
+    ],
+    "deadline_miss_pct_mean": 64.69835137219602,
+    "deadline_miss_pct_ci95": [
+      43.86244671074798,
+      85.61717352415026
+    ],
+    "completion_time_s_mean": 57.25,
+    "tightening_max_mean": 7.677480111185889,
+    "speed_cap_mean_mps_mean": 7.21981016437949,
+    "speed_max_mps_mean": 12.853721946113144,
+    "tire_utilization_max_mean": 0.9999306850271982,
+    "nees_normalized_mean_mean": 17.911554183973905,
+    "innovation_gate_pct_mean": 12.831835740010112,
+    "position_interval_coverage_pct_mean": 89.33385266744995,
+    "heading_interval_coverage_pct_mean": 91.62626673511791,
+    "speed_violation_pct_mean": 0.0,
+    "yaw_rate_violation_pct_mean": 3.2758620689655173,
+    "yaw_acceleration_violation_pct_mean": 0.18391992020518666,
+    "longitudinal_acceleration_violation_pct_mean": 0.0,
+    "lateral_acceleration_violation_pct_mean": 3.7094654467914916,
+    "steering_violation_pct_mean": 0.0,
+    "steering_rate_violation_pct_mean": 0.0,
+    "track_corridor_violation_pct_mean": 14.245689655172413
+  },
+  {
+    "scenario": "friction_patch",
+    "estimator": "ukf",
+    "controller": "mpc",
+    "runs": 5,
+    "failed_runs": 0,
+    "completed_rate": 0.8,
+    "stayed_on_track_rate": 0.0,
+    "success_rate": 0.0,
+    "cross_track_rmse_m_mean": 5.397817276047577,
+    "cross_track_rmse_m_ci95": [
+      0.7972932408044662,
+      13.29457987002168
+    ],
+    "cross_track_p95_m_mean": null,
+    "cross_track_p95_m_ci95": null,
+    "cross_track_max_m_mean": null,
+    "cross_track_max_m_ci95": null,
+    "estimation_position_rmse_m_mean": 0.452922652796729,
+    "estimation_position_rmse_m_ci95": [
+      0.37667105893979014,
+      0.5111233669748569
+    ],
+    "outage_estimation_rmse_m_mean": null,
+    "outage_estimation_rmse_m_ci95": null,
+    "physical_limit_violation_pct_mean": 26.451924383540614,
+    "physical_limit_violation_pct_ci95": [
+      9.954983913793585,
+      52.870680804361676
+    ],
+    "saturation_pct_mean": null,
+    "saturation_pct_ci95": null,
+    "nis_normalized_mean_mean": 1.0037985568633274,
+    "nis_normalized_mean_ci95": [
+      0.9849901200142301,
+      1.0182291712299243
+    ],
+    "nees_mean_mean": 7.5330383743603635,
+    "nees_mean_ci95": [
+      6.209947065482704,
+      9.556953001771802
+    ],
+    "solver_fallback_pct_mean": 2.1483457351946376,
+    "solver_fallback_pct_ci95": [
+      0.27722772277227725,
+      4.37111801242236
+    ],
+    "normalized_slack_max_mean": 11.967064945705092,
+    "normalized_slack_max_ci95": [
+      4.578172772783303,
+      22.46506262673864
+    ],
+    "normalized_slack_mean_mean": 0.04027000375267959,
+    "normalized_slack_mean_ci95": [
+      0.001610226581114559,
+      0.1128923537292043
+    ],
+    "controller_time_p50_ms_mean": 101.1128876474686,
+    "controller_time_p50_ms_ci95": [
+      93.90326687134802,
+      109.4993208302185
+    ],
+    "controller_time_p95_ms_mean": 187.82163881347515,
+    "controller_time_p95_ms_ci95": [
+      159.94241843698543,
+      218.3687854802701
+    ],
+    "controller_time_max_ms_mean": 548.9906249800697,
+    "controller_time_max_ms_ci95": [
+      359.2475833836943,
+      814.5147917792201
+    ],
+    "deadline_miss_pct_mean": 47.462964793646066,
+    "deadline_miss_pct_ci95": [
+      34.439238134213085,
+      60.21896018044727
+    ],
+    "completion_time_s_mean": 48.675,
+    "tightening_max_mean": 0.0,
+    "speed_cap_mean_mps_mean": 15.0,
+    "speed_max_mps_mean": 14.827735887192341,
+    "tire_utilization_max_mean": 1.0,
+    "nees_normalized_mean_mean": 0.9416297967950454,
+    "innovation_gate_pct_mean": 1.133684278605189,
+    "position_interval_coverage_pct_mean": 95.24786616106209,
+    "heading_interval_coverage_pct_mean": 98.69666056645092,
+    "speed_violation_pct_mean": 0.9841061612051117,
+    "yaw_rate_violation_pct_mean": 0.8381273472174804,
+    "yaw_acceleration_violation_pct_mean": 0.930827307957659,
+    "longitudinal_acceleration_violation_pct_mean": 0.23706896551724138,
+    "lateral_acceleration_violation_pct_mean": 6.006757887327011,
+    "steering_violation_pct_mean": 0.0,
+    "steering_rate_violation_pct_mean": 0.0,
+    "track_corridor_violation_pct_mean": 19.436393542973917
+  },
+  {
+    "scenario": "friction_patch",
+    "estimator": "ukf",
+    "controller": "speed",
+    "runs": 5,
+    "failed_runs": 0,
+    "completed_rate": 1.0,
+    "stayed_on_track_rate": 0.0,
+    "success_rate": 0.0,
+    "cross_track_rmse_m_mean": 1.4174794582786607,
+    "cross_track_rmse_m_ci95": [
+      0.491602882644797,
+      2.5631398255030478
+    ],
+    "cross_track_p95_m_mean": null,
+    "cross_track_p95_m_ci95": null,
+    "cross_track_max_m_mean": null,
+    "cross_track_max_m_ci95": null,
+    "estimation_position_rmse_m_mean": 0.4824668054588888,
+    "estimation_position_rmse_m_ci95": [
+      0.4580378920850799,
+      0.5015751756056452
+    ],
+    "outage_estimation_rmse_m_mean": null,
+    "outage_estimation_rmse_m_ci95": null,
+    "physical_limit_violation_pct_mean": 11.708876033615436,
+    "physical_limit_violation_pct_ci95": [
+      6.9766711764573985,
+      16.58989322715322
+    ],
+    "saturation_pct_mean": null,
+    "saturation_pct_ci95": null,
+    "nis_normalized_mean_mean": 1.0062360774346373,
+    "nis_normalized_mean_ci95": [
+      0.9982460511717489,
+      1.0175334195156645
+    ],
+    "nees_mean_mean": 6.375248666088394,
+    "nees_mean_ci95": [
+      6.005223648807424,
+      6.797302953784609
+    ],
+    "solver_fallback_pct_mean": 4.203310165761025,
+    "solver_fallback_pct_ci95": [
+      3.2638518160054226,
+      5.086830442844247
+    ],
+    "normalized_slack_max_mean": 2.0999950141840342,
+    "normalized_slack_max_ci95": [
+      1.4594703968555784,
+      2.7059276581327323
+    ],
+    "normalized_slack_mean_mean": 0.005191225267055276,
+    "normalized_slack_mean_ci95": [
+      0.000660061776694736,
+      0.011026291842652148
+    ],
+    "controller_time_p50_ms_mean": 101.62569136591628,
+    "controller_time_p50_ms_ci95": [
+      91.04897475335747,
+      113.068974588532
+    ],
+    "controller_time_p95_ms_mean": 205.07093505351804,
+    "controller_time_p95_ms_ci95": [
+      186.36198645923287,
+      226.54678227961995
+    ],
+    "controller_time_max_ms_mean": 307.2779582347721,
+    "controller_time_max_ms_ci95": [
+      277.15024983044714,
+      357.3527786828341
+    ],
+    "deadline_miss_pct_mean": 51.43921800921838,
+    "deadline_miss_pct_ci95": [
+      40.510878713555584,
+      64.55027110259837
+    ],
+    "completion_time_s_mean": 51.12,
+    "tightening_max_mean": 0.0,
+    "speed_cap_mean_mps_mean": 7.912662048114716,
+    "speed_max_mps_mean": 14.32548986482785,
+    "tire_utilization_max_mean": 1.0,
+    "nees_normalized_mean_mean": 0.7969060832610493,
+    "innovation_gate_pct_mean": 1.2176809066576824,
+    "position_interval_coverage_pct_mean": 98.85066599661752,
+    "heading_interval_coverage_pct_mean": 98.04603450646361,
+    "speed_violation_pct_mean": 0.0,
+    "yaw_rate_violation_pct_mean": 0.6400510835524594,
+    "yaw_acceleration_violation_pct_mean": 0.8209720727587811,
+    "longitudinal_acceleration_violation_pct_mean": 0.2696317693722987,
+    "lateral_acceleration_violation_pct_mean": 6.492114669618137,
+    "steering_violation_pct_mean": 0.0,
+    "steering_rate_violation_pct_mean": 0.0,
+    "track_corridor_violation_pct_mean": 5.134979187911207
+  },
+  {
+    "scenario": "friction_patch",
+    "estimator": "ukf",
+    "controller": "tightening",
+    "runs": 5,
+    "failed_runs": 0,
+    "completed_rate": 1.0,
+    "stayed_on_track_rate": 0.0,
+    "success_rate": 0.0,
+    "cross_track_rmse_m_mean": 3.376617389759029,
+    "cross_track_rmse_m_ci95": [
+      2.535451164260877,
+      4.387270851461874
+    ],
+    "cross_track_p95_m_mean": null,
+    "cross_track_p95_m_ci95": null,
+    "cross_track_max_m_mean": null,
+    "cross_track_max_m_ci95": null,
+    "estimation_position_rmse_m_mean": 0.49949293846176046,
+    "estimation_position_rmse_m_ci95": [
+      0.4705451291746405,
+      0.5338168096764144
+    ],
+    "outage_estimation_rmse_m_mean": null,
+    "outage_estimation_rmse_m_ci95": null,
+    "physical_limit_violation_pct_mean": 12.777806834560973,
+    "physical_limit_violation_pct_ci95": [
+      6.330407523510971,
+      18.5161749605066
+    ],
+    "saturation_pct_mean": null,
+    "saturation_pct_ci95": null,
+    "nis_normalized_mean_mean": 1.0091996302820547,
+    "nis_normalized_mean_ci95": [
+      0.9973045588444365,
+      1.0241430197084755
+    ],
+    "nees_mean_mean": 6.967133643642873,
+    "nees_mean_ci95": [
+      6.584015660345772,
+      7.460433156836409
+    ],
+    "solver_fallback_pct_mean": 2.239176931695579,
+    "solver_fallback_pct_ci95": [
+      1.1464568655385223,
+      3.3318969978526347
+    ],
+    "normalized_slack_max_mean": 18.095789552901344,
+    "normalized_slack_max_ci95": [
+      10.406796589308204,
+      25.784782516494488
+    ],
+    "normalized_slack_mean_mean": 0.055774045129868124,
+    "normalized_slack_mean_ci95": [
+      0.034392197731035176,
+      0.08985621703926916
+    ],
+    "controller_time_p50_ms_mean": 114.44759969599545,
+    "controller_time_p50_ms_ci95": [
+      102.35907880123705,
+      126.53612059075385
+    ],
+    "controller_time_p95_ms_mean": 199.34710322413594,
+    "controller_time_p95_ms_ci95": [
+      172.30589061626233,
+      225.23536154534662
+    ],
+    "controller_time_max_ms_mean": 491.28623316064477,
+    "controller_time_max_ms_ci95": [
+      271.2959999218583,
+      824.8094501672313
+    ],
+    "deadline_miss_pct_mean": 67.35011898612922,
+    "deadline_miss_pct_ci95": [
+      51.37735356941546,
+      83.32288440284297
+    ],
+    "completion_time_s_mean": 59.78000000000001,
+    "tightening_max_mean": 19.064980058309168,
+    "speed_cap_mean_mps_mean": 15.0,
+    "speed_max_mps_mean": 13.262522734158537,
+    "tire_utilization_max_mean": 1.0,
+    "nees_normalized_mean_mean": 0.8708917054553591,
+    "innovation_gate_pct_mean": 1.2778737410521213,
+    "position_interval_coverage_pct_mean": 98.58096359089981,
+    "heading_interval_coverage_pct_mean": 97.83534252728012,
+    "speed_violation_pct_mean": 0.0,
+    "yaw_rate_violation_pct_mean": 0.46875,
+    "yaw_acceleration_violation_pct_mean": 0.07431430050025875,
+    "longitudinal_acceleration_violation_pct_mean": 0.0,
+    "lateral_acceleration_violation_pct_mean": 1.0691422956582772,
+    "steering_violation_pct_mean": 0.0,
+    "steering_rate_violation_pct_mean": 0.0,
+    "track_corridor_violation_pct_mean": 12.521008208041906
+  },
+  {
+    "scenario": "friction_patch",
+    "estimator": "ukf",
+    "controller": "uncertainty",
+    "runs": 5,
+    "failed_runs": 0,
+    "completed_rate": 1.0,
+    "stayed_on_track_rate": 0.0,
+    "success_rate": 0.0,
+    "cross_track_rmse_m_mean": 1.1800310577425706,
+    "cross_track_rmse_m_ci95": [
+      0.7522121397423707,
+      1.810395168248545
+    ],
+    "cross_track_p95_m_mean": null,
+    "cross_track_p95_m_ci95": null,
+    "cross_track_max_m_mean": null,
+    "cross_track_max_m_ci95": null,
+    "estimation_position_rmse_m_mean": 0.49500045949889254,
+    "estimation_position_rmse_m_ci95": [
+      0.48477985800722057,
+      0.5120732541997376
+    ],
+    "outage_estimation_rmse_m_mean": null,
+    "outage_estimation_rmse_m_ci95": null,
+    "physical_limit_violation_pct_mean": 2.1360260659423216,
+    "physical_limit_violation_pct_ci95": [
+      0.1704249612205258,
+      5.990635600323239
+    ],
+    "saturation_pct_mean": null,
+    "saturation_pct_ci95": null,
+    "nis_normalized_mean_mean": 1.0165012269682774,
+    "nis_normalized_mean_ci95": [
+      0.9968961166769328,
+      1.044759088365339
+    ],
+    "nees_mean_mean": 8.263934544464458,
+    "nees_mean_ci95": [
+      6.571011006520193,
+      11.168293857716899
+    ],
+    "solver_fallback_pct_mean": 0.23391680442018975,
+    "solver_fallback_pct_ci95": [
+      0.0,
+      0.48708136138221503
+    ],
+    "normalized_slack_max_mean": 3.5311452436908786,
+    "normalized_slack_max_ci95": [
+      1.7439608790898018,
+      5.408876293143705
+    ],
+    "normalized_slack_mean_mean": 0.011727038077485668,
+    "normalized_slack_mean_ci95": [
+      0.007762580510611057,
+      0.017298839110554336
+    ],
+    "controller_time_p50_ms_mean": 84.0874003013596,
+    "controller_time_p50_ms_ci95": [
+      71.77072532940656,
+      95.39441699162126
+    ],
+    "controller_time_p95_ms_mean": 120.30541679705493,
+    "controller_time_p95_ms_ci95": [
+      98.10470853466538,
+      141.4340954883663
+    ],
+    "controller_time_max_ms_mean": 196.93782506510615,
+    "controller_time_max_ms_ci95": [
+      163.85317526292056,
+      225.59458327014
+    ],
+    "deadline_miss_pct_mean": 24.75133844303007,
+    "deadline_miss_pct_ci95": [
+      8.975100510297969,
+      40.527576375762166
+    ],
+    "completion_time_s_mean": 59.0,
+    "tightening_max_mean": 3.569482977521892,
+    "speed_cap_mean_mps_mean": 7.909525944975201,
+    "speed_max_mps_mean": 13.443771103589876,
+    "tire_utilization_max_mean": 0.9999641639933892,
+    "nees_normalized_mean_mean": 1.0329918180580573,
+    "innovation_gate_pct_mean": 1.0513993563442638,
+    "position_interval_coverage_pct_mean": 97.66916323949451,
+    "heading_interval_coverage_pct_mean": 96.97245710354036,
+    "speed_violation_pct_mean": 0.0,
+    "yaw_rate_violation_pct_mean": 0.0,
+    "yaw_acceleration_violation_pct_mean": 0.03372681281618887,
+    "longitudinal_acceleration_violation_pct_mean": 0.0,
+    "lateral_acceleration_violation_pct_mean": 0.20564631910687883,
+    "steering_violation_pct_mean": 0.0,
+    "steering_rate_violation_pct_mean": 0.0,
+    "track_corridor_violation_pct_mean": 1.9303797468354431
+  },
+  {
+    "scenario": "gps_loss_10s",
+    "estimator": "ekf",
+    "controller": "mpc",
+    "runs": 5,
+    "failed_runs": 0,
+    "completed_rate": 1.0,
+    "stayed_on_track_rate": 0.0,
+    "success_rate": 0.0,
+    "cross_track_rmse_m_mean": 0.8381759345148854,
+    "cross_track_rmse_m_ci95": [
+      0.5854238302012499,
+      1.2661503398466294
+    ],
+    "cross_track_p95_m_mean": null,
+    "cross_track_p95_m_ci95": null,
+    "cross_track_max_m_mean": null,
+    "cross_track_max_m_ci95": null,
+    "estimation_position_rmse_m_mean": 1.889583189051183,
+    "estimation_position_rmse_m_ci95": [
+      1.4572414170444334,
+      2.2463692492869756
+    ],
+    "outage_estimation_rmse_m_mean": null,
+    "outage_estimation_rmse_m_ci95": null,
+    "physical_limit_violation_pct_mean": 10.451767073973901,
+    "physical_limit_violation_pct_ci95": [
+      7.961071205484856,
+      13.63452634368969
+    ],
+    "saturation_pct_mean": null,
+    "saturation_pct_ci95": null,
+    "nis_normalized_mean_mean": 1.0440683122353691,
+    "nis_normalized_mean_ci95": [
+      1.0133568831066249,
+      1.0781102339903283
+    ],
+    "nees_mean_mean": 7.079030608969573,
+    "nees_mean_ci95": [
+      6.652937841317541,
+      7.571798010224074
+    ],
+    "solver_fallback_pct_mean": 0.6344892420841788,
+    "solver_fallback_pct_ci95": [
+      0.04158004158004158,
+      1.6055674283522385
+    ],
+    "normalized_slack_max_mean": 0.1070133311066046,
+    "normalized_slack_max_ci95": [
+      0.041261373124466254,
+      0.1814896085866689
+    ],
+    "normalized_slack_mean_mean": 0.0001255209784147941,
+    "normalized_slack_mean_ci95": [
+      4.651941356680572e-06,
+      0.00036117471073598094
+    ],
+    "controller_time_p50_ms_mean": 179.563400009647,
+    "controller_time_p50_ms_ci95": [
+      112.92686644010246,
+      226.34784656547694
+    ],
+    "controller_time_p95_ms_mean": 323.637312289793,
+    "controller_time_p95_ms_ci95": [
+      177.53599641146138,
+      473.6121018882839
+    ],
+    "controller_time_max_ms_mean": 1463.2376668043435,
+    "controller_time_max_ms_ci95": [
+      578.6291085882112,
+      2862.542075011879
+    ],
+    "deadline_miss_pct_mean": 72.45435723696593,
+    "deadline_miss_pct_ci95": [
+      33.03406738189347,
+      100.0
+    ],
+    "completion_time_s_mean": 48.04,
+    "tightening_max_mean": 0.0,
+    "speed_cap_mean_mps_mean": 15.0,
+    "speed_max_mps_mean": 15.247699284909563,
+    "tire_utilization_max_mean": 0.7504561829247078,
+    "nees_normalized_mean_mean": 0.8848788261211966,
+    "innovation_gate_pct_mean": 1.2577174666955333,
+    "position_interval_coverage_pct_mean": 98.91144755434433,
+    "heading_interval_coverage_pct_mean": 96.9798365078664,
+    "speed_violation_pct_mean": 1.9518639496625187,
+    "yaw_rate_violation_pct_mean": 0.4263247301221985,
+    "yaw_acceleration_violation_pct_mean": 1.5913095018358063,
+    "longitudinal_acceleration_violation_pct_mean": 0.29535864978902954,
+    "lateral_acceleration_violation_pct_mean": 7.965780794137153,
+    "steering_violation_pct_mean": 0.0,
+    "steering_rate_violation_pct_mean": 0.0,
+    "track_corridor_violation_pct_mean": 0.12658227848101267
+  },
+  {
+    "scenario": "gps_loss_10s",
+    "estimator": "ekf",
+    "controller": "speed",
+    "runs": 5,
+    "failed_runs": 0,
+    "completed_rate": 1.0,
+    "stayed_on_track_rate": 0.0,
+    "success_rate": 0.0,
+    "cross_track_rmse_m_mean": 0.7639292460485081,
+    "cross_track_rmse_m_ci95": [
+      0.6029879801919696,
+      0.9103148733919226
+    ],
+    "cross_track_p95_m_mean": null,
+    "cross_track_p95_m_ci95": null,
+    "cross_track_max_m_mean": null,
+    "cross_track_max_m_ci95": null,
+    "estimation_position_rmse_m_mean": 2.747280420303996,
+    "estimation_position_rmse_m_ci95": [
+      1.4622700511196638,
+      4.534646199766425
+    ],
+    "outage_estimation_rmse_m_mean": null,
+    "outage_estimation_rmse_m_ci95": null,
+    "physical_limit_violation_pct_mean": 9.301806164006532,
+    "physical_limit_violation_pct_ci95": [
+      7.024297724225761,
+      11.60542436154392
+    ],
+    "saturation_pct_mean": null,
+    "saturation_pct_ci95": null,
+    "nis_normalized_mean_mean": 1.0429397658023685,
+    "nis_normalized_mean_ci95": [
+      1.0176186186728655,
+      1.0704369825978826
+    ],
+    "nees_mean_mean": 7.179300506920988,
+    "nees_mean_ci95": [
+      6.926374629673852,
+      7.471083037891697
+    ],
+    "solver_fallback_pct_mean": 3.801701085271593,
+    "solver_fallback_pct_ci95": [
+      3.257327327264322,
+      4.46934140741161
+    ],
+    "normalized_slack_max_mean": 0.45149652541873875,
+    "normalized_slack_max_ci95": [
+      0.45149652541873875,
+      0.45149652541873875
+    ],
+    "normalized_slack_mean_mean": 0.0004531833495480308,
+    "normalized_slack_mean_ci95": [
+      0.00023401792780093321,
+      0.0007853893829565757
+    ],
+    "controller_time_p50_ms_mean": 240.05553760798648,
+    "controller_time_p50_ms_ci95": [
+      234.58347938722,
+      243.69381670840085
+    ],
+    "controller_time_p95_ms_mean": 441.46500806789845,
+    "controller_time_p95_ms_ci95": [
+      428.6214751400985,
+      453.53583882097143
+    ],
+    "controller_time_max_ms_mean": 1080.9069666080177,
+    "controller_time_max_ms_ci95": [
+      736.6710586007684,
+      1690.971616609022
+    ],
+    "deadline_miss_pct_mean": 100.0,
+    "deadline_miss_pct_ci95": [
+      100.0,
+      100.0
+    ],
+    "completion_time_s_mean": 50.72,
+    "tightening_max_mean": 0.0,
+    "speed_cap_mean_mps_mean": 7.844287225973625,
+    "speed_max_mps_mean": 13.758259841812478,
+    "tire_utilization_max_mean": 0.7997253311417246,
+    "nees_normalized_mean_mean": 0.8974125633651235,
+    "innovation_gate_pct_mean": 1.2637515258138245,
+    "position_interval_coverage_pct_mean": 98.50817587184352,
+    "heading_interval_coverage_pct_mean": 96.875161214532,
+    "speed_violation_pct_mean": 1.5892803630292391,
+    "yaw_rate_violation_pct_mean": 0.5465164789319983,
+    "yaw_acceleration_violation_pct_mean": 1.3155365155903085,
+    "longitudinal_acceleration_violation_pct_mean": 0.12072434607645874,
+    "lateral_acceleration_violation_pct_mean": 6.678485569393716,
+    "steering_violation_pct_mean": 0.0,
+    "steering_rate_violation_pct_mean": 0.0,
+    "track_corridor_violation_pct_mean": 0.0
+  },
+  {
+    "scenario": "gps_loss_10s",
+    "estimator": "ekf",
+    "controller": "tightening",
+    "runs": 5,
+    "failed_runs": 0,
+    "completed_rate": 1.0,
+    "stayed_on_track_rate": 0.0,
+    "success_rate": 0.2,
+    "cross_track_rmse_m_mean": 1.8093442374878244,
+    "cross_track_rmse_m_ci95": [
+      1.519886586056233,
+      2.0988018889194158
+    ],
+    "cross_track_p95_m_mean": null,
+    "cross_track_p95_m_ci95": null,
+    "cross_track_max_m_mean": null,
+    "cross_track_max_m_ci95": null,
+    "estimation_position_rmse_m_mean": 1.9496112560694026,
+    "estimation_position_rmse_m_ci95": [
+      1.1436699369459606,
+      3.200262401091706
+    ],
+    "outage_estimation_rmse_m_mean": null,
+    "outage_estimation_rmse_m_ci95": null,
+    "physical_limit_violation_pct_mean": 0.9071569145271219,
+    "physical_limit_violation_pct_ci95": [
+      0.19181328545780968,
+      1.8982680256382332
+    ],
+    "saturation_pct_mean": null,
+    "saturation_pct_ci95": null,
+    "nis_normalized_mean_mean": 1.0446277742917243,
+    "nis_normalized_mean_ci95": [
+      1.0131697476178143,
+      1.0760858009656342
+    ],
+    "nees_mean_mean": 7.2407561016269995,
+    "nees_mean_ci95": [
+      6.838715847423404,
+      7.754923105235098
+    ],
+    "solver_fallback_pct_mean": 0.15796042617960426,
+    "solver_fallback_pct_ci95": [
+      0.03968253968253968,
+      0.2762383126766688
+    ],
+    "normalized_slack_max_mean": 1.8092817030030346,
+    "normalized_slack_max_ci95": [
+      1.8092817030030346,
+      1.8092817030030346
+    ],
+    "normalized_slack_mean_mean": 0.00299085433536708,
+    "normalized_slack_mean_ci95": [
+      0.002361158659397178,
+      0.0036687795071123396
+    ],
+    "controller_time_p50_ms_mean": 251.55207100324333,
+    "controller_time_p50_ms_ci95": [
+      242.28340055560693,
+      259.0415040845983
+    ],
+    "controller_time_p95_ms_mean": 395.63709981623106,
+    "controller_time_p95_ms_ci95": [
+      379.355156921083,
+      411.721596661082
+    ],
+    "controller_time_max_ms_mean": 1169.8893666034564,
+    "controller_time_max_ms_ci95": [
+      673.0375164421275,
+      1966.259233164601
+    ],
+    "deadline_miss_pct_mean": 100.0,
+    "deadline_miss_pct_ci95": [
+      100.0,
+      100.0
+    ],
+    "completion_time_s_mean": 52.260000000000005,
+    "tightening_max_mean": 2.474684810778988,
+    "speed_cap_mean_mps_mean": 15.0,
+    "speed_max_mps_mean": 13.795519065871593,
+    "tire_utilization_max_mean": 0.5863361756615206,
+    "nees_normalized_mean_mean": 0.9050945127033749,
+    "innovation_gate_pct_mean": 1.1576855095489584,
+    "position_interval_coverage_pct_mean": 97.74019019805625,
+    "heading_interval_coverage_pct_mean": 97.637971541028,
+    "speed_violation_pct_mean": 0.6355555555555555,
+    "yaw_rate_violation_pct_mean": 0.0,
+    "yaw_acceleration_violation_pct_mean": 0.04,
+    "longitudinal_acceleration_violation_pct_mean": 0.0,
+    "lateral_acceleration_violation_pct_mean": 0.23160135897156628,
+    "steering_violation_pct_mean": 0.0,
+    "steering_rate_violation_pct_mean": 0.0,
+    "track_corridor_violation_pct_mean": 0.0
+  },
+  {
+    "scenario": "gps_loss_10s",
+    "estimator": "ekf",
+    "controller": "uncertainty",
+    "runs": 5,
+    "failed_runs": 0,
+    "completed_rate": 1.0,
+    "stayed_on_track_rate": 0.0,
+    "success_rate": 0.0,
+    "cross_track_rmse_m_mean": 1.1885711247124058,
+    "cross_track_rmse_m_ci95": [
+      0.9824359521159011,
+      1.3929179453400249
+    ],
+    "cross_track_p95_m_mean": null,
+    "cross_track_p95_m_ci95": null,
+    "cross_track_max_m_mean": null,
+    "cross_track_max_m_ci95": null,
+    "estimation_position_rmse_m_mean": 1.1513077345268494,
+    "estimation_position_rmse_m_ci95": [
+      0.8920332070184831,
+      1.4105822620352155
+    ],
+    "outage_estimation_rmse_m_mean": null,
+    "outage_estimation_rmse_m_ci95": null,
+    "physical_limit_violation_pct_mean": 0.27787602640660086,
+    "physical_limit_violation_pct_ci95": [
+      0.20611933549340236,
+      0.3476024092914296
+    ],
+    "saturation_pct_mean": null,
+    "saturation_pct_ci95": null,
+    "nis_normalized_mean_mean": 1.0376874514005459,
+    "nis_normalized_mean_ci95": [
+      1.0123315969330335,
+      1.0635057069905918
+    ],
+    "nees_mean_mean": 7.277616516128829,
+    "nees_mean_ci95": [
+      6.868980875645443,
+      7.7170498153193305
+    ],
+    "solver_fallback_pct_mean": 0.0,
+    "solver_fallback_pct_ci95": [
+      0.0,
+      0.0
+    ],
+    "normalized_slack_max_mean": 1.7439608790898018,
+    "normalized_slack_max_ci95": [
+      1.7439608790898018,
+      1.7439608790898018
+    ],
+    "normalized_slack_mean_mean": 0.007883860083677502,
+    "normalized_slack_mean_ci95": [
+      0.007705971289966487,
+      0.008062948302461926
+    ],
+    "controller_time_p50_ms_mean": 229.9248456954956,
+    "controller_time_p50_ms_ci95": [
+      200.4884749185294,
+      256.4094833796844
+    ],
+    "controller_time_p95_ms_mean": 341.827328482177,
+    "controller_time_p95_ms_ci95": [
+      288.60244262847107,
+      387.5199136277659
+    ],
+    "controller_time_max_ms_mean": 1292.3559915972874,
+    "controller_time_max_ms_ci95": [
+      560.0236249621958,
+      2161.344175040722
+    ],
+    "deadline_miss_pct_mean": 100.0,
+    "deadline_miss_pct_ci95": [
+      100.0,
+      100.0
+    ],
+    "completion_time_s_mean": 57.52,
+    "tightening_max_mean": 2.345271134654528,
+    "speed_cap_mean_mps_mean": 7.930199459911416,
+    "speed_max_mps_mean": 13.068523368016326,
+    "tire_utilization_max_mean": 0.6160008793546806,
+    "nees_normalized_mean_mean": 0.9097020645161036,
+    "innovation_gate_pct_mean": 1.0796173587243751,
+    "position_interval_coverage_pct_mean": 95.36806786652043,
+    "heading_interval_coverage_pct_mean": 98.19941186857915,
+    "speed_violation_pct_mean": 0.0,
+    "yaw_rate_violation_pct_mean": 0.0,
+    "yaw_acceleration_violation_pct_mean": 0.0692006339902509,
+    "longitudinal_acceleration_violation_pct_mean": 0.0,
+    "lateral_acceleration_violation_pct_mean": 0.24228883779450122,
+    "steering_violation_pct_mean": 0.0,
+    "steering_rate_violation_pct_mean": 0.0,
+    "track_corridor_violation_pct_mean": 0.0
+  },
+  {
+    "scenario": "gps_loss_10s",
+    "estimator": "ukf",
+    "controller": "mpc",
+    "runs": 5,
+    "failed_runs": 0,
+    "completed_rate": 1.0,
+    "stayed_on_track_rate": 0.0,
+    "success_rate": 0.0,
+    "cross_track_rmse_m_mean": 0.8546925394527423,
+    "cross_track_rmse_m_ci95": [
+      0.6478465391864973,
+      1.1996469190083512
+    ],
+    "cross_track_p95_m_mean": null,
+    "cross_track_p95_m_ci95": null,
+    "cross_track_max_m_mean": null,
+    "cross_track_max_m_ci95": null,
+    "estimation_position_rmse_m_mean": 1.856051972519961,
+    "estimation_position_rmse_m_ci95": [
+      1.5043550689260576,
+      2.208297324804694
+    ],
+    "outage_estimation_rmse_m_mean": null,
+    "outage_estimation_rmse_m_ci95": null,
+    "physical_limit_violation_pct_mean": 9.980322787078965,
+    "physical_limit_violation_pct_ci95": [
+      7.892612599338169,
+      12.462978966294536
+    ],
+    "saturation_pct_mean": null,
+    "saturation_pct_ci95": null,
+    "nis_normalized_mean_mean": 1.0436782521438843,
+    "nis_normalized_mean_ci95": [
+      1.0169085053154865,
+      1.073800452432946
+    ],
+    "nees_mean_mean": 7.022193973924248,
+    "nees_mean_ci95": [
+      6.704487431412457,
+      7.349542654652231
+    ],
+    "solver_fallback_pct_mean": 0.12602857603843604,
+    "solver_fallback_pct_ci95": [
+      0.0,
+      0.29131783223678315
+    ],
+    "normalized_slack_max_mean": 0.16732110797013985,
+    "normalized_slack_max_ci95": [
+      0.07099421150632443,
+      0.28335187826684105
+    ],
+    "normalized_slack_mean_mean": 0.00018057446328718888,
+    "normalized_slack_mean_ci95": [
+      1.3169518973988138e-05,
+      0.00048400086849570705
+    ],
+    "controller_time_p50_ms_mean": 185.18738327547908,
+    "controller_time_p50_ms_ci95": [
+      161.19176677893847,
+      205.407774890773
+    ],
+    "controller_time_p95_ms_mean": 283.92019422142755,
+    "controller_time_p95_ms_ci95": [
+      229.721070145024,
+      332.61154225328926
+    ],
+    "controller_time_max_ms_mean": 1169.7918584337458,
+    "controller_time_max_ms_ci95": [
+      467.0995668275282,
+      2405.9770334279165
+    ],
+    "deadline_miss_pct_mean": 100.0,
+    "deadline_miss_pct_ci95": [
+      100.0,
+      100.0
+    ],
+    "completion_time_s_mean": 48.0,
+    "tightening_max_mean": 0.0,
+    "speed_cap_mean_mps_mean": 15.0,
+    "speed_max_mps_mean": 15.150048538479382,
+    "tire_utilization_max_mean": 0.7617121760869598,
+    "nees_normalized_mean_mean": 0.877774246740531,
+    "innovation_gate_pct_mean": 1.2537849406686676,
+    "position_interval_coverage_pct_mean": 98.9663892013994,
+    "heading_interval_coverage_pct_mean": 97.53549170599578,
+    "speed_violation_pct_mean": 2.112046074922701,
+    "yaw_rate_violation_pct_mean": 0.6425126835302343,
+    "yaw_acceleration_violation_pct_mean": 1.4634552087888628,
+    "longitudinal_acceleration_violation_pct_mean": 0.24793388429752067,
+    "lateral_acceleration_violation_pct_mean": 7.416181908108122,
+    "steering_violation_pct_mean": 0.0,
+    "steering_rate_violation_pct_mean": 0.0,
+    "track_corridor_violation_pct_mean": 0.0
+  },
+  {
+    "scenario": "gps_loss_10s",
+    "estimator": "ukf",
+    "controller": "speed",
+    "runs": 5,
+    "failed_runs": 0,
+    "completed_rate": 1.0,
+    "stayed_on_track_rate": 0.0,
+    "success_rate": 0.0,
+    "cross_track_rmse_m_mean": 0.7343333395086027,
+    "cross_track_rmse_m_ci95": [
+      0.6355089778690479,
+      0.8275640624762939
+    ],
+    "cross_track_p95_m_mean": null,
+    "cross_track_p95_m_ci95": null,
+    "cross_track_max_m_mean": null,
+    "cross_track_max_m_ci95": null,
+    "estimation_position_rmse_m_mean": 2.320631559834589,
+    "estimation_position_rmse_m_ci95": [
+      1.5903629936589279,
+      3.453304579080607
+    ],
+    "outage_estimation_rmse_m_mean": null,
+    "outage_estimation_rmse_m_ci95": null,
+    "physical_limit_violation_pct_mean": 8.997777147307023,
+    "physical_limit_violation_pct_ci95": [
+      7.530808209007617,
+      10.464098323141558
+    ],
+    "saturation_pct_mean": null,
+    "saturation_pct_ci95": null,
+    "nis_normalized_mean_mean": 1.0313022403201386,
+    "nis_normalized_mean_ci95": [
+      1.0066386266539904,
+      1.0543427744307312
+    ],
+    "nees_mean_mean": 6.68855425645417,
+    "nees_mean_ci95": [
+      6.432601067430616,
+      6.9247228994236405
+    ],
+    "solver_fallback_pct_mean": 4.2860169491301345,
+    "solver_fallback_pct_ci95": [
+      3.672544645616861,
+      5.045385419636917
+    ],
+    "normalized_slack_max_mean": 0.45149652541873875,
+    "normalized_slack_max_ci95": [
+      0.45149652541873875,
+      0.45149652541873875
+    ],
+    "normalized_slack_mean_mean": 0.0004216998508457346,
+    "normalized_slack_mean_ci95": [
+      0.0002773126245050602,
+      0.0005953456086671814
+    ],
+    "controller_time_p50_ms_mean": 168.4190334752202,
+    "controller_time_p50_ms_ci95": [
+      159.66118338983506,
+      180.50345045048743
+    ],
+    "controller_time_p95_ms_mean": 312.288051872747,
+    "controller_time_p95_ms_ci95": [
+      297.18072109972127,
+      337.0075101789553
+    ],
+    "controller_time_max_ms_mean": 793.758499994874,
+    "controller_time_max_ms_ci95": [
+      495.0874417787418,
+      1089.6509056875943
+    ],
+    "deadline_miss_pct_mean": 100.0,
+    "deadline_miss_pct_ci95": [
+      100.0,
+      100.0
+    ],
+    "completion_time_s_mean": 50.260000000000005,
+    "tightening_max_mean": 0.0,
+    "speed_cap_mean_mps_mean": 7.890619417540617,
+    "speed_max_mps_mean": 13.464505777286053,
+    "tire_utilization_max_mean": 0.7852484012928309,
+    "nees_normalized_mean_mean": 0.8360692820567712,
+    "innovation_gate_pct_mean": 1.2391444208814406,
+    "position_interval_coverage_pct_mean": 98.32339515010764,
+    "heading_interval_coverage_pct_mean": 97.18198852786092,
+    "speed_violation_pct_mean": 0.3382663847780127,
+    "yaw_rate_violation_pct_mean": 0.4466150268707986,
+    "yaw_acceleration_violation_pct_mean": 1.4328815019896877,
+    "longitudinal_acceleration_violation_pct_mean": 0.07984031936127743,
+    "lateral_acceleration_violation_pct_mean": 7.38895495266348,
+    "steering_violation_pct_mean": 0.0,
+    "steering_rate_violation_pct_mean": 0.0,
+    "track_corridor_violation_pct_mean": 0.0
+  },
+  {
+    "scenario": "gps_loss_10s",
+    "estimator": "ukf",
+    "controller": "tightening",
+    "runs": 5,
+    "failed_runs": 0,
+    "completed_rate": 1.0,
+    "stayed_on_track_rate": 0.0,
+    "success_rate": 0.0,
+    "cross_track_rmse_m_mean": 1.7822107861781356,
+    "cross_track_rmse_m_ci95": [
+      1.482047276171193,
+      2.0554857114499403
+    ],
+    "cross_track_p95_m_mean": null,
+    "cross_track_p95_m_ci95": null,
+    "cross_track_max_m_mean": null,
+    "cross_track_max_m_ci95": null,
+    "estimation_position_rmse_m_mean": 2.0868463559868315,
+    "estimation_position_rmse_m_ci95": [
+      1.19279367995004,
+      3.409877134566379
+    ],
+    "outage_estimation_rmse_m_mean": null,
+    "outage_estimation_rmse_m_ci95": null,
+    "physical_limit_violation_pct_mean": 0.8226035326215637,
+    "physical_limit_violation_pct_ci95": [
+      0.2662515526705934,
+      1.3789555125725337
+    ],
+    "saturation_pct_mean": null,
+    "saturation_pct_ci95": null,
+    "nis_normalized_mean_mean": 1.0357792890092443,
+    "nis_normalized_mean_ci95": [
+      1.0112119368733303,
+      1.0604572280217912
+    ],
+    "nees_mean_mean": 7.182820734784416,
+    "nees_mean_ci95": [
+      6.6714176178266715,
+      7.69990294038941
+    ],
+    "solver_fallback_pct_mean": 0.19634950296327863,
+    "solver_fallback_pct_ci95": [
+      0.03766478342749529,
+      0.3986847195357834
+    ],
+    "normalized_slack_max_mean": 1.8092817030030346,
+    "normalized_slack_max_ci95": [
+      1.8092817030030346,
+      1.8092817030030346
+    ],
+    "normalized_slack_mean_mean": 0.0029295759470041273,
+    "normalized_slack_mean_ci95": [
+      0.0022644912540025182,
+      0.0036110705458038414
+    ],
+    "controller_time_p50_ms_mean": 180.32162077724934,
+    "controller_time_p50_ms_ci95": [
+      171.7808651336236,
+      194.92252918425947
+    ],
+    "controller_time_p95_ms_mean": 260.5837477906607,
+    "controller_time_p95_ms_ci95": [
+      227.37801331095397,
+      307.96984613174567
+    ],
+    "controller_time_max_ms_mean": 932.6789500191808,
+    "controller_time_max_ms_ci95": [
+      410.9089334728196,
+      1584.5190499676391
+    ],
+    "deadline_miss_pct_mean": 100.0,
+    "deadline_miss_pct_ci95": [
+      100.0,
+      100.0
+    ],
+    "completion_time_s_mean": 52.239999999999995,
+    "tightening_max_mean": 2.474684810778988,
+    "speed_cap_mean_mps_mean": 15.0,
+    "speed_max_mps_mean": 13.73880220353474,
+    "tire_utilization_max_mean": 0.6131298245360642,
+    "nees_normalized_mean_mean": 0.897852591848052,
+    "innovation_gate_pct_mean": 1.1618494355746432,
+    "position_interval_coverage_pct_mean": 97.66715317619033,
+    "heading_interval_coverage_pct_mean": 97.25843447092636,
+    "speed_violation_pct_mean": 0.5907930367504836,
+    "yaw_rate_violation_pct_mean": 0.0,
+    "yaw_acceleration_violation_pct_mean": 0.08,
+    "longitudinal_acceleration_violation_pct_mean": 0.0,
+    "lateral_acceleration_violation_pct_mean": 0.19181049587108007,
+    "steering_violation_pct_mean": 0.0,
+    "steering_rate_violation_pct_mean": 0.0,
+    "track_corridor_violation_pct_mean": 0.0
+  },
+  {
+    "scenario": "gps_loss_10s",
+    "estimator": "ukf",
+    "controller": "uncertainty",
+    "runs": 5,
+    "failed_runs": 0,
+    "completed_rate": 0.8,
+    "stayed_on_track_rate": 0.0,
+    "success_rate": 0.0,
+    "cross_track_rmse_m_mean": 1.2234912978144008,
+    "cross_track_rmse_m_ci95": [
+      0.9061566359919515,
+      1.6039340471168724
+    ],
+    "cross_track_p95_m_mean": null,
+    "cross_track_p95_m_ci95": null,
+    "cross_track_max_m_mean": null,
+    "cross_track_max_m_ci95": null,
+    "estimation_position_rmse_m_mean": 1.2533234867353653,
+    "estimation_position_rmse_m_ci95": [
+      0.7962963738827102,
+      1.7003342111496482
+    ],
+    "outage_estimation_rmse_m_mean": null,
+    "outage_estimation_rmse_m_ci95": null,
+    "physical_limit_violation_pct_mean": 0.23368781505682018,
+    "physical_limit_violation_pct_ci95": [
+      0.13608374384236455,
+      0.3902554399243141
+    ],
+    "saturation_pct_mean": null,
+    "saturation_pct_ci95": null,
+    "nis_normalized_mean_mean": 1.056132503865454,
+    "nis_normalized_mean_ci95": [
+      1.0334448772078437,
+      1.0771962583662344
+    ],
+    "nees_mean_mean": 30.977086521686765,
+    "nees_mean_ci95": [
+      6.7605659667710425,
+      79.00081227024904
+    ],
+    "solver_fallback_pct_mean": 0.7153785926336738,
+    "solver_fallback_pct_ci95": [
+      0.033112582781456956,
+      2.005945380550027
+    ],
+    "normalized_slack_max_mean": 1.7439608790898018,
+    "normalized_slack_max_ci95": [
+      1.7439608790898018,
+      1.7439608790898018
+    ],
+    "normalized_slack_mean_mean": 0.01866143823338843,
+    "normalized_slack_mean_ci95": [
+      0.008511971025991586,
+      0.03876851354299604
+    ],
+    "controller_time_p50_ms_mean": 174.75767503492534,
+    "controller_time_p50_ms_ci95": [
+      169.1629792447202,
+      182.038279005792
+    ],
+    "controller_time_p95_ms_mean": 245.62717507011257,
+    "controller_time_p95_ms_ci95": [
+      208.39297628845088,
+      286.1631020018831
+    ],
+    "controller_time_max_ms_mean": 1013.3100751787424,
+    "controller_time_max_ms_ci95": [
+      363.90221677720547,
+      1753.8315169746056
+    ],
+    "deadline_miss_pct_mean": 95.14162561576354,
+    "deadline_miss_pct_ci95": [
+      88.35591133004927,
+      100.0
+    ],
+    "completion_time_s_mean": 56.925000000000004,
+    "tightening_max_mean": 2.345271134654528,
+    "speed_cap_mean_mps_mean": 7.695051832073725,
+    "speed_max_mps_mean": 13.194547529453644,
+    "tire_utilization_max_mean": 0.6182771079794662,
+    "nees_normalized_mean_mean": 3.8721358152108456,
+    "innovation_gate_pct_mean": 1.1486571616051786,
+    "position_interval_coverage_pct_mean": 98.33603541809565,
+    "heading_interval_coverage_pct_mean": 97.76992861499505,
+    "speed_violation_pct_mean": 0.0,
+    "yaw_rate_violation_pct_mean": 0.0,
+    "yaw_acceleration_violation_pct_mean": 0.05726600985221675,
+    "longitudinal_acceleration_violation_pct_mean": 0.0,
+    "lateral_acceleration_violation_pct_mean": 0.19797352934253445,
+    "steering_violation_pct_mean": 0.0,
+    "steering_rate_violation_pct_mean": 0.0,
+    "track_corridor_violation_pct_mean": 0.0
+  },
+  {
+    "scenario": "nominal",
+    "estimator": "ekf",
+    "controller": "mpc",
+    "runs": 5,
+    "failed_runs": 0,
+    "completed_rate": 1.0,
+    "stayed_on_track_rate": 0.0,
+    "success_rate": 0.0,
+    "cross_track_rmse_m_mean": 0.3547241763849339,
+    "cross_track_rmse_m_ci95": [
+      0.2996863795884376,
+      0.39980841543611734
+    ],
+    "cross_track_p95_m_mean": null,
+    "cross_track_p95_m_ci95": null,
+    "cross_track_max_m_mean": null,
+    "cross_track_max_m_ci95": null,
+    "estimation_position_rmse_m_mean": 0.48894499031533967,
+    "estimation_position_rmse_m_ci95": [
+      0.46734993141536546,
+      0.5094468161852177
+    ],
+    "outage_estimation_rmse_m_mean": null,
+    "outage_estimation_rmse_m_ci95": null,
+    "physical_limit_violation_pct_mean": 8.766348200732594,
+    "physical_limit_violation_pct_ci95": [
+      7.8584037907646564,
+      9.76490211785681
+    ],
+    "saturation_pct_mean": null,
+    "saturation_pct_ci95": null,
+    "nis_normalized_mean_mean": 1.0220850679393763,
+    "nis_normalized_mean_ci95": [
+      1.0065153297109688,
+      1.0397875694912038
+    ],
+    "nees_mean_mean": 6.780061428549023,
+    "nees_mean_ci95": [
+      6.515325121603325,
+      7.022477155680472
+    ],
+    "solver_fallback_pct_mean": 0.08485710172053847,
+    "solver_fallback_pct_ci95": [
+      0.0,
+      0.1710639982722626
+    ],
+    "normalized_slack_max_mean": 0.04043805695665026,
+    "normalized_slack_max_ci95": [
+      0.03232483544666812,
+      0.04855127846663239
+    ],
+    "normalized_slack_mean_mean": 1.2734266024529652e-05,
+    "normalized_slack_mean_ci95": [
+      6.578172332664766e-06,
+      2.0344876416786804e-05
+    ],
+    "controller_time_p50_ms_mean": 51.6537293093279,
+    "controller_time_p50_ms_ci95": [
+      50.10455440497026,
+      53.57295429566875
+    ],
+    "controller_time_p95_ms_mean": 72.9742936848197,
+    "controller_time_p95_ms_ci95": [
+      65.82300835056228,
+      81.7364803573582
+    ],
+    "controller_time_max_ms_mean": 246.66584159713238,
+    "controller_time_max_ms_ci95": [
+      150.2973415888846,
+      363.89831660781056
+    ],
+    "deadline_miss_pct_mean": 1.2865317832797534,
+    "deadline_miss_pct_ci95": [
+      0.8468685525757531,
+      2.0792764032581594
+    ],
+    "completion_time_s_mean": 46.980000000000004,
+    "tightening_max_mean": 0.0,
+    "speed_cap_mean_mps_mean": 15.0,
+    "speed_max_mps_mean": 15.07834607052636,
+    "tire_utilization_max_mean": 0.7145229260151892,
+    "nees_normalized_mean_mean": 0.8475076785686279,
+    "innovation_gate_pct_mean": 1.1504156686076994,
+    "position_interval_coverage_pct_mean": 98.0481051112404,
+    "heading_interval_coverage_pct_mean": 97.82437628260021,
+    "speed_violation_pct_mean": 2.040741138016909,
+    "yaw_rate_violation_pct_mean": 0.043668122270742356,
+    "yaw_acceleration_violation_pct_mean": 1.104450700150705,
+    "longitudinal_acceleration_violation_pct_mean": 0.0,
+    "lateral_acceleration_violation_pct_mean": 6.168582333042591,
+    "steering_violation_pct_mean": 0.0,
+    "steering_rate_violation_pct_mean": 0.0,
+    "track_corridor_violation_pct_mean": 0.0
+  },
+  {
+    "scenario": "nominal",
+    "estimator": "ekf",
+    "controller": "speed",
+    "runs": 5,
+    "failed_runs": 0,
+    "completed_rate": 1.0,
+    "stayed_on_track_rate": 0.0,
+    "success_rate": 0.0,
+    "cross_track_rmse_m_mean": 0.3261304642784094,
+    "cross_track_rmse_m_ci95": [
+      0.275958288926129,
+      0.3713452367834092
+    ],
+    "cross_track_p95_m_mean": null,
+    "cross_track_p95_m_ci95": null,
+    "cross_track_max_m_mean": null,
+    "cross_track_max_m_ci95": null,
+    "estimation_position_rmse_m_mean": 0.48662707110428266,
+    "estimation_position_rmse_m_ci95": [
+      0.4698600689492619,
+      0.505571434643928
+    ],
+    "outage_estimation_rmse_m_mean": null,
+    "outage_estimation_rmse_m_ci95": null,
+    "physical_limit_violation_pct_mean": 6.799250800542741,
+    "physical_limit_violation_pct_ci95": [
+      5.531774182903489,
+      8.565621310291467
+    ],
+    "saturation_pct_mean": null,
+    "saturation_pct_ci95": null,
+    "nis_normalized_mean_mean": 1.0135439620439246,
+    "nis_normalized_mean_ci95": [
+      1.0029691328615002,
+      1.0266836961189312
+    ],
+    "nees_mean_mean": 6.441288866828019,
+    "nees_mean_ci95": [
+      6.189148631766912,
+      6.794272082435754
+    ],
+    "solver_fallback_pct_mean": 4.011529058763242,
+    "solver_fallback_pct_ci95": [
+      3.2881048667881134,
+      4.586776859504132
+    ],
+    "normalized_slack_max_mean": 0.45149652541873875,
+    "normalized_slack_max_ci95": [
+      0.45149652541873875,
+      0.45149652541873875
+    ],
+    "normalized_slack_mean_mean": 0.0002880380288040726,
+    "normalized_slack_mean_ci95": [
+      0.0002261300135160314,
+      0.0003525714759393325
+    ],
+    "controller_time_p50_ms_mean": 65.79884578241035,
+    "controller_time_p50_ms_ci95": [
+      62.659191607963294,
+      68.29336227383465
+    ],
+    "controller_time_p95_ms_mean": 139.95475880918093,
+    "controller_time_p95_ms_ci95": [
+      136.04899914702398,
+      142.99814970581792
+    ],
+    "controller_time_max_ms_mean": 283.0754663795233,
+    "controller_time_max_ms_ci95": [
+      192.9955414030701,
+      392.513183131814
+    ],
+    "deadline_miss_pct_mean": 16.70881226251032,
+    "deadline_miss_pct_ci95": [
+      14.985539114654813,
+      18.43208541036583
+    ],
+    "completion_time_s_mean": 49.76,
+    "tightening_max_mean": 0.0,
+    "speed_cap_mean_mps_mean": 8.004023338049794,
+    "speed_max_mps_mean": 14.845343954665347,
+    "tire_utilization_max_mean": 0.7382887521025002,
+    "nees_normalized_mean_mean": 0.8051611083535024,
+    "innovation_gate_pct_mean": 1.1997426646713403,
+    "position_interval_coverage_pct_mean": 98.58951691031811,
+    "heading_interval_coverage_pct_mean": 98.05364984566774,
+    "speed_violation_pct_mean": 0.24557540858667118,
+    "yaw_rate_violation_pct_mean": 0.0,
+    "yaw_acceleration_violation_pct_mean": 1.154737145195972,
+    "longitudinal_acceleration_violation_pct_mean": 0.0,
+    "lateral_acceleration_violation_pct_mean": 5.477777386978923,
+    "steering_violation_pct_mean": 0.0,
+    "steering_rate_violation_pct_mean": 0.0,
+    "track_corridor_violation_pct_mean": 0.0
+  },
+  {
+    "scenario": "nominal",
+    "estimator": "ekf",
+    "controller": "tightening",
+    "runs": 5,
+    "failed_runs": 0,
+    "completed_rate": 1.0,
+    "stayed_on_track_rate": 0.0,
+    "success_rate": 0.2,
+    "cross_track_rmse_m_mean": 1.5326444470527227,
+    "cross_track_rmse_m_ci95": [
+      1.2539762844683078,
+      1.8113126096371375
+    ],
+    "cross_track_p95_m_mean": null,
+    "cross_track_p95_m_ci95": null,
+    "cross_track_max_m_mean": null,
+    "cross_track_max_m_ci95": null,
+    "estimation_position_rmse_m_mean": 0.4976078951268919,
+    "estimation_position_rmse_m_ci95": [
+      0.4748465374782439,
+      0.5219817461179204
+    ],
+    "outage_estimation_rmse_m_mean": null,
+    "outage_estimation_rmse_m_ci95": null,
+    "physical_limit_violation_pct_mean": 0.3109250901554047,
+    "physical_limit_violation_pct_ci95": [
+      0.11304630227661679,
+      0.5577989475594267
+    ],
+    "saturation_pct_mean": null,
+    "saturation_pct_ci95": null,
+    "nis_normalized_mean_mean": 1.0198065998237706,
+    "nis_normalized_mean_ci95": [
+      1.006418053377789,
+      1.0350119807055131
+    ],
+    "nees_mean_mean": 6.712696327345751,
+    "nees_mean_ci95": [
+      6.436492163916455,
+      6.988900490775045
+    ],
+    "solver_fallback_pct_mean": 0.15428217853805434,
+    "solver_fallback_pct_ci95": [
+      0.03656307129798903,
+      0.2773997459626202
+    ],
+    "normalized_slack_max_mean": 1.8092817030030346,
+    "normalized_slack_max_ci95": [
+      1.8092817030030346,
+      1.8092817030030346
+    ],
+    "normalized_slack_mean_mean": 0.001933159082588944,
+    "normalized_slack_mean_ci95": [
+      0.001637960080886279,
+      0.0022763543642072546
+    ],
+    "controller_time_p50_ms_mean": 67.48197500128299,
+    "controller_time_p50_ms_ci95": [
+      65.24252502713352,
+      69.3998166010715
+    ],
+    "controller_time_p95_ms_mean": 102.35276328050531,
+    "controller_time_p95_ms_ci95": [
+      93.6915030016098,
+      108.03670238354243
+    ],
+    "controller_time_max_ms_mean": 227.816591411829,
+    "controller_time_max_ms_ci95": [
+      148.9206582074985,
+      355.29017478693277
+    ],
+    "deadline_miss_pct_mean": 5.970434327330958,
+    "deadline_miss_pct_ci95": [
+      3.4509274292923906,
+      7.756521472594116
+    ],
+    "completion_time_s_mean": 51.46,
+    "tightening_max_mean": 2.474684810778988,
+    "speed_cap_mean_mps_mean": 15.0,
+    "speed_max_mps_mean": 14.443439319871976,
+    "tire_utilization_max_mean": 0.5997691100022847,
+    "nees_normalized_mean_mean": 0.8390870409182188,
+    "innovation_gate_pct_mean": 1.090010789766856,
+    "position_interval_coverage_pct_mean": 98.51163338013791,
+    "heading_interval_coverage_pct_mean": 98.43876740548396,
+    "speed_violation_pct_mean": 0.0,
+    "yaw_rate_violation_pct_mean": 0.0,
+    "yaw_acceleration_violation_pct_mean": 0.039920159680638716,
+    "longitudinal_acceleration_violation_pct_mean": 0.0,
+    "lateral_acceleration_violation_pct_mean": 0.271004930474766,
+    "steering_violation_pct_mean": 0.0,
+    "steering_rate_violation_pct_mean": 0.0,
+    "track_corridor_violation_pct_mean": 0.0
+  },
+  {
+    "scenario": "nominal",
+    "estimator": "ekf",
+    "controller": "uncertainty",
+    "runs": 5,
+    "failed_runs": 0,
+    "completed_rate": 1.0,
+    "stayed_on_track_rate": 0.0,
+    "success_rate": 0.0,
+    "cross_track_rmse_m_mean": 1.0671408370725546,
+    "cross_track_rmse_m_ci95": [
+      0.9717153291860605,
+      1.1616584967433465
+    ],
+    "cross_track_p95_m_mean": null,
+    "cross_track_p95_m_ci95": null,
+    "cross_track_max_m_mean": null,
+    "cross_track_max_m_ci95": null,
+    "estimation_position_rmse_m_mean": 0.5028077177324224,
+    "estimation_position_rmse_m_ci95": [
+      0.475390446576311,
+      0.5309970399191042
+    ],
+    "outage_estimation_rmse_m_mean": null,
+    "outage_estimation_rmse_m_ci95": null,
+    "physical_limit_violation_pct_mean": 0.27918687546351795,
+    "physical_limit_violation_pct_ci95": [
+      0.1737895530998979,
+      0.4134843198536308
+    ],
+    "saturation_pct_mean": null,
+    "saturation_pct_ci95": null,
+    "nis_normalized_mean_mean": 1.0178328836234525,
+    "nis_normalized_mean_ci95": [
+      1.0040408489765258,
+      1.0351516446684044
+    ],
+    "nees_mean_mean": 6.841905984893555,
+    "nees_mean_ci95": [
+      6.49688183212624,
+      7.070830501336377
+    ],
+    "solver_fallback_pct_mean": 0.034482758620689655,
+    "solver_fallback_pct_ci95": [
+      0.0,
+      0.10344827586206898
+    ],
+    "normalized_slack_max_mean": 1.7439608790898018,
+    "normalized_slack_max_ci95": [
+      1.7439608790898018,
+      1.7439608790898018
+    ],
+    "normalized_slack_mean_mean": 0.007413205258992644,
+    "normalized_slack_mean_ci95": [
+      0.0073088187222860816,
+      0.007531992616806452
+    ],
+    "controller_time_p50_ms_mean": 67.25733348866925,
+    "controller_time_p50_ms_ci95": [
+      65.09984190342948,
+      69.90936690708622
+    ],
+    "controller_time_p95_ms_mean": 96.59522309200835,
+    "controller_time_p95_ms_ci95": [
+      89.42407196387649,
+      104.24335548421361
+    ],
+    "controller_time_max_ms_mean": 203.6830999655649,
+    "controller_time_max_ms_ci95": [
+      159.2654581880197,
+      239.7050247527659
+    ],
+    "deadline_miss_pct_mean": 4.436436420593383,
+    "deadline_miss_pct_ci95": [
+      2.01758407070655,
+      7.086140327519638
+    ],
+    "completion_time_s_mean": 57.2,
+    "tightening_max_mean": 2.345271134654528,
+    "speed_cap_mean_mps_mean": 7.940373156319614,
+    "speed_max_mps_mean": 13.326575442763552,
+    "tire_utilization_max_mean": 0.6203190889457408,
+    "nees_normalized_mean_mean": 0.8552382481116944,
+    "innovation_gate_pct_mean": 1.075389588357447,
+    "position_interval_coverage_pct_mean": 97.9422425152228,
+    "heading_interval_coverage_pct_mean": 97.99064033986265,
+    "speed_violation_pct_mean": 0.0,
+    "yaw_rate_violation_pct_mean": 0.0,
+    "yaw_acceleration_violation_pct_mean": 0.03284072249589491,
+    "longitudinal_acceleration_violation_pct_mean": 0.0,
+    "lateral_acceleration_violation_pct_mean": 0.27918687546351795,
+    "steering_violation_pct_mean": 0.0,
+    "steering_rate_violation_pct_mean": 0.0,
+    "track_corridor_violation_pct_mean": 0.0
+  },
+  {
+    "scenario": "nominal",
+    "estimator": "ukf",
+    "controller": "mpc",
+    "runs": 5,
+    "failed_runs": 0,
+    "completed_rate": 1.0,
+    "stayed_on_track_rate": 0.0,
+    "success_rate": 0.0,
+    "cross_track_rmse_m_mean": 0.37464708180163947,
+    "cross_track_rmse_m_ci95": [
+      0.3309569240669604,
+      0.42410558936846865
+    ],
+    "cross_track_p95_m_mean": null,
+    "cross_track_p95_m_ci95": null,
+    "cross_track_max_m_mean": null,
+    "cross_track_max_m_ci95": null,
+    "estimation_position_rmse_m_mean": 0.485107914155012,
+    "estimation_position_rmse_m_ci95": [
+      0.46191555692313285,
+      0.5106880954671906
+    ],
+    "outage_estimation_rmse_m_mean": null,
+    "outage_estimation_rmse_m_ci95": null,
+    "physical_limit_violation_pct_mean": 9.367571296860834,
+    "physical_limit_violation_pct_ci95": [
+      8.23312451219428,
+      10.279168296628319
+    ],
+    "saturation_pct_mean": null,
+    "saturation_pct_ci95": null,
+    "nis_normalized_mean_mean": 1.0235715204424183,
+    "nis_normalized_mean_ci95": [
+      1.00687049273223,
+      1.0421515551628402
+    ],
+    "nees_mean_mean": 6.639065658790057,
+    "nees_mean_ci95": [
+      6.35775210440629,
+      6.940154275129634
+    ],
+    "solver_fallback_pct_mean": 0.042105263157894736,
+    "solver_fallback_pct_ci95": [
+      0.0,
+      0.12631578947368421
+    ],
+    "normalized_slack_max_mean": 0.044021768749898146,
+    "normalized_slack_max_ci95": [
+      0.023417692615615715,
+      0.06302176578506413
+    ],
+    "normalized_slack_mean_mean": 1.3380727023763837e-05,
+    "normalized_slack_mean_ci95": [
+      4.947370084472165e-06,
+      2.1814083963055504e-05
+    ],
+    "controller_time_p50_ms_mean": 54.029033286497,
+    "controller_time_p50_ms_ci95": [
+      53.232174972072244,
+      55.057658024597906
+    ],
+    "controller_time_p95_ms_mean": 73.39857327053322,
+    "controller_time_p95_ms_ci95": [
+      68.09125597588717,
+      79.45106893545017
+    ],
+    "controller_time_max_ms_mean": 136.8702916195616,
+    "controller_time_max_ms_ci95": [
+      125.46267476864159,
+      148.06600003503263
+    ],
+    "deadline_miss_pct_mean": 1.4503193711253701,
+    "deadline_miss_pct_ci95": [
+      0.7979168801690222,
+      2.102721862081718
+    ],
+    "completion_time_s_mean": 47.160000000000004,
+    "tightening_max_mean": 0.0,
+    "speed_cap_mean_mps_mean": 15.0,
+    "speed_max_mps_mean": 15.335775154597552,
+    "tire_utilization_max_mean": 0.7146136138195625,
+    "nees_normalized_mean_mean": 0.8298832073487571,
+    "innovation_gate_pct_mean": 1.1456156070363268,
+    "position_interval_coverage_pct_mean": 98.26088845383649,
+    "heading_interval_coverage_pct_mean": 97.87679132156946,
+    "speed_violation_pct_mean": 2.2172083580977557,
+    "yaw_rate_violation_pct_mean": 0.0,
+    "yaw_acceleration_violation_pct_mean": 1.3131642514515565,
+    "longitudinal_acceleration_violation_pct_mean": 0.0,
+    "lateral_acceleration_violation_pct_mean": 6.38737250204492,
+    "steering_violation_pct_mean": 0.0,
+    "steering_rate_violation_pct_mean": 0.0,
+    "track_corridor_violation_pct_mean": 0.0
+  },
+  {
+    "scenario": "nominal",
+    "estimator": "ukf",
+    "controller": "speed",
+    "runs": 5,
+    "failed_runs": 0,
+    "completed_rate": 1.0,
+    "stayed_on_track_rate": 0.0,
+    "success_rate": 0.0,
+    "cross_track_rmse_m_mean": 0.32276507869702403,
+    "cross_track_rmse_m_ci95": [
+      0.27532277975855485,
+      0.3655749684899995
+    ],
+    "cross_track_p95_m_mean": null,
+    "cross_track_p95_m_ci95": null,
+    "cross_track_max_m_mean": null,
+    "cross_track_max_m_ci95": null,
+    "estimation_position_rmse_m_mean": 0.4822591357799798,
+    "estimation_position_rmse_m_ci95": [
+      0.46502085102139085,
+      0.4972696589011461
+    ],
+    "outage_estimation_rmse_m_mean": null,
+    "outage_estimation_rmse_m_ci95": null,
+    "physical_limit_violation_pct_mean": 7.44256269425226,
+    "physical_limit_violation_pct_ci95": [
+      6.055671084609026,
+      8.829454303895492
+    ],
+    "saturation_pct_mean": null,
+    "saturation_pct_ci95": null,
+    "nis_normalized_mean_mean": 1.0103884534386949,
+    "nis_normalized_mean_ci95": [
+      1.0003004708182117,
+      1.0240117340960952
+    ],
+    "nees_mean_mean": 6.231668946742459,
+    "nees_mean_ci95": [
+      5.980088939673197,
+      6.5499467416406105
+    ],
+    "solver_fallback_pct_mean": 3.865058325452354,
+    "solver_fallback_pct_ci95": [
+      3.414431532616362,
+      4.2227077613990955
+    ],
+    "normalized_slack_max_mean": 0.45149652541873875,
+    "normalized_slack_max_ci95": [
+      0.45149652541873875,
+      0.45149652541873875
+    ],
+    "normalized_slack_mean_mean": 0.0003531279349723096,
+    "normalized_slack_mean_ci95": [
+      0.00023408746305490525,
+      0.0004905834483057875
+    ],
+    "controller_time_p50_ms_mean": 119.0510080079548,
+    "controller_time_p50_ms_ci95": [
+      64.44843320641667,
+      203.91369123244658
+    ],
+    "controller_time_p95_ms_mean": 304.95599583140574,
+    "controller_time_p95_ms_ci95": [
+      143.48742726258934,
+      512.2842226910869
+    ],
+    "controller_time_max_ms_mean": 1169.539608177729,
+    "controller_time_max_ms_ci95": [
+      231.84624114073813,
+      2699.000508408062
+    ],
+    "deadline_miss_pct_mean": 40.62597363256853,
+    "deadline_miss_pct_ci95": [
+      15.18753288402275,
+      74.07906744494377
+    ],
+    "completion_time_s_mean": 49.660000000000004,
+    "tightening_max_mean": 0.0,
+    "speed_cap_mean_mps_mean": 7.98367182888867,
+    "speed_max_mps_mean": 14.94675690985251,
+    "tire_utilization_max_mean": 0.7362434028535801,
+    "nees_normalized_mean_mean": 0.7789586183428073,
+    "innovation_gate_pct_mean": 1.20965987452013,
+    "position_interval_coverage_pct_mean": 98.59540512546558,
+    "heading_interval_coverage_pct_mean": 98.09976434957636,
+    "speed_violation_pct_mean": 0.7300879412722672,
+    "yaw_rate_violation_pct_mean": 0.1160541586073501,
+    "yaw_acceleration_violation_pct_mean": 1.4829171186583072,
+    "longitudinal_acceleration_violation_pct_mean": 0.0,
+    "lateral_acceleration_violation_pct_mean": 5.308162513538106,
+    "steering_violation_pct_mean": 0.0,
+    "steering_rate_violation_pct_mean": 0.0,
+    "track_corridor_violation_pct_mean": 0.0
+  },
+  {
+    "scenario": "nominal",
+    "estimator": "ukf",
+    "controller": "tightening",
+    "runs": 5,
+    "failed_runs": 0,
+    "completed_rate": 1.0,
+    "stayed_on_track_rate": 0.0,
+    "success_rate": 0.2,
+    "cross_track_rmse_m_mean": 1.495670034687437,
+    "cross_track_rmse_m_ci95": [
+      1.3749656126739573,
+      1.6787154826824815
+    ],
+    "cross_track_p95_m_mean": null,
+    "cross_track_p95_m_ci95": null,
+    "cross_track_max_m_mean": null,
+    "cross_track_max_m_ci95": null,
+    "estimation_position_rmse_m_mean": 0.4899175472570185,
+    "estimation_position_rmse_m_ci95": [
+      0.4720157843549314,
+      0.5078125327117854
+    ],
+    "outage_estimation_rmse_m_mean": null,
+    "outage_estimation_rmse_m_ci95": null,
+    "physical_limit_violation_pct_mean": 0.3889507151621234,
+    "physical_limit_violation_pct_ci95": [
+      0.11696263375741507,
+      0.6722386294786199
+    ],
+    "saturation_pct_mean": null,
+    "saturation_pct_ci95": null,
+    "nis_normalized_mean_mean": 1.015101337738848,
+    "nis_normalized_mean_ci95": [
+      1.0052095508162193,
+      1.0251714743401474
+    ],
+    "nees_mean_mean": 6.570318873765568,
+    "nees_mean_ci95": [
+      6.376694349110112,
+      6.760042531782186
+    ],
+    "solver_fallback_pct_mean": 0.0,
+    "solver_fallback_pct_ci95": [
+      0.0,
+      0.0
+    ],
+    "normalized_slack_max_mean": 1.8092817030030346,
+    "normalized_slack_max_ci95": [
+      1.8092817030030346,
+      1.8092817030030346
+    ],
+    "normalized_slack_mean_mean": 0.0017782208222311903,
+    "normalized_slack_mean_ci95": [
+      0.0015356536880824518,
+      0.00203686564590429
+    ],
+    "controller_time_p50_ms_mean": 117.12843351997435,
+    "controller_time_p50_ms_ci95": [
+      68.19650020916015,
+      206.04720003902912
+    ],
+    "controller_time_p95_ms_mean": 236.93152996362178,
+    "controller_time_p95_ms_ci95": [
+      89.34236261516341,
+      439.58202198729833
+    ],
+    "controller_time_max_ms_mean": 898.479608213529,
+    "controller_time_max_ms_ci95": [
+      175.04688637622166,
+      1894.7575496509671
+    ],
+    "deadline_miss_pct_mean": 30.109246288387475,
+    "deadline_miss_pct_ci95": [
+      2.2297463200751646,
+      68.96369351669941
+    ],
+    "completion_time_s_mean": 51.1,
+    "tightening_max_mean": 2.474684810778988,
+    "speed_cap_mean_mps_mean": 15.0,
+    "speed_max_mps_mean": 14.46241370687267,
+    "tire_utilization_max_mean": 0.5698133841053522,
+    "nees_normalized_mean_mean": 0.821289859220696,
+    "innovation_gate_pct_mean": 1.0217481697090687,
+    "position_interval_coverage_pct_mean": 98.50020472499428,
+    "heading_interval_coverage_pct_mean": 98.4254380478881,
+    "speed_violation_pct_mean": 0.3122748067472362,
+    "yaw_rate_violation_pct_mean": 0.0,
+    "yaw_acceleration_violation_pct_mean": 0.0,
+    "longitudinal_acceleration_violation_pct_mean": 0.0,
+    "lateral_acceleration_violation_pct_mean": 0.07667590841488717,
+    "steering_violation_pct_mean": 0.0,
+    "steering_rate_violation_pct_mean": 0.0,
+    "track_corridor_violation_pct_mean": 0.0
+  },
+  {
+    "scenario": "nominal",
+    "estimator": "ukf",
+    "controller": "uncertainty",
+    "runs": 5,
+    "failed_runs": 0,
+    "completed_rate": 0.8,
+    "stayed_on_track_rate": 0.0,
+    "success_rate": 0.0,
+    "cross_track_rmse_m_mean": 1.2209568413378962,
+    "cross_track_rmse_m_ci95": [
+      0.8898632655411074,
+      1.770388919155162
+    ],
+    "cross_track_p95_m_mean": null,
+    "cross_track_p95_m_ci95": null,
+    "cross_track_max_m_mean": null,
+    "cross_track_max_m_ci95": null,
+    "estimation_position_rmse_m_mean": 0.522190171137147,
+    "estimation_position_rmse_m_ci95": [
+      0.49073124829343706,
+      0.5645083135270461
+    ],
+    "outage_estimation_rmse_m_mean": null,
+    "outage_estimation_rmse_m_ci95": null,
+    "physical_limit_violation_pct_mean": 0.20035658072791182,
+    "physical_limit_violation_pct_ci95": [
+      0.13717334018203486,
+      0.28815312529660086
+    ],
+    "saturation_pct_mean": null,
+    "saturation_pct_ci95": null,
+    "nis_normalized_mean_mean": 1.0309761727220286,
+    "nis_normalized_mean_ci95": [
+      1.003611904686031,
+      1.0750315324979678
+    ],
+    "nees_mean_mean": 39.40897271418179,
+    "nees_mean_ci95": [
+      6.339920005751203,
+      104.98426901440851
+    ],
+    "solver_fallback_pct_mean": 0.48928345460297373,
+    "solver_fallback_pct_ci95": [
+      0.0,
+      1.394455868396077
+    ],
+    "normalized_slack_max_mean": 1.8163687742286736,
+    "normalized_slack_max_ci95": [
+      1.7439608790898018,
+      1.9611845645064183
+    ],
+    "normalized_slack_mean_mean": 0.0364874103255369,
+    "normalized_slack_mean_ci95": [
+      0.007587530413862825,
+      0.09379735965909795
+    ],
+    "controller_time_p50_ms_mean": 197.2846876597032,
+    "controller_time_p50_ms_ci95": [
+      133.12954609282315,
+      260.7345501193777
+    ],
+    "controller_time_p95_ms_mean": 375.5112129147163,
+    "controller_time_p95_ms_ci95": [
+      247.68822636222467,
+      501.81988412514295
+    ],
+    "controller_time_max_ms_mean": 1488.380082999356,
+    "controller_time_max_ms_ci95": [
+      630.4142997832969,
+      2907.435357803479
+    ],
+    "deadline_miss_pct_mean": 83.15381287850698,
+    "deadline_miss_pct_ci95": [
+      63.08212829069337,
+      100.0
+    ],
+    "completion_time_s_mean": 56.2,
+    "tightening_max_mean": 2.345271134654528,
+    "speed_cap_mean_mps_mean": 7.79829173051904,
+    "speed_max_mps_mean": 13.090611764521503,
+    "tire_utilization_max_mean": 0.6160008793546806,
+    "nees_normalized_mean_mean": 4.926121589272724,
+    "innovation_gate_pct_mean": 1.0318724859731312,
+    "position_interval_coverage_pct_mean": 98.4760913220551,
+    "heading_interval_coverage_pct_mean": 96.87881545069436,
+    "speed_violation_pct_mean": 0.0,
+    "yaw_rate_violation_pct_mean": 0.0,
+    "yaw_acceleration_violation_pct_mean": 0.03367003367003367,
+    "longitudinal_acceleration_violation_pct_mean": 0.0,
+    "lateral_acceleration_violation_pct_mean": 0.20035658072791182,
+    "steering_violation_pct_mean": 0.0,
+    "steering_rate_violation_pct_mean": 0.0,
+    "track_corridor_violation_pct_mean": 0.0
+  },
+  {
+    "scenario": "wet",
+    "estimator": "ekf",
+    "controller": "mpc",
+    "runs": 5,
+    "failed_runs": 0,
+    "completed_rate": 1.0,
+    "stayed_on_track_rate": 0.0,
+    "success_rate": 0.0,
+    "cross_track_rmse_m_mean": 0.6529362199442723,
+    "cross_track_rmse_m_ci95": [
+      0.5821254581084089,
+      0.7667566052749256
+    ],
+    "cross_track_p95_m_mean": null,
+    "cross_track_p95_m_ci95": null,
+    "cross_track_max_m_mean": null,
+    "cross_track_max_m_ci95": null,
+    "estimation_position_rmse_m_mean": 0.4908764997115215,
+    "estimation_position_rmse_m_ci95": [
+      0.46290002723212104,
+      0.5144055396136127
+    ],
+    "outage_estimation_rmse_m_mean": null,
+    "outage_estimation_rmse_m_ci95": null,
+    "physical_limit_violation_pct_mean": 9.053065729915604,
+    "physical_limit_violation_pct_ci95": [
+      7.798309231988634,
+      9.909404922796554
+    ],
+    "saturation_pct_mean": null,
+    "saturation_pct_ci95": null,
+    "nis_normalized_mean_mean": 1.0244002188543846,
+    "nis_normalized_mean_ci95": [
+      1.0092727723023036,
+      1.0395276654064656
+    ],
+    "nees_mean_mean": 7.706540788396796,
+    "nees_mean_ci95": [
+      7.049636356544657,
+      8.365512590473463
+    ],
+    "solver_fallback_pct_mean": 0.424682989239186,
+    "solver_fallback_pct_ci95": [
+      0.1670146137787056,
+      0.7703602317060564
+    ],
+    "normalized_slack_max_mean": 3.463559799358123,
+    "normalized_slack_max_ci95": [
+      3.4631539207527204,
+      3.463887428966326
+    ],
+    "normalized_slack_mean_mean": 0.000299526955554577,
+    "normalized_slack_mean_ci95": [
+      0.0002588284033951072,
+      0.0003407314740623637
+    ],
+    "controller_time_p50_ms_mean": 140.85591661278158,
+    "controller_time_p50_ms_ci95": [
+      139.11713322158903,
+      142.34102489426732
+    ],
+    "controller_time_p95_ms_mean": 205.3828291234094,
+    "controller_time_p95_ms_ci95": [
+      186.71905178227462,
+      230.3377799817826
+    ],
+    "controller_time_max_ms_mean": 454.8349666176364,
+    "controller_time_max_ms_ci95": [
+      307.4124581879005,
+      659.6583166625351
+    ],
+    "deadline_miss_pct_mean": 100.0,
+    "deadline_miss_pct_ci95": [
+      100.0,
+      100.0
+    ],
+    "completion_time_s_mean": 47.58,
+    "tightening_max_mean": 0.0,
+    "speed_cap_mean_mps_mean": 15.0,
+    "speed_max_mps_mean": 15.344298744930871,
+    "tire_utilization_max_mean": 0.9999844193641095,
+    "nees_normalized_mean_mean": 0.9633175985495995,
+    "innovation_gate_pct_mean": 1.0093364200608592,
+    "position_interval_coverage_pct_mean": 98.32030985827775,
+    "heading_interval_coverage_pct_mean": 96.219977002817,
+    "speed_violation_pct_mean": 2.266105578532796,
+    "yaw_rate_violation_pct_mean": 0.0,
+    "yaw_acceleration_violation_pct_mean": 1.134416434446389,
+    "longitudinal_acceleration_violation_pct_mean": 0.0,
+    "lateral_acceleration_violation_pct_mean": 6.028646199502767,
+    "steering_violation_pct_mean": 0.0,
+    "steering_rate_violation_pct_mean": 0.0,
+    "track_corridor_violation_pct_mean": 0.0
+  },
+  {
+    "scenario": "wet",
+    "estimator": "ekf",
+    "controller": "speed",
+    "runs": 5,
+    "failed_runs": 0,
+    "completed_rate": 1.0,
+    "stayed_on_track_rate": 0.0,
+    "success_rate": 0.0,
+    "cross_track_rmse_m_mean": 0.3818017591485644,
+    "cross_track_rmse_m_ci95": [
+      0.29939656944245535,
+      0.47149642321733476
+    ],
+    "cross_track_p95_m_mean": null,
+    "cross_track_p95_m_ci95": null,
+    "cross_track_max_m_mean": null,
+    "cross_track_max_m_ci95": null,
+    "estimation_position_rmse_m_mean": 0.48942114156307603,
+    "estimation_position_rmse_m_ci95": [
+      0.47640066872968034,
+      0.5044250874597258
+    ],
+    "outage_estimation_rmse_m_mean": null,
+    "outage_estimation_rmse_m_ci95": null,
+    "physical_limit_violation_pct_mean": 5.960739995928286,
+    "physical_limit_violation_pct_ci95": [
+      5.73690310807145,
+      6.259847887220149
+    ],
+    "saturation_pct_mean": null,
+    "saturation_pct_ci95": null,
+    "nis_normalized_mean_mean": 1.0137188528026164,
+    "nis_normalized_mean_ci95": [
+      1.0007668700560017,
+      1.0296296664747164
+    ],
+    "nees_mean_mean": 6.825462515194156,
+    "nees_mean_ci95": [
+      6.452830890115466,
+      7.256565647887899
+    ],
+    "solver_fallback_pct_mean": 4.054914542121194,
+    "solver_fallback_pct_ci95": [
+      2.6905941500201345,
+      5.420305314092816
+    ],
+    "normalized_slack_max_mean": 3.3528315803257973,
+    "normalized_slack_max_ci95": [
+      1.4910441229496914,
+      5.100727557959037
+    ],
+    "normalized_slack_mean_mean": 0.0004357707139954219,
+    "normalized_slack_mean_ci95": [
+      0.00034284293099291345,
+      0.0005367031015681629
+    ],
+    "controller_time_p50_ms_mean": 136.14127050386742,
+    "controller_time_p50_ms_ci95": [
+      116.0597961221356,
+      157.36824144842103
+    ],
+    "controller_time_p95_ms_mean": 273.794645408634,
+    "controller_time_p95_ms_ci95": [
+      237.10187658201895,
+      318.5900895204394
+    ],
+    "controller_time_max_ms_mean": 796.6670750174671,
+    "controller_time_max_ms_ci95": [
+      415.9534665988758,
+      1195.8556168247014
+    ],
+    "deadline_miss_pct_mean": 79.60755188599362,
+    "deadline_miss_pct_ci95": [
+      65.75157929280498,
+      93.45680503094816
+    ],
+    "completion_time_s_mean": 49.260000000000005,
+    "tightening_max_mean": 0.0,
+    "speed_cap_mean_mps_mean": 8.006446908863326,
+    "speed_max_mps_mean": 15.141441954236234,
+    "tire_utilization_max_mean": 0.9999889910054991,
+    "nees_normalized_mean_mean": 0.8531828143992695,
+    "innovation_gate_pct_mean": 1.1756220227540253,
+    "position_interval_coverage_pct_mean": 98.30113420613824,
+    "heading_interval_coverage_pct_mean": 98.55669463380163,
+    "speed_violation_pct_mean": 1.091432466084759,
+    "yaw_rate_violation_pct_mean": 0.2791253000730488,
+    "yaw_acceleration_violation_pct_mean": 1.1303373411196382,
+    "longitudinal_acceleration_violation_pct_mean": 0.0,
+    "lateral_acceleration_violation_pct_mean": 3.778339964138965,
+    "steering_violation_pct_mean": 0.0,
+    "steering_rate_violation_pct_mean": 0.0,
+    "track_corridor_violation_pct_mean": 0.0
+  },
+  {
+    "scenario": "wet",
+    "estimator": "ekf",
+    "controller": "tightening",
+    "runs": 5,
+    "failed_runs": 0,
+    "completed_rate": 1.0,
+    "stayed_on_track_rate": 0.0,
+    "success_rate": 0.0,
+    "cross_track_rmse_m_mean": 1.8820970156233017,
+    "cross_track_rmse_m_ci95": [
+      1.4565426793472789,
+      2.2775080361783386
+    ],
+    "cross_track_p95_m_mean": null,
+    "cross_track_p95_m_ci95": null,
+    "cross_track_max_m_mean": null,
+    "cross_track_max_m_ci95": null,
+    "estimation_position_rmse_m_mean": 0.5730023685657025,
+    "estimation_position_rmse_m_ci95": [
+      0.465655259645721,
+      0.7365452299201461
+    ],
+    "outage_estimation_rmse_m_mean": null,
+    "outage_estimation_rmse_m_ci95": null,
+    "physical_limit_violation_pct_mean": 5.3167437001621085,
+    "physical_limit_violation_pct_ci95": [
+      1.573006844757424,
+      9.579583510844179
+    ],
+    "saturation_pct_mean": null,
+    "saturation_pct_ci95": null,
+    "nis_normalized_mean_mean": 1.0760419096632212,
+    "nis_normalized_mean_ci95": [
+      1.013144061526527,
+      1.1818147729800703
+    ],
+    "nees_mean_mean": 21.21658348756568,
+    "nees_mean_ci95": [
+      7.144224064153155,
+      47.62451787388973
+    ],
+    "solver_fallback_pct_mean": 2.416633247446895,
+    "solver_fallback_pct_ci95": [
+      1.7527862208713274,
+      2.9905122935284956
+    ],
+    "normalized_slack_max_mean": 12.214902999052214,
+    "normalized_slack_max_ci95": [
+      7.290506317637349,
+      20.054060215645638
+    ],
+    "normalized_slack_mean_mean": 0.016944983396066527,
+    "normalized_slack_mean_ci95": [
+      0.006693456119109614,
+      0.035731834543036536
+    ],
+    "controller_time_p50_ms_mean": 149.58975011250004,
+    "controller_time_p50_ms_ci95": [
+      129.9284418229945,
+      166.895658406429
+    ],
+    "controller_time_p95_ms_mean": 274.63906307821156,
+    "controller_time_p95_ms_ci95": [
+      234.4920369144529,
+      306.05192937262404
+    ],
+    "controller_time_max_ms_mean": 802.621075254865,
+    "controller_time_max_ms_ci95": [
+      406.12685047090054,
+      1340.1448334567249
+    ],
+    "deadline_miss_pct_mean": 88.79551555991503,
+    "deadline_miss_pct_ci95": [
+      84.85771753221995,
+      93.8325698241466
+    ],
+    "completion_time_s_mean": 60.80000000000001,
+    "tightening_max_mean": 9.32525929554674,
+    "speed_cap_mean_mps_mean": 15.0,
+    "speed_max_mps_mean": 14.264432822185123,
+    "tire_utilization_max_mean": 1.0,
+    "nees_normalized_mean_mean": 2.65207293594571,
+    "innovation_gate_pct_mean": 1.82395140751014,
+    "position_interval_coverage_pct_mean": 97.43057122958577,
+    "heading_interval_coverage_pct_mean": 96.05413257050128,
+    "speed_violation_pct_mean": 0.0,
+    "yaw_rate_violation_pct_mean": 0.022002200220022,
+    "yaw_acceleration_violation_pct_mean": 0.6278542652458978,
+    "longitudinal_acceleration_violation_pct_mean": 0.0,
+    "lateral_acceleration_violation_pct_mean": 1.7889913919243399,
+    "steering_violation_pct_mean": 0.0,
+    "steering_rate_violation_pct_mean": 0.0,
+    "track_corridor_violation_pct_mean": 2.8998980429918717
+  },
+  {
+    "scenario": "wet",
+    "estimator": "ekf",
+    "controller": "uncertainty",
+    "runs": 5,
+    "failed_runs": 0,
+    "completed_rate": 1.0,
+    "stayed_on_track_rate": 0.0,
+    "success_rate": 0.0,
+    "cross_track_rmse_m_mean": 0.9962598467688615,
+    "cross_track_rmse_m_ci95": [
+      0.749718384877184,
+      1.245550075305824
+    ],
+    "cross_track_p95_m_mean": null,
+    "cross_track_p95_m_ci95": null,
+    "cross_track_max_m_mean": null,
+    "cross_track_max_m_ci95": null,
+    "estimation_position_rmse_m_mean": 0.5030607286136319,
+    "estimation_position_rmse_m_ci95": [
+      0.49024986139817583,
+      0.5217560178051891
+    ],
+    "outage_estimation_rmse_m_mean": null,
+    "outage_estimation_rmse_m_ci95": null,
+    "physical_limit_violation_pct_mean": 0.4217270285909752,
+    "physical_limit_violation_pct_ci95": [
+      0.20130368306280735,
+      0.7579293024525146
+    ],
+    "saturation_pct_mean": null,
+    "saturation_pct_ci95": null,
+    "nis_normalized_mean_mean": 1.0218667531476329,
+    "nis_normalized_mean_ci95": [
+      1.0074105062281309,
+      1.0450475026050385
+    ],
+    "nees_mean_mean": 10.53254618522173,
+    "nees_mean_ci95": [
+      6.411370877317107,
+      18.210727440780744
+    ],
+    "solver_fallback_pct_mean": 1.4583544964038504,
+    "solver_fallback_pct_ci95": [
+      0.9073393293040273,
+      1.953792020771059
+    ],
+    "normalized_slack_max_mean": 9.570326329443953,
+    "normalized_slack_max_ci95": [
+      8.551724837781006,
+      11.227498214001274
+    ],
+    "normalized_slack_mean_mean": 0.011973703128537929,
+    "normalized_slack_mean_ci95": [
+      0.008894398170785833,
+      0.017631530198421053
+    ],
+    "controller_time_p50_ms_mean": 135.6473377905786,
+    "controller_time_p50_ms_ci95": [
+      115.516458672937,
+      154.72117118770257
+    ],
+    "controller_time_p95_ms_mean": 230.74173064436758,
+    "controller_time_p95_ms_ci95": [
+      193.87544651466305,
+      274.547847675858
+    ],
+    "controller_time_max_ms_mean": 738.3486752165481,
+    "controller_time_max_ms_ci95": [
+      335.0506917806342,
+      1258.7580086430535
+    ],
+    "deadline_miss_pct_mean": 85.96858800910692,
+    "deadline_miss_pct_ci95": [
+      75.813993372505,
+      96.12318264570887
+    ],
+    "completion_time_s_mean": 57.84000000000001,
+    "tightening_max_mean": 12.160523676247113,
+    "speed_cap_mean_mps_mean": 7.956923632364753,
+    "speed_max_mps_mean": 13.652919716819298,
+    "tire_utilization_max_mean": 0.9982786630118984,
+    "nees_normalized_mean_mean": 1.3165682731527162,
+    "innovation_gate_pct_mean": 0.9449294663470361,
+    "position_interval_coverage_pct_mean": 98.82057250307241,
+    "heading_interval_coverage_pct_mean": 98.48852619269994,
+    "speed_violation_pct_mean": 0.0,
+    "yaw_rate_violation_pct_mean": 0.0,
+    "yaw_acceleration_violation_pct_mean": 0.24021694506954572,
+    "longitudinal_acceleration_violation_pct_mean": 0.0,
+    "lateral_acceleration_violation_pct_mean": 0.18151008352142958,
+    "steering_violation_pct_mean": 0.0,
+    "steering_rate_violation_pct_mean": 0.0,
+    "track_corridor_violation_pct_mean": 0.0
+  },
+  {
+    "scenario": "wet",
+    "estimator": "ukf",
+    "controller": "mpc",
+    "runs": 5,
+    "failed_runs": 0,
+    "completed_rate": 0.8,
+    "stayed_on_track_rate": 0.0,
+    "success_rate": 0.0,
+    "cross_track_rmse_m_mean": 1.0756430442856424,
+    "cross_track_rmse_m_ci95": [
+      0.6950023356435182,
+      1.4620661695206052
+    ],
+    "cross_track_p95_m_mean": null,
+    "cross_track_p95_m_ci95": null,
+    "cross_track_max_m_mean": null,
+    "cross_track_max_m_ci95": null,
+    "estimation_position_rmse_m_mean": 0.4440198535459456,
+    "estimation_position_rmse_m_ci95": [
+      0.33405007290636757,
+      0.5169264416454367
+    ],
+    "outage_estimation_rmse_m_mean": null,
+    "outage_estimation_rmse_m_ci95": null,
+    "physical_limit_violation_pct_mean": 9.192362070914609,
+    "physical_limit_violation_pct_ci95": [
+      4.007845188284518,
+      13.943672343451297
+    ],
+    "saturation_pct_mean": null,
+    "saturation_pct_ci95": null,
+    "nis_normalized_mean_mean": 1.0151639274783073,
+    "nis_normalized_mean_ci95": [
+      1.009316305990312,
+      1.0208991014517395
+    ],
+    "nees_mean_mean": 6.601170359996769,
+    "nees_mean_ci95": [
+      5.756600486229582,
+      7.550106098005829
+    ],
+    "solver_fallback_pct_mean": 0.776872582256447,
+    "solver_fallback_pct_ci95": [
+      0.24982674982674985,
+      1.4733788765994362
+    ],
+    "normalized_slack_max_mean": 3.5358960940112354,
+    "normalized_slack_max_ci95": [
+      2.657715723635002,
+      4.486388836200029
+    ],
+    "normalized_slack_mean_mean": 0.017107349244509344,
+    "normalized_slack_mean_ci95": [
+      0.0003312064849036331,
+      0.05045550506567241
+    ],
+    "controller_time_p50_ms_mean": 116.91484169568866,
+    "controller_time_p50_ms_ci95": [
+      103.1984958681278,
+      132.65673749847338
+    ],
+    "controller_time_p95_ms_mean": 194.1669564938638,
+    "controller_time_p95_ms_ci95": [
+      164.70159887336192,
+      219.2995702335611
+    ],
+    "controller_time_max_ms_mean": 451.0063665686175,
+    "controller_time_max_ms_ci95": [
+      330.4742583306506,
+      580.7404833612964
+    ],
+    "deadline_miss_pct_mean": 87.29600008145876,
+    "deadline_miss_pct_ci95": [
+      64.03143346539572,
+      99.78448275862068
+    ],
+    "completion_time_s_mean": 47.900000000000006,
+    "tightening_max_mean": 0.0,
+    "speed_cap_mean_mps_mean": 15.0,
+    "speed_max_mps_mean": 13.876997612997759,
+    "tire_utilization_max_mean": 1.0,
+    "nees_normalized_mean_mean": 0.8251462949995961,
+    "innovation_gate_pct_mean": 1.0303101293572052,
+    "position_interval_coverage_pct_mean": 98.62577635918797,
+    "heading_interval_coverage_pct_mean": 97.82718318391076,
+    "speed_violation_pct_mean": 1.2107027201366827,
+    "yaw_rate_violation_pct_mean": 0.5450733752620545,
+    "yaw_acceleration_violation_pct_mean": 1.128845266190336,
+    "longitudinal_acceleration_violation_pct_mean": 0.0,
+    "lateral_acceleration_violation_pct_mean": 6.685887542661048,
+    "steering_violation_pct_mean": 0.0,
+    "steering_rate_violation_pct_mean": 0.0,
+    "track_corridor_violation_pct_mean": 0.375
+  },
+  {
+    "scenario": "wet",
+    "estimator": "ukf",
+    "controller": "speed",
+    "runs": 5,
+    "failed_runs": 0,
+    "completed_rate": 1.0,
+    "stayed_on_track_rate": 0.0,
+    "success_rate": 0.0,
+    "cross_track_rmse_m_mean": 0.4307153259117788,
+    "cross_track_rmse_m_ci95": [
+      0.3967138435891984,
+      0.465105710574405
+    ],
+    "cross_track_p95_m_mean": null,
+    "cross_track_p95_m_ci95": null,
+    "cross_track_max_m_mean": null,
+    "cross_track_max_m_ci95": null,
+    "estimation_position_rmse_m_mean": 0.4857809263168632,
+    "estimation_position_rmse_m_ci95": [
+      0.4590002053460501,
+      0.5077439166066188
+    ],
+    "outage_estimation_rmse_m_mean": null,
+    "outage_estimation_rmse_m_ci95": null,
+    "physical_limit_violation_pct_mean": 7.638968473894691,
+    "physical_limit_violation_pct_ci95": [
+      5.482973010689197,
+      10.094518856274343
+    ],
+    "saturation_pct_mean": null,
+    "saturation_pct_ci95": null,
+    "nis_normalized_mean_mean": 1.0186018635500629,
+    "nis_normalized_mean_ci95": [
+      1.0041361760212322,
+      1.0310006007978498
+    ],
+    "nees_mean_mean": 7.622025404002637,
+    "nees_mean_ci95": [
+      6.477583873499777,
+      9.39032848045577
+    ],
+    "solver_fallback_pct_mean": 4.2989041192267745,
+    "solver_fallback_pct_ci95": [
+      3.123698179130552,
+      5.446863049890805
+    ],
+    "normalized_slack_max_mean": 2.333728673775121,
+    "normalized_slack_max_ci95": [
+      0.6760227377236145,
+      4.042607469247795
+    ],
+    "normalized_slack_mean_mean": 0.0004939728038159232,
+    "normalized_slack_mean_ci95": [
+      0.0003888872414173255,
+      0.0006104584074519582
+    ],
+    "controller_time_p50_ms_mean": 135.85970420390368,
+    "controller_time_p50_ms_ci95": [
+      133.173183305189,
+      138.54909589281306
+    ],
+    "controller_time_p95_ms_mean": 279.9167516292073,
+    "controller_time_p95_ms_ci95": [
+      267.1518384653609,
+      297.7657868945971
+    ],
+    "controller_time_max_ms_mean": 429.71990020014346,
+    "controller_time_max_ms_ci95": [
+      349.23106702044606,
+      558.8138055294977
+    ],
+    "deadline_miss_pct_mean": 99.87603305785123,
+    "deadline_miss_pct_ci95": [
+      99.62809917355371,
+      100.0
+    ],
+    "completion_time_s_mean": 49.260000000000005,
+    "tightening_max_mean": 0.0,
+    "speed_cap_mean_mps_mean": 8.019940337853306,
+    "speed_max_mps_mean": 14.894816719594996,
+    "tire_utilization_max_mean": 1.0,
+    "nees_normalized_mean_mean": 0.9527531755003297,
+    "innovation_gate_pct_mean": 1.258121598361678,
+    "position_interval_coverage_pct_mean": 98.39847747294799,
+    "heading_interval_coverage_pct_mean": 96.27439532210539,
+    "speed_violation_pct_mean": 1.0743801652892562,
+    "yaw_rate_violation_pct_mean": 0.0,
+    "yaw_acceleration_violation_pct_mean": 1.1712186897598627,
+    "longitudinal_acceleration_violation_pct_mean": 0.0,
+    "lateral_acceleration_violation_pct_mean": 5.476014246944746,
+    "steering_violation_pct_mean": 0.0,
+    "steering_rate_violation_pct_mean": 0.0,
+    "track_corridor_violation_pct_mean": 0.0
+  },
+  {
+    "scenario": "wet",
+    "estimator": "ukf",
+    "controller": "tightening",
+    "runs": 5,
+    "failed_runs": 0,
+    "completed_rate": 1.0,
+    "stayed_on_track_rate": 0.0,
+    "success_rate": 0.0,
+    "cross_track_rmse_m_mean": 2.0695210819378564,
+    "cross_track_rmse_m_ci95": [
+      1.3983885075612281,
+      2.776237784278476
+    ],
+    "cross_track_p95_m_mean": null,
+    "cross_track_p95_m_ci95": null,
+    "cross_track_max_m_mean": null,
+    "cross_track_max_m_ci95": null,
+    "estimation_position_rmse_m_mean": 0.5040845588506595,
+    "estimation_position_rmse_m_ci95": [
+      0.4763822562009432,
+      0.5318094803139181
+    ],
+    "outage_estimation_rmse_m_mean": null,
+    "outage_estimation_rmse_m_ci95": null,
+    "physical_limit_violation_pct_mean": 7.370862926671828,
+    "physical_limit_violation_pct_ci95": [
+      1.4295034154353223,
+      13.312222437908332
+    ],
+    "saturation_pct_mean": null,
+    "saturation_pct_ci95": null,
+    "nis_normalized_mean_mean": 1.0180603813710685,
+    "nis_normalized_mean_ci95": [
+      1.0097303904949184,
+      1.0290856593930124
+    ],
+    "nees_mean_mean": 6.731552751351297,
+    "nees_mean_ci95": [
+      6.388629525391755,
+      7.048558049678837
+    ],
+    "solver_fallback_pct_mean": 2.9760661151482695,
+    "solver_fallback_pct_ci95": [
+      1.991240828525735,
+      4.579624837173493
+    ],
+    "normalized_slack_max_mean": 9.292760438437021,
+    "normalized_slack_max_ci95": [
+      8.56267090060038,
+      10.004103883514611
+    ],
+    "normalized_slack_mean_mean": 0.010571735919345049,
+    "normalized_slack_mean_ci95": [
+      0.006203497561265347,
+      0.01641812431584543
+    ],
+    "controller_time_p50_ms_mean": 148.11037501785904,
+    "controller_time_p50_ms_ci95": [
+      127.61966238031164,
+      162.68625024240464
+    ],
+    "controller_time_p95_ms_mean": 274.05983195407316,
+    "controller_time_p95_ms_ci95": [
+      226.0965028556529,
+      325.25788192637265
+    ],
+    "controller_time_max_ms_mean": 446.6287582181394,
+    "controller_time_max_ms_ci95": [
+      301.6945250099525,
+      637.0963080087677
+    ],
+    "deadline_miss_pct_mean": 96.02221037111397,
+    "deadline_miss_pct_ci95": [
+      88.3056749380431,
+      100.0
+    ],
+    "completion_time_s_mean": 53.4,
+    "tightening_max_mean": 6.802246416537983,
+    "speed_cap_mean_mps_mean": 15.0,
+    "speed_max_mps_mean": 13.80639360374576,
+    "tire_utilization_max_mean": 0.9999016410680376,
+    "nees_normalized_mean_mean": 0.8414440939189122,
+    "innovation_gate_pct_mean": 1.024683290528389,
+    "position_interval_coverage_pct_mean": 98.26334762733052,
+    "heading_interval_coverage_pct_mean": 96.70093347071756,
+    "speed_violation_pct_mean": 0.0,
+    "yaw_rate_violation_pct_mean": 0.0,
+    "yaw_acceleration_violation_pct_mean": 0.4514759617271493,
+    "longitudinal_acceleration_violation_pct_mean": 0.0,
+    "lateral_acceleration_violation_pct_mean": 1.7226214662923869,
+    "steering_violation_pct_mean": 0.0,
+    "steering_rate_violation_pct_mean": 0.0,
+    "track_corridor_violation_pct_mean": 5.196765498652291
+  },
+  {
+    "scenario": "wet",
+    "estimator": "ukf",
+    "controller": "uncertainty",
+    "runs": 5,
+    "failed_runs": 0,
+    "completed_rate": 0.8,
+    "stayed_on_track_rate": 0.0,
+    "success_rate": 0.0,
+    "cross_track_rmse_m_mean": 1.2291194184161685,
+    "cross_track_rmse_m_ci95": [
+      0.9485519652504246,
+      1.488492858064967
+    ],
+    "cross_track_p95_m_mean": null,
+    "cross_track_p95_m_ci95": null,
+    "cross_track_max_m_mean": null,
+    "cross_track_max_m_ci95": null,
+    "estimation_position_rmse_m_mean": 0.5297994964343655,
+    "estimation_position_rmse_m_ci95": [
+      0.4900851321427998,
+      0.5785305873516948
+    ],
+    "outage_estimation_rmse_m_mean": null,
+    "outage_estimation_rmse_m_ci95": null,
+    "physical_limit_violation_pct_mean": 0.5282712460008523,
+    "physical_limit_violation_pct_ci95": [
+      0.26846827640726406,
+      0.9013153375696128
+    ],
+    "saturation_pct_mean": null,
+    "saturation_pct_ci95": null,
+    "nis_normalized_mean_mean": 1.03045316281179,
+    "nis_normalized_mean_ci95": [
+      1.0063082082764077,
+      1.0697566848360502
+    ],
+    "nees_mean_mean": 45.287353217891486,
+    "nees_mean_ci95": [
+      6.675175984704327,
+      122.1540934119367
+    ],
+    "solver_fallback_pct_mean": 0.8986086037493038,
+    "solver_fallback_pct_ci95": [
+      0.6329254643980478,
+      1.1708930373669095
+    ],
+    "normalized_slack_max_mean": 9.411530464774307,
+    "normalized_slack_max_ci95": [
+      8.467069483916015,
+      10.86994637910384
+    ],
+    "normalized_slack_mean_mean": 0.022051280979931868,
+    "normalized_slack_mean_ci95": [
+      0.009368142680337244,
+      0.046759781698323115
+    ],
+    "controller_time_p50_ms_mean": 149.99854989582673,
+    "controller_time_p50_ms_ci95": [
+      146.11067480873317,
+      156.38547936687246
+    ],
+    "controller_time_p95_ms_mean": 225.22329665953293,
+    "controller_time_p95_ms_ci95": [
+      207.70482596824877,
+      251.39449237962253
+    ],
+    "controller_time_max_ms_mean": 494.7549585951492,
+    "controller_time_max_ms_ci95": [
+      359.8312751855701,
+      629.6786420047283
+    ],
+    "deadline_miss_pct_mean": 100.0,
+    "deadline_miss_pct_ci95": [
+      100.0,
+      100.0
+    ],
+    "completion_time_s_mean": 56.45,
+    "tightening_max_mean": 11.786959350740986,
+    "speed_cap_mean_mps_mean": 7.768609986863512,
+    "speed_max_mps_mean": 13.02542213266608,
+    "tire_utilization_max_mean": 0.998098491675945,
+    "nees_normalized_mean_mean": 5.660919152236436,
+    "innovation_gate_pct_mean": 1.0773970799614847,
+    "position_interval_coverage_pct_mean": 98.86541881555728,
+    "heading_interval_coverage_pct_mean": 97.79878007838082,
+    "speed_violation_pct_mean": 0.1079136690647482,
+    "yaw_rate_violation_pct_mean": 0.0,
+    "yaw_acceleration_violation_pct_mean": 0.1969393640784648,
+    "longitudinal_acceleration_violation_pct_mean": 0.0,
+    "lateral_acceleration_violation_pct_mean": 0.22341821285763927,
+    "steering_violation_pct_mean": 0.0,
+    "steering_rate_violation_pct_mean": 0.0,
+    "track_corridor_violation_pct_mean": 0.0
+  }
+]

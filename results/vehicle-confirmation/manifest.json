@@ -1,0 +1,309 @@
+{
+  "schema_version": 1,
+  "configuration": {
+    "acceleration_constraints": "quantile",
+    "prediction_model": "bounded",
+    "seeds": [
+      1000,
+      1001,
+      1002,
+      1003,
+      1004
+    ],
+    "scenarios": [
+      "nominal",
+      "gps_loss_10s",
+      "wet",
+      "friction_patch"
+    ],
+    "estimators": [
+      "ekf",
+      "ukf"
+    ],
+    "policies": [
+      "mpc",
+      "tightening",
+      "speed",
+      "uncertainty"
+    ],
+    "workers": 4,
+    "duration": null,
+    "heading_sigma_deg": 5.0,
+    "save_traces": true,
+    "cases": {
+      "nominal": [
+        "nominal",
+        0.9,
+        null
+      ],
+      "gps_loss_5s": [
+        "gps_loss_5s",
+        0.9,
+        null
+      ],
+      "gps_loss_10s": [
+        "gps_loss_10s",
+        0.9,
+        null
+      ],
+      "wet": [
+        "nominal",
+        0.45,
+        null
+      ],
+      "friction_patch": [
+        "nominal",
+        0.9,
+        0.25
+      ],
+      "noise_mismatch": [
+        "noise_mismatch",
+        0.9,
+        null
+      ],
+      "deterministic_recovery": [
+        "deterministic_recovery",
+        0.9,
+        null
+      ],
+      "gps_bias": [
+        "gps_bias",
+        0.9,
+        null
+      ],
+      "gps_outliers": [
+        "gps_outliers",
+        0.9,
+        null
+      ],
+      "actuator_lag": [
+        "nominal",
+        0.9,
+        null
+      ]
+    },
+    "vehicle": {
+      "mass_kg": 1500.0,
+      "inertia_kgm2": 2500.0,
+      "front_distance_m": 1.2,
+      "rear_distance_m": 1.5,
+      "cornering_front_nprad": 80000.0,
+      "cornering_rear_nprad": 80000.0,
+      "acceleration_tau_s": 0.25,
+      "steering_tau_s": 0.15,
+      "acceleration_jerk_mps3": 10.0,
+      "drag_coefficient": 0.35,
+      "integration_step_s": 0.01,
+      "low_speed_regularization_mps": 0.5
+    },
+    "noise": {
+      "acceleration_command_psd": 2.0,
+      "steering_command_psd": 5e-05,
+      "longitudinal_model_psd": 0.02,
+      "lateral_model_psd": 0.02,
+      "yaw_model_psd": 0.001
+    },
+    "limits": {
+      "max_speed": 15.0,
+      "max_accel": 3.0,
+      "max_braking": 5.0,
+      "max_lateral_accel": 3.0,
+      "max_yaw_rate": 0.6,
+      "max_yaw_accel": 1.5,
+      "wheelbase": 2.7,
+      "max_steering": 0.6108652381980153,
+      "max_steering_rate": 0.7853981633974483
+    },
+    "mpc": {
+      "horizon": 20,
+      "terminal_multiplier": 10.0,
+      "rate_weights": [
+        0.5,
+        50.0
+      ],
+      "slack_quadratic": 10000.0,
+      "slack_linear": 1000.0,
+      "eps_abs": 1e-05,
+      "eps_rel": 1e-05,
+      "max_iter": 4000,
+      "actuator_tolerance": 0.0001,
+      "rho": 3.0
+    },
+    "Q": [
+      [
+        25.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        25.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        2.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        25.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        12.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        2.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.1,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "R": [
+      [
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        50.0
+      ]
+    ],
+    "policy_configurations": {
+      "mpc": null,
+      "tightening": {
+        "tightening": true,
+        "speed_control": false,
+        "confidence": 0.99,
+        "position_scale_m": 2.0,
+        "heading_scale_rad": 0.15,
+        "minimum_speed_mps": 1.0,
+        "friction_reserve": 0.8
+      },
+      "speed": {
+        "tightening": false,
+        "speed_control": true,
+        "confidence": 0.99,
+        "position_scale_m": 2.0,
+        "heading_scale_rad": 0.15,
+        "minimum_speed_mps": 1.0,
+        "friction_reserve": 0.8
+      },
+      "uncertainty": {
+        "tightening": true,
+        "speed_control": true,
+        "confidence": 0.99,
+        "position_scale_m": 2.0,
+        "heading_scale_rad": 0.15,
+        "minimum_speed_mps": 1.0,
+        "friction_reserve": 0.8
+      }
+    },
+    "dt": 0.1,
+    "track_half_width": 5.0,
+    "speed_measure": "ground-speed magnitude",
+    "acceleration_measure": "body-frame physical acceleration",
+    "default_time_budget_multiplier": 2.0,
+    "case_vehicle_overrides": {
+      "actuator_lag": {
+        "acceleration_tau_s": 0.5,
+        "steering_tau_s": 0.3
+      }
+    }
+  },
+  "provenance": {
+    "source_sha256": "3f7457e76a1a69d8626268aee2b6ce77950903f609273f0e3b24d9881e9e6875",
+    "git_commit": "457d6289ac81ab12518d73ccf1770db0f92d7a8e",
+    "git_status": "",
+    "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 11:23:37) [Clang 14.0.6 ]",
+    "platform": "macOS-15.5-arm64-arm-64bit-Mach-O",
+    "dependencies": {
+      "contourpy": "1.3.2",
+      "cycler": "0.12.1",
+      "fonttools": "4.58.5",
+      "iniconfig": "2.1.0",
+      "jinja2": "3.1.6",
+      "joblib": "1.5.1",
+      "kiwisolver": "1.4.8",
+      "markupsafe": "3.0.2",
+      "matplotlib": "3.10.0",
+      "numpy": "2.2.6",
+      "osqp": "1.0.4",
+      "packaging": "25.0",
+      "pillow": "11.2.1",
+      "pip": "25.1.1",
+      "pluggy": "1.6.0",
+      "pyparsing": "3.2.3",
+      "pytest": "8.3.4",
+      "python-dateutil": "2.9.0.post0",
+      "scipy": "1.15.3",
+      "setuptools": "80.9.0",
+      "six": "1.17.0"
+    },
+    "thread_settings": {
+      "OPENBLAS_NUM_THREADS": null,
+      "OMP_NUM_THREADS": null,
+      "MKL_NUM_THREADS": null
+    }
+  },
+  "fingerprint": "7411478080a200df425e735d97e8de0ffeac39d604840843bad0b210241b3250",
+  "state": "complete",
+  "expected_runs": 160,
+  "model_limitations": "Synthetic bicycle, fixed axle loads, actuator lag, combined tire limits; local Gaussian soft constraints; no hardware safety claim.",
+  "completed_runs": 160,
+  "execution_failures": 0,
+  "end_fingerprint": "7411478080a200df425e735d97e8de0ffeac39d604840843bad0b210241b3250",
+  "source_and_environment_unchanged": true
+}

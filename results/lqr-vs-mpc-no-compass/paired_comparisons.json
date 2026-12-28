@@ -1,0 +1,182 @@
+[
+  {
+    "scenario": "gps_loss_10s",
+    "estimator": "ekf",
+    "matched_seeds": 20,
+    "difference": "mpc minus lqr",
+    "cross_track_rmse_m_valid_pairs": 20,
+    "cross_track_rmse_m_difference_mean": 1.9188037050177562,
+    "cross_track_rmse_m_ci95": [
+      -3.7046948489361924,
+      7.257587348405198
+    ],
+    "physical_limit_violation_pct_valid_pairs": 20,
+    "physical_limit_violation_pct_difference_mean": -6.993534482758622,
+    "physical_limit_violation_pct_ci95": [
+      -10.592672413793107,
+      -3.6745689655172447
+    ],
+    "completed_valid_pairs": 20,
+    "completed_difference_mean": 0.2,
+    "completed_ci95": [
+      0.05,
+      0.4
+    ],
+    "success_valid_pairs": 20,
+    "success_difference_mean": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "scenario": "gps_loss_10s",
+    "estimator": "ukf",
+    "matched_seeds": 20,
+    "difference": "mpc minus lqr",
+    "cross_track_rmse_m_valid_pairs": 20,
+    "cross_track_rmse_m_difference_mean": -1.3355075915536263,
+    "cross_track_rmse_m_ci95": [
+      -18.79796575820381,
+      16.673728352596672
+    ],
+    "physical_limit_violation_pct_valid_pairs": 20,
+    "physical_limit_violation_pct_difference_mean": -5.506465517241381,
+    "physical_limit_violation_pct_ci95": [
+      -8.502424568965516,
+      -2.962823275862073
+    ],
+    "completed_valid_pairs": 20,
+    "completed_difference_mean": 0.25,
+    "completed_ci95": [
+      0.1,
+      0.45
+    ],
+    "success_valid_pairs": 20,
+    "success_difference_mean": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "scenario": "gps_loss_5s",
+    "estimator": "ekf",
+    "matched_seeds": 20,
+    "difference": "mpc minus lqr",
+    "cross_track_rmse_m_valid_pairs": 20,
+    "cross_track_rmse_m_difference_mean": -6.06669342514323,
+    "cross_track_rmse_m_ci95": [
+      -13.993210284890756,
+      1.1169163255297303
+    ],
+    "physical_limit_violation_pct_valid_pairs": 20,
+    "physical_limit_violation_pct_difference_mean": -12.133620689655178,
+    "physical_limit_violation_pct_ci95": [
+      -17.501346982758623,
+      -7.379849137931046
+    ],
+    "completed_valid_pairs": 20,
+    "completed_difference_mean": 0.35,
+    "completed_ci95": [
+      0.15,
+      0.55
+    ],
+    "success_valid_pairs": 20,
+    "success_difference_mean": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "scenario": "gps_loss_5s",
+    "estimator": "ukf",
+    "matched_seeds": 20,
+    "difference": "mpc minus lqr",
+    "cross_track_rmse_m_valid_pairs": 20,
+    "cross_track_rmse_m_difference_mean": -16.5807120915375,
+    "cross_track_rmse_m_ci95": [
+      -32.12561700537093,
+      -2.3206718213168886
+    ],
+    "physical_limit_violation_pct_valid_pairs": 20,
+    "physical_limit_violation_pct_difference_mean": -12.036637931034484,
+    "physical_limit_violation_pct_ci95": [
+      -16.46632543103448,
+      -7.844558189655176
+    ],
+    "completed_valid_pairs": 20,
+    "completed_difference_mean": 0.45,
+    "completed_ci95": [
+      0.25,
+      0.65
+    ],
+    "success_valid_pairs": 20,
+    "success_difference_mean": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "scenario": "nominal",
+    "estimator": "ekf",
+    "matched_seeds": 20,
+    "difference": "mpc minus lqr",
+    "cross_track_rmse_m_valid_pairs": 20,
+    "cross_track_rmse_m_difference_mean": -11.925176817429577,
+    "cross_track_rmse_m_ci95": [
+      -20.759342822658965,
+      -5.317548370331296
+    ],
+    "physical_limit_violation_pct_valid_pairs": 20,
+    "physical_limit_violation_pct_difference_mean": -23.211206896551726,
+    "physical_limit_violation_pct_ci95": [
+      -28.26508620689655,
+      -17.95258620689655
+    ],
+    "completed_valid_pairs": 20,
+    "completed_difference_mean": 0.7,
+    "completed_ci95": [
+      0.5,
+      0.9
+    ],
+    "success_valid_pairs": 20,
+    "success_difference_mean": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "scenario": "nominal",
+    "estimator": "ukf",
+    "matched_seeds": 20,
+    "difference": "mpc minus lqr",
+    "cross_track_rmse_m_valid_pairs": 20,
+    "cross_track_rmse_m_difference_mean": -8.552049867389345,
+    "cross_track_rmse_m_ci95": [
+      -12.191706828300285,
+      -4.708843327359419
+    ],
+    "physical_limit_violation_pct_valid_pairs": 20,
+    "physical_limit_violation_pct_difference_mean": -23.318965517241377,
+    "physical_limit_violation_pct_ci95": [
+      -28.642510775862064,
+      -18.188577586206904
+    ],
+    "completed_valid_pairs": 20,
+    "completed_difference_mean": 0.7,
+    "completed_ci95": [
+      0.5,
+      0.9
+    ],
+    "success_valid_pairs": 20,
+    "success_difference_mean": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ]
+  }
+]

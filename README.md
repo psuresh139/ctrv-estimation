@@ -1,3 +1,5 @@
+> **Archived.** This branch keeps the full history of the former `ctrv_control` repository. The maintained project is on [`main`](https://github.com/psuresh139/ctrv-estimation). Saved results are in [`results/`](results/README.md) and the equations are in [`DERIVATIONS.md`](DERIVATIONS.md). The GitHub workflows mentioned below were removed from the branch tip and remain in its history.
+
 # Vehicle tracking under GPS failure
 
 A reproducible investigation of constrained control and estimation uncertainty during GPS outages. The project contains a historical CTRV LQR–MPC comparison and a separate synthetic bicycle experiment with actuator lag, friction limits, uncertainty-based speed control and bounded disturbance prediction.

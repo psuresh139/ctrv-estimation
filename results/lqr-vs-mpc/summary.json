@@ -1,0 +1,2042 @@
+[
+  {
+    "scenario": "gps_bias",
+    "estimator": "ekf",
+    "controller": "lqr",
+    "runs": 100,
+    "failed_runs": 0,
+    "completed_rate": 0.71,
+    "stayed_on_track_rate": 0.17,
+    "success_rate": 0.0,
+    "cross_track_rmse_m_mean": 3.03233763142808,
+    "cross_track_rmse_m_ci95": [
+      2.709641251676842,
+      3.51689568996704
+    ],
+    "cross_track_p95_m_mean": 5.164980217366556,
+    "cross_track_p95_m_ci95": [
+      4.538007376703914,
+      6.096192044825373
+    ],
+    "cross_track_max_m_mean": 6.531496889753566,
+    "cross_track_max_m_ci95": [
+      5.743677817441294,
+      7.63877624167272
+    ],
+    "estimation_position_rmse_m_mean": 3.6451191924505406,
+    "estimation_position_rmse_m_ci95": [
+      3.632834455099662,
+      3.6590881863754223
+    ],
+    "outage_estimation_rmse_m_mean": null,
+    "outage_estimation_rmse_m_ci95": null,
+    "physical_limit_violation_pct_mean": 34.04956896551724,
+    "physical_limit_violation_pct_ci95": [
+      32.74121767241379,
+      35.58405172413793
+    ],
+    "saturation_pct_mean": 37.741379310344826,
+    "saturation_pct_ci95": [
+      36.37262931034483,
+      39.32139008620688
+    ],
+    "nis_normalized_mean_mean": 1.003037830976575,
+    "nis_normalized_mean_ci95": [
+      0.9949224923303606,
+      1.0113737932899747
+    ],
+    "nees_mean_mean": 171.1107675990375,
+    "nees_mean_ci95": [
+      169.5752901763383,
+      172.60871955020787
+    ],
+    "solver_fallback_pct_mean": 0.0,
+    "solver_fallback_pct_ci95": [
+      0.0,
+      0.0
+    ],
+    "normalized_slack_max_mean": null,
+    "normalized_slack_max_ci95": null,
+    "normalized_slack_mean_mean": null,
+    "normalized_slack_mean_ci95": null,
+    "controller_time_p50_ms_mean": 0.006776042282581329,
+    "controller_time_p50_ms_ci95": [
+      0.00673665790236555,
+      0.006820806564064696
+    ],
+    "controller_time_p95_ms_mean": 0.011350813496392215,
+    "controller_time_p95_ms_ci95": [
+      0.010769364399311592,
+      0.01198900096642319
+    ],
+    "controller_time_max_ms_mean": 0.09617706993594766,
+    "controller_time_max_ms_ci95": [
+      0.07808645296609029,
+      0.1162714082165621
+    ],
+    "deadline_miss_pct_mean": 0.0,
+    "deadline_miss_pct_ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "scenario": "gps_bias",
+    "estimator": "ekf",
+    "controller": "mpc",
+    "runs": 100,
+    "failed_runs": 0,
+    "completed_rate": 0.8,
+    "stayed_on_track_rate": 0.11,
+    "success_rate": 0.0,
+    "cross_track_rmse_m_mean": 2.8675997814350325,
+    "cross_track_rmse_m_ci95": [
+      2.7928207211385603,
+      2.9519217459648703
+    ],
+    "cross_track_p95_m_mean": 5.285561304015748,
+    "cross_track_p95_m_ci95": [
+      5.07171093778893,
+      5.52219734979357
+    ],
+    "cross_track_max_m_mean": 6.653139834911078,
+    "cross_track_max_m_ci95": [
+      6.327625419774608,
+      7.005659779189871
+    ],
+    "estimation_position_rmse_m_mean": 3.645201284368967,
+    "estimation_position_rmse_m_ci95": [
+      3.6320425198442248,
+      3.6586085500184473
+    ],
+    "outage_estimation_rmse_m_mean": null,
+    "outage_estimation_rmse_m_ci95": null,
+    "physical_limit_violation_pct_mean": 31.1896551724138,
+    "physical_limit_violation_pct_ci95": [
+      30.267187500000006,
+      32.120743534482756
+    ],
+    "saturation_pct_mean": 35.58620689655172,
+    "saturation_pct_ci95": [
+      34.45037715517242,
+      36.65738146551723
+    ],
+    "nis_normalized_mean_mean": 1.0031436830532479,
+    "nis_normalized_mean_ci95": [
+      0.9954997438131586,
+      1.0112777997154665
+    ],
+    "nees_mean_mean": 170.4820321546513,
+    "nees_mean_ci95": [
+      169.0557500832338,
+      171.9066779243633
+    ],
+    "solver_fallback_pct_mean": 0.015086206896551721,
+    "solver_fallback_pct_ci95": [
+      0.00646551724137931,
+      0.02586206896551724
+    ],
+    "normalized_slack_max_mean": 0.26784694274064536,
+    "normalized_slack_max_ci95": [
+      0.22559642740216507,
+      0.31372533458585744
+    ],
+    "normalized_slack_mean_mean": 0.0009516699591134796,
+    "normalized_slack_mean_ci95": [
+      0.0006952880008950784,
+      0.0012321339152052055
+    ],
+    "controller_time_p50_ms_mean": 3.0968547600787133,
+    "controller_time_p50_ms_ci95": [
+      3.0800938984320965,
+      3.1145967925403966
+    ],
+    "controller_time_p95_ms_mean": 4.577580009761731,
+    "controller_time_p95_ms_ci95": [
+      4.413020525597675,
+      4.795922394233639
+    ],
+    "controller_time_max_ms_mean": 24.198630433529615,
+    "controller_time_max_ms_ci95": [
+      21.863928340462735,
+      26.601568661018973
+    ],
+    "deadline_miss_pct_mean": 0.0,
+    "deadline_miss_pct_ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "scenario": "gps_bias",
+    "estimator": "ukf",
+    "controller": "lqr",
+    "runs": 100,
+    "failed_runs": 0,
+    "completed_rate": 0.71,
+    "stayed_on_track_rate": 0.17,
+    "success_rate": 0.0,
+    "cross_track_rmse_m_mean": 3.0307760074057235,
+    "cross_track_rmse_m_ci95": [
+      2.7114991791371983,
+      3.5032993843244618
+    ],
+    "cross_track_p95_m_mean": 5.157678512062705,
+    "cross_track_p95_m_ci95": [
+      4.538022565412927,
+      5.989777261325156
+    ],
+    "cross_track_max_m_mean": 6.521405609025609,
+    "cross_track_max_m_ci95": [
+      5.744408030037826,
+      7.583249713498042
+    ],
+    "estimation_position_rmse_m_mean": 3.645052850736818,
+    "estimation_position_rmse_m_ci95": [
+      3.631257257068192,
+      3.6586154839225262
+    ],
+    "outage_estimation_rmse_m_mean": null,
+    "outage_estimation_rmse_m_ci95": null,
+    "physical_limit_violation_pct_mean": 34.05603448275861,
+    "physical_limit_violation_pct_ci95": [
+      32.72408405172414,
+      35.579849137931035
+    ],
+    "saturation_pct_mean": 37.74568965517241,
+    "saturation_pct_ci95": [
+      36.35775862068966,
+      39.18755387931034
+    ],
+    "nis_normalized_mean_mean": 1.0029237529408044,
+    "nis_normalized_mean_ci95": [
+      0.9942089763846012,
+      1.0111046809196356
+    ],
+    "nees_mean_mean": 171.09693946080665,
+    "nees_mean_ci95": [
+      169.60196974377277,
+      172.54795039542708
+    ],
+    "solver_fallback_pct_mean": 0.0,
+    "solver_fallback_pct_ci95": [
+      0.0,
+      0.0
+    ],
+    "normalized_slack_max_mean": null,
+    "normalized_slack_max_ci95": null,
+    "normalized_slack_mean_mean": null,
+    "normalized_slack_mean_ci95": null,
+    "controller_time_p50_ms_mean": 0.007004158687777817,
+    "controller_time_p50_ms_ci95": [
+      0.006972474337089807,
+      0.007039956646622159
+    ],
+    "controller_time_p95_ms_mean": 0.011632267851382492,
+    "controller_time_p95_ms_ci95": [
+      0.011105809002765449,
+      0.012273087994253723
+    ],
+    "controller_time_max_ms_mean": 0.149657434085384,
+    "controller_time_max_ms_ci95": [
+      0.10076339094666764,
+      0.2219469675328582
+    ],
+    "deadline_miss_pct_mean": 0.0,
+    "deadline_miss_pct_ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "scenario": "gps_bias",
+    "estimator": "ukf",
+    "controller": "mpc",
+    "runs": 100,
+    "failed_runs": 0,
+    "completed_rate": 0.8,
+    "stayed_on_track_rate": 0.11,
+    "success_rate": 0.0,
+    "cross_track_rmse_m_mean": 2.8675819813744146,
+    "cross_track_rmse_m_ci95": [
+      2.7908074436172696,
+      2.9484538534247293
+    ],
+    "cross_track_p95_m_mean": 5.285332661777114,
+    "cross_track_p95_m_ci95": [
+      5.064955359751607,
+      5.513961642306968
+    ],
+    "cross_track_max_m_mean": 6.6534780055557805,
+    "cross_track_max_m_ci95": [
+      6.318130840325351,
+      7.005628726184663
+    ],
+    "estimation_position_rmse_m_mean": 3.645134141868557,
+    "estimation_position_rmse_m_ci95": [
+      3.6318479380776503,
+      3.658714268251726
+    ],
+    "outage_estimation_rmse_m_mean": null,
+    "outage_estimation_rmse_m_ci95": null,
+    "physical_limit_violation_pct_mean": 31.170258620689665,
+    "physical_limit_violation_pct_ci95": [
+      30.225969827586216,
+      32.1229525862069
+    ],
+    "saturation_pct_mean": 35.57974137931034,
+    "saturation_pct_ci95": [
+      34.52370689655173,
+      36.666217672413794
+    ],
+    "nis_normalized_mean_mean": 1.0030922815901473,
+    "nis_normalized_mean_ci95": [
+      0.9950504224228668,
+      1.011752613504253
+    ],
+    "nees_mean_mean": 170.42790240018985,
+    "nees_mean_ci95": [
+      168.85835952856007,
+      171.9437369601866
+    ],
+    "solver_fallback_pct_mean": 0.015086206896551721,
+    "solver_fallback_pct_ci95": [
+      0.004310344827586207,
+      0.02586206896551724
+    ],
+    "normalized_slack_max_mean": 0.26824389627633066,
+    "normalized_slack_max_ci95": [
+      0.22557108921510033,
+      0.3130851745983271
+    ],
+    "normalized_slack_mean_mean": 0.0009553890815646011,
+    "normalized_slack_mean_ci95": [
+      0.0006956563639763292,
+      0.0012674933970553044
+    ],
+    "controller_time_p50_ms_mean": 3.055993975722231,
+    "controller_time_p50_ms_ci95": [
+      3.030351352514117,
+      3.082237057882594
+    ],
+    "controller_time_p95_ms_mean": 4.4901568748173295,
+    "controller_time_p95_ms_ci95": [
+      4.323566918207506,
+      4.6801233011050485
+    ],
+    "controller_time_max_ms_mean": 24.59724834188819,
+    "controller_time_max_ms_ci95": [
+      21.984474410070106,
+      27.370372521370882
+    ],
+    "deadline_miss_pct_mean": 0.0,
+    "deadline_miss_pct_ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "scenario": "gps_loss_10s",
+    "estimator": "ekf",
+    "controller": "lqr",
+    "runs": 100,
+    "failed_runs": 0,
+    "completed_rate": 0.71,
+    "stayed_on_track_rate": 0.38,
+    "success_rate": 0.0,
+    "cross_track_rmse_m_mean": 7.3028536778015845,
+    "cross_track_rmse_m_ci95": [
+      5.416200714119141,
+      9.453946051783399
+    ],
+    "cross_track_p95_m_mean": 14.822529997511474,
+    "cross_track_p95_m_ci95": [
+      11.48261572938092,
+      18.455141036449405
+    ],
+    "cross_track_max_m_mean": 18.090734860449253,
+    "cross_track_max_m_ci95": [
+      13.994502747888564,
+      22.339139321783176
+    ],
+    "estimation_position_rmse_m_mean": 5.69516845646772,
+    "estimation_position_rmse_m_ci95": [
+      4.970271882270955,
+      6.512626374827465
+    ],
+    "outage_estimation_rmse_m_mean": 11.865092370424048,
+    "outage_estimation_rmse_m_ci95": [
+      10.414232834157177,
+      13.430623276397426
+    ],
+    "physical_limit_violation_pct_mean": 48.01724137931033,
+    "physical_limit_violation_pct_ci95": [
+      44.98911637931035,
+      50.98281249999999
+    ],
+    "saturation_pct_mean": 45.34482758620689,
+    "saturation_pct_ci95": [
+      42.72618534482759,
+      48.12774784482758
+    ],
+    "nis_normalized_mean_mean": 1.068724152525546,
+    "nis_normalized_mean_ci95": [
+      0.9934798924212228,
+      1.20865892363516
+    ],
+    "nees_mean_mean": 5.644118341984589,
+    "nees_mean_ci95": [
+      4.996055431291978,
+      6.835201022569685
+    ],
+    "solver_fallback_pct_mean": 0.0,
+    "solver_fallback_pct_ci95": [
+      0.0,
+      0.0
+    ],
+    "normalized_slack_max_mean": null,
+    "normalized_slack_max_ci95": null,
+    "normalized_slack_mean_mean": null,
+    "normalized_slack_mean_ci95": null,
+    "controller_time_p50_ms_mean": 0.00664105755276978,
+    "controller_time_p50_ms_ci95": [
+      0.006593616257305257,
+      0.006695855539874174
+    ],
+    "controller_time_p95_ms_mean": 0.015308090369217093,
+    "controller_time_p95_ms_ci95": [
+      0.014311258935777,
+      0.01628113251354079
+    ],
+    "controller_time_max_ms_mean": 0.10786004248075187,
+    "controller_time_max_ms_ci95": [
+      0.08370853806263767,
+      0.13525664250482805
+    ],
+    "deadline_miss_pct_mean": 0.0,
+    "deadline_miss_pct_ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "scenario": "gps_loss_10s",
+    "estimator": "ekf",
+    "controller": "mpc",
+    "runs": 100,
+    "failed_runs": 0,
+    "completed_rate": 0.85,
+    "stayed_on_track_rate": 0.21,
+    "success_rate": 0.0,
+    "cross_track_rmse_m_mean": 8.416353558877086,
+    "cross_track_rmse_m_ci95": [
+      6.312861152977438,
+      10.859301206843575
+    ],
+    "cross_track_p95_m_mean": 19.42002236371302,
+    "cross_track_p95_m_ci95": [
+      15.121093939980897,
+      24.53143612630191
+    ],
+    "cross_track_max_m_mean": 23.132422267090984,
+    "cross_track_max_m_ci95": [
+      17.89756334439428,
+      28.94425111406046
+    ],
+    "estimation_position_rmse_m_mean": 5.468576457699294,
+    "estimation_position_rmse_m_ci95": [
+      4.843612875769316,
+      6.125392015238997
+    ],
+    "outage_estimation_rmse_m_mean": 11.689689898522373,
+    "outage_estimation_rmse_m_ci95": [
+      10.280595424646043,
+      13.132662014580118
+    ],
+    "physical_limit_violation_pct_mean": 45.79956896551723,
+    "physical_limit_violation_pct_ci95": [
+      43.00414870689655,
+      48.50915948275862
+    ],
+    "saturation_pct_mean": 41.12068965517241,
+    "saturation_pct_ci95": [
+      38.91584051724138,
+      43.528879310344834
+    ],
+    "nis_normalized_mean_mean": 1.0078220454622608,
+    "nis_normalized_mean_ci95": [
+      0.9930093884517587,
+      1.0266259092749261
+    ],
+    "nees_mean_mean": 5.135990434108464,
+    "nees_mean_ci95": [
+      5.0015021027238635,
+      5.287952798195212
+    ],
+    "solver_fallback_pct_mean": 0.07543103448275862,
+    "solver_fallback_pct_ci95": [
+      0.04094827586206897,
+      0.11637931034482758
+    ],
+    "normalized_slack_max_mean": 4.431421537429294,
+    "normalized_slack_max_ci95": [
+      3.039607304937835,
+      5.949814543033815
+    ],
+    "normalized_slack_mean_mean": 0.15676669078881067,
+    "normalized_slack_mean_ci95": [
+      0.08608236251905467,
+      0.2413574395113495
+    ],
+    "controller_time_p50_ms_mean": 3.2184117508586496,
+    "controller_time_p50_ms_ci95": [
+      3.170803019689629,
+      3.2742117321613478
+    ],
+    "controller_time_p95_ms_mean": 9.968664491374508,
+    "controller_time_p95_ms_ci95": [
+      8.312204076840134,
+      11.8121856071797
+    ],
+    "controller_time_max_ms_mean": 34.424219583161175,
+    "controller_time_max_ms_ci95": [
+      31.096127237542532,
+      37.60101649074931
+    ],
+    "deadline_miss_pct_mean": 0.0,
+    "deadline_miss_pct_ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "scenario": "gps_loss_10s",
+    "estimator": "ukf",
+    "controller": "lqr",
+    "runs": 100,
+    "failed_runs": 0,
+    "completed_rate": 0.71,
+    "stayed_on_track_rate": 0.38,
+    "success_rate": 0.0,
+    "cross_track_rmse_m_mean": 7.342167364016643,
+    "cross_track_rmse_m_ci95": [
+      5.43239621745762,
+      9.333156130834206
+    ],
+    "cross_track_p95_m_mean": 14.842031437586854,
+    "cross_track_p95_m_ci95": [
+      11.460036526713443,
+      18.698358020523163
+    ],
+    "cross_track_max_m_mean": 18.104525457109368,
+    "cross_track_max_m_ci95": [
+      14.24724338257626,
+      22.309372619720758
+    ],
+    "estimation_position_rmse_m_mean": 5.623513851706587,
+    "estimation_position_rmse_m_ci95": [
+      4.918308159521281,
+      6.358406678786819
+    ],
+    "outage_estimation_rmse_m_mean": 11.871304873135346,
+    "outage_estimation_rmse_m_ci95": [
+      10.481837047446142,
+      13.428901265959809
+    ],
+    "physical_limit_violation_pct_mean": 48.05172413793104,
+    "physical_limit_violation_pct_ci95": [
+      45.02796336206897,
+      51.18760775862068
+    ],
+    "saturation_pct_mean": 45.54956896551724,
+    "saturation_pct_ci95": [
+      42.93960129310344,
+      47.987176724137925
+    ],
+    "nis_normalized_mean_mean": 1.0238097806843185,
+    "nis_normalized_mean_ci95": [
+      0.9931784269149009,
+      1.0743876970697606
+    ],
+    "nees_mean_mean": 5.195362543848336,
+    "nees_mean_ci95": [
+      4.972441144101593,
+      5.507738056198092
+    ],
+    "solver_fallback_pct_mean": 0.0,
+    "solver_fallback_pct_ci95": [
+      0.0,
+      0.0
+    ],
+    "normalized_slack_max_mean": null,
+    "normalized_slack_max_ci95": null,
+    "normalized_slack_mean_mean": null,
+    "normalized_slack_mean_ci95": null,
+    "controller_time_p50_ms_mean": 0.006968384841457009,
+    "controller_time_p50_ms_ci95": [
+      0.0068706826568813995,
+      0.007082995231030509
+    ],
+    "controller_time_p95_ms_mean": 0.015064766514115029,
+    "controller_time_p95_ms_ci95": [
+      0.013866479638090817,
+      0.016262339775857972
+    ],
+    "controller_time_max_ms_mean": 0.21693876129575074,
+    "controller_time_max_ms_ci95": [
+      0.12393521214835346,
+      0.3657547543407417
+    ],
+    "deadline_miss_pct_mean": 0.0,
+    "deadline_miss_pct_ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "scenario": "gps_loss_10s",
+    "estimator": "ukf",
+    "controller": "mpc",
+    "runs": 100,
+    "failed_runs": 0,
+    "completed_rate": 0.86,
+    "stayed_on_track_rate": 0.21,
+    "success_rate": 0.0,
+    "cross_track_rmse_m_mean": 8.24160838135818,
+    "cross_track_rmse_m_ci95": [
+      6.176230753462991,
+      10.59618986637527
+    ],
+    "cross_track_p95_m_mean": 18.916298216705744,
+    "cross_track_p95_m_ci95": [
+      14.4895619252823,
+      23.7962424147231
+    ],
+    "cross_track_max_m_mean": 22.678108913873995,
+    "cross_track_max_m_ci95": [
+      17.632618897750824,
+      28.29483237701994
+    ],
+    "estimation_position_rmse_m_mean": 5.461200428547333,
+    "estimation_position_rmse_m_ci95": [
+      4.7990407175423515,
+      6.118740283542328
+    ],
+    "outage_estimation_rmse_m_mean": 11.672796617765192,
+    "outage_estimation_rmse_m_ci95": [
+      10.280362061505532,
+      13.035891998440018
+    ],
+    "physical_limit_violation_pct_mean": 45.68103448275861,
+    "physical_limit_violation_pct_ci95": [
+      42.88733836206896,
+      48.689924568965516
+    ],
+    "saturation_pct_mean": 41.04525862068966,
+    "saturation_pct_ci95": [
+      38.65285560344827,
+      43.478717672413794
+    ],
+    "nis_normalized_mean_mean": 1.0072111502351548,
+    "nis_normalized_mean_ci95": [
+      0.9921782082385429,
+      1.025911891967033
+    ],
+    "nees_mean_mean": 5.117044178784452,
+    "nees_mean_ci95": [
+      4.984368999632093,
+      5.2737898784451955
+    ],
+    "solver_fallback_pct_mean": 0.07543103448275862,
+    "solver_fallback_pct_ci95": [
+      0.045258620689655166,
+      0.11422413793103446
+    ],
+    "normalized_slack_max_mean": 4.365198926914934,
+    "normalized_slack_max_ci95": [
+      3.021161168486899,
+      5.89184928408086
+    ],
+    "normalized_slack_mean_mean": 0.15553463607543228,
+    "normalized_slack_mean_ci95": [
+      0.0849741178013005,
+      0.23382383784158967
+    ],
+    "controller_time_p50_ms_mean": 3.2181481510633603,
+    "controller_time_p50_ms_ci95": [
+      3.174839839761262,
+      3.265824276924832
+    ],
+    "controller_time_p95_ms_mean": 9.696833936613979,
+    "controller_time_p95_ms_ci95": [
+      8.128137336012147,
+      11.4123654771698
+    ],
+    "controller_time_max_ms_mean": 33.46873161615804,
+    "controller_time_max_ms_ci95": [
+      30.311532566003734,
+      36.72547937073978
+    ],
+    "deadline_miss_pct_mean": 0.0,
+    "deadline_miss_pct_ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "scenario": "gps_loss_5s",
+    "estimator": "ekf",
+    "controller": "lqr",
+    "runs": 100,
+    "failed_runs": 0,
+    "completed_rate": 0.98,
+    "stayed_on_track_rate": 0.82,
+    "success_rate": 0.0,
+    "cross_track_rmse_m_mean": 1.3546468162944598,
+    "cross_track_rmse_m_ci95": [
+      1.1518739092321408,
+      1.6874498436034242
+    ],
+    "cross_track_p95_m_mean": 2.7464866645293653,
+    "cross_track_p95_m_ci95": [
+      2.3410262668943727,
+      3.326456728766072
+    ],
+    "cross_track_max_m_mean": 3.995632935333208,
+    "cross_track_max_m_ci95": [
+      3.5469813025888186,
+      4.6189810255594415
+    ],
+    "estimation_position_rmse_m_mean": 1.6853124822660348,
+    "estimation_position_rmse_m_ci95": [
+      1.5069339513829345,
+      1.8815677930205505
+    ],
+    "outage_estimation_rmse_m_mean": 4.7045769320374315,
+    "outage_estimation_rmse_m_ci95": [
+      4.131645860602388,
+      5.323792603663811
+    ],
+    "physical_limit_violation_pct_mean": 36.22413793103448,
+    "physical_limit_violation_pct_ci95": [
+      34.859806034482766,
+      37.72462284482758
+    ],
+    "saturation_pct_mean": 36.86422413793104,
+    "saturation_pct_ci95": [
+      35.555980603448276,
+      38.25878232758621
+    ],
+    "nis_normalized_mean_mean": 1.0033360521951893,
+    "nis_normalized_mean_ci95": [
+      0.9933643595859913,
+      1.0132573415103177
+    ],
+    "nees_mean_mean": 5.068658504201264,
+    "nees_mean_ci95": [
+      4.961089633518899,
+      5.18398306529689
+    ],
+    "solver_fallback_pct_mean": 0.0,
+    "solver_fallback_pct_ci95": [
+      0.0,
+      0.0
+    ],
+    "normalized_slack_max_mean": null,
+    "normalized_slack_max_ci95": null,
+    "normalized_slack_mean_mean": null,
+    "normalized_slack_mean_ci95": null,
+    "controller_time_p50_ms_mean": 0.006159177282825112,
+    "controller_time_p50_ms_ci95": [
+      0.00613842110033147,
+      0.0061804869037587196
+    ],
+    "controller_time_p95_ms_mean": 0.00998658128082752,
+    "controller_time_p95_ms_ci95": [
+      0.009607795995543709,
+      0.010440383759851096
+    ],
+    "controller_time_max_ms_mean": 0.09381290059536695,
+    "controller_time_max_ms_ci95": [
+      0.07376150987693109,
+      0.11804358978406523
+    ],
+    "deadline_miss_pct_mean": 0.0,
+    "deadline_miss_pct_ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "scenario": "gps_loss_5s",
+    "estimator": "ekf",
+    "controller": "mpc",
+    "runs": 100,
+    "failed_runs": 0,
+    "completed_rate": 1.0,
+    "stayed_on_track_rate": 0.51,
+    "success_rate": 0.0,
+    "cross_track_rmse_m_mean": 1.7552518253785396,
+    "cross_track_rmse_m_ci95": [
+      1.6412563682554355,
+      1.8809953670837214
+    ],
+    "cross_track_p95_m_mean": 3.9334867335168746,
+    "cross_track_p95_m_ci95": [
+      3.620056666837582,
+      4.293159937418299
+    ],
+    "cross_track_max_m_mean": 5.388604412262205,
+    "cross_track_max_m_ci95": [
+      4.9780693148448645,
+      5.847029148621239
+    ],
+    "estimation_position_rmse_m_mean": 1.6377622223588701,
+    "estimation_position_rmse_m_ci95": [
+      1.4610563299744228,
+      1.8262252105792127
+    ],
+    "outage_estimation_rmse_m_mean": 4.54691578829401,
+    "outage_estimation_rmse_m_ci95": [
+      3.9670974504526595,
+      5.112665999649298
+    ],
+    "physical_limit_violation_pct_mean": 34.00431034482759,
+    "physical_limit_violation_pct_ci95": [
+      32.816702586206894,
+      35.23318965517242
+    ],
+    "saturation_pct_mean": 34.77155172413793,
+    "saturation_pct_ci95": [
+      33.614116379310346,
+      35.92456896551723
+    ],
+    "nis_normalized_mean_mean": 1.0036709726521287,
+    "nis_normalized_mean_ci95": [
+      0.9934762575618079,
+      1.0141628176797377
+    ],
+    "nees_mean_mean": 5.082824448248962,
+    "nees_mean_ci95": [
+      4.973559028773359,
+      5.201748486547552
+    ],
+    "solver_fallback_pct_mean": 0.02586206896551724,
+    "solver_fallback_pct_ci95": [
+      0.008620689655172414,
+      0.04956896551724137
+    ],
+    "normalized_slack_max_mean": 0.31404165101975956,
+    "normalized_slack_max_ci95": [
+      0.257548676554449,
+      0.37852523942488303
+    ],
+    "normalized_slack_mean_mean": 0.0011967397468096866,
+    "normalized_slack_mean_ci95": [
+      0.0008041262376551158,
+      0.0016921367925956388
+    ],
+    "controller_time_p50_ms_mean": 3.015797080588527,
+    "controller_time_p50_ms_ci95": [
+      2.972890058546909,
+      3.076711839006748
+    ],
+    "controller_time_p95_ms_mean": 4.600454716652165,
+    "controller_time_p95_ms_ci95": [
+      4.43872276412876,
+      4.78311060057749
+    ],
+    "controller_time_max_ms_mean": 26.140347884502262,
+    "controller_time_max_ms_ci95": [
+      23.36914740325301,
+      29.279419565718854
+    ],
+    "deadline_miss_pct_mean": 0.0021551724137931034,
+    "deadline_miss_pct_ci95": [
+      0.0,
+      0.00646551724137931
+    ]
+  },
+  {
+    "scenario": "gps_loss_5s",
+    "estimator": "ukf",
+    "controller": "lqr",
+    "runs": 100,
+    "failed_runs": 0,
+    "completed_rate": 0.98,
+    "stayed_on_track_rate": 0.82,
+    "success_rate": 0.0,
+    "cross_track_rmse_m_mean": 1.3558224789586264,
+    "cross_track_rmse_m_ci95": [
+      1.1529416744478793,
+      1.6578091033086901
+    ],
+    "cross_track_p95_m_mean": 2.7478746641209866,
+    "cross_track_p95_m_ci95": [
+      2.3409024458633296,
+      3.333316946742345
+    ],
+    "cross_track_max_m_mean": 3.995979509398321,
+    "cross_track_max_m_ci95": [
+      3.5207033746224425,
+      4.586447155776167
+    ],
+    "estimation_position_rmse_m_mean": 1.6857821531974917,
+    "estimation_position_rmse_m_ci95": [
+      1.5041723742915285,
+      1.8812507200798718
+    ],
+    "outage_estimation_rmse_m_mean": 4.705825564364122,
+    "outage_estimation_rmse_m_ci95": [
+      4.11949628992723,
+      5.339520852928294
+    ],
+    "physical_limit_violation_pct_mean": 36.18103448275862,
+    "physical_limit_violation_pct_ci95": [
+      34.82537715517242,
+      37.69407327586206
+    ],
+    "saturation_pct_mean": 36.92241379310345,
+    "saturation_pct_ci95": [
+      35.59035560344827,
+      38.366379310344826
+    ],
+    "nis_normalized_mean_mean": 1.0030335595687998,
+    "nis_normalized_mean_ci95": [
+      0.9924521101807569,
+      1.0133211283144437
+    ],
+    "nees_mean_mean": 5.062172764459914,
+    "nees_mean_ci95": [
+      4.9567384270725245,
+      5.178170543047334
+    ],
+    "solver_fallback_pct_mean": 0.0,
+    "solver_fallback_pct_ci95": [
+      0.0,
+      0.0
+    ],
+    "normalized_slack_max_mean": null,
+    "normalized_slack_max_ci95": null,
+    "normalized_slack_mean_mean": null,
+    "normalized_slack_mean_ci95": null,
+    "controller_time_p50_ms_mean": 0.006367556634359062,
+    "controller_time_p50_ms_ci95": [
+      0.006325463677057996,
+      0.006417568540200591
+    ],
+    "controller_time_p95_ms_mean": 0.01069513068068772,
+    "controller_time_p95_ms_ci95": [
+      0.01014996775920735,
+      0.011316449756850483
+    ],
+    "controller_time_max_ms_mean": 0.1230042427778244,
+    "controller_time_max_ms_ci95": [
+      0.07983965202583931,
+      0.19802985628484737
+    ],
+    "deadline_miss_pct_mean": 0.0,
+    "deadline_miss_pct_ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "scenario": "gps_loss_5s",
+    "estimator": "ukf",
+    "controller": "mpc",
+    "runs": 100,
+    "failed_runs": 0,
+    "completed_rate": 1.0,
+    "stayed_on_track_rate": 0.51,
+    "success_rate": 0.0,
+    "cross_track_rmse_m_mean": 1.755966794798355,
+    "cross_track_rmse_m_ci95": [
+      1.63695738051548,
+      1.8896713130841059
+    ],
+    "cross_track_p95_m_mean": 3.9339835234861136,
+    "cross_track_p95_m_ci95": [
+      3.6287569995113174,
+      4.278784576699775
+    ],
+    "cross_track_max_m_mean": 5.388108473413546,
+    "cross_track_max_m_ci95": [
+      4.9712311203593025,
+      5.808712030591938
+    ],
+    "estimation_position_rmse_m_mean": 1.6358600539088761,
+    "estimation_position_rmse_m_ci95": [
+      1.4570793108600069,
+      1.8353701878787245
+    ],
+    "outage_estimation_rmse_m_mean": 4.540421558221701,
+    "outage_estimation_rmse_m_ci95": [
+      3.9812412739925844,
+      5.14579055702721
+    ],
+    "physical_limit_violation_pct_mean": 33.96767241379311,
+    "physical_limit_violation_pct_ci95": [
+      32.78647629310344,
+      35.16810344827586
+    ],
+    "saturation_pct_mean": 34.79956896551724,
+    "saturation_pct_ci95": [
+      33.5625,
+      36.02176724137931
+    ],
+    "nis_normalized_mean_mean": 1.003372962111749,
+    "nis_normalized_mean_ci95": [
+      0.9934685081279713,
+      1.0142059665645422
+    ],
+    "nees_mean_mean": 5.065558894745882,
+    "nees_mean_ci95": [
+      4.965513433117463,
+      5.182109780056573
+    ],
+    "solver_fallback_pct_mean": 0.02586206896551724,
+    "solver_fallback_pct_ci95": [
+      0.008620689655172414,
+      0.04956896551724137
+    ],
+    "normalized_slack_max_mean": 0.31430079025483104,
+    "normalized_slack_max_ci95": [
+      0.25874213714622724,
+      0.3777865901574831
+    ],
+    "normalized_slack_mean_mean": 0.0011965439144796621,
+    "normalized_slack_mean_ci95": [
+      0.0008004809245433399,
+      0.0016976834612485005
+    ],
+    "controller_time_p50_ms_mean": 3.0465239589102566,
+    "controller_time_p50_ms_ci95": [
+      3.0037038522568764,
+      3.10653773813101
+    ],
+    "controller_time_p95_ms_mean": 4.711518980329855,
+    "controller_time_p95_ms_ci95": [
+      4.525801619900447,
+      4.9067500294273465
+    ],
+    "controller_time_max_ms_mean": 26.844382877461612,
+    "controller_time_max_ms_ci95": [
+      23.402091791649582,
+      31.163306839618592
+    ],
+    "deadline_miss_pct_mean": 0.0021551724137931034,
+    "deadline_miss_pct_ci95": [
+      0.0,
+      0.00646551724137931
+    ]
+  },
+  {
+    "scenario": "gps_outliers",
+    "estimator": "ekf",
+    "controller": "lqr",
+    "runs": 100,
+    "failed_runs": 0,
+    "completed_rate": 0.97,
+    "stayed_on_track_rate": 0.89,
+    "success_rate": 0.0,
+    "cross_track_rmse_m_mean": 1.5059428223747136,
+    "cross_track_rmse_m_ci95": [
+      1.0902562435276442,
+      2.152639265746343
+    ],
+    "cross_track_p95_m_mean": 2.7901839333342133,
+    "cross_track_p95_m_ci95": [
+      2.190410350706507,
+      3.6785036902512447
+    ],
+    "cross_track_max_m_mean": 3.9832724075700945,
+    "cross_track_max_m_ci95": [
+      3.2670916419756972,
+      4.962679776582797
+    ],
+    "estimation_position_rmse_m_mean": 0.6406984077483105,
+    "estimation_position_rmse_m_ci95": [
+      0.5933046773070182,
+      0.7300548647777466
+    ],
+    "outage_estimation_rmse_m_mean": null,
+    "outage_estimation_rmse_m_ci95": null,
+    "physical_limit_violation_pct_mean": 35.4073275862069,
+    "physical_limit_violation_pct_ci95": [
+      33.954633620689656,
+      37.37720905172414
+    ],
+    "saturation_pct_mean": 37.474137931034484,
+    "saturation_pct_ci95": [
+      35.885668103448275,
+      39.48507543103448
+    ],
+    "nis_normalized_mean_mean": 11.69366727163952,
+    "nis_normalized_mean_ci95": [
+      11.163587559558318,
+      12.234819320024382
+    ],
+    "nees_mean_mean": 5.199933533560175,
+    "nees_mean_ci95": [
+      4.979676851155563,
+      5.577383194633444
+    ],
+    "solver_fallback_pct_mean": 0.0,
+    "solver_fallback_pct_ci95": [
+      0.0,
+      0.0
+    ],
+    "normalized_slack_max_mean": null,
+    "normalized_slack_max_ci95": null,
+    "normalized_slack_mean_mean": null,
+    "normalized_slack_mean_ci95": null,
+    "controller_time_p50_ms_mean": 0.006668784189969301,
+    "controller_time_p50_ms_ci95": [
+      0.0066310942493146285,
+      0.006714228438795544
+    ],
+    "controller_time_p95_ms_mean": 0.011256477911956601,
+    "controller_time_p95_ms_ci95": [
+      0.01059037121594883,
+      0.012039627207559528
+    ],
+    "controller_time_max_ms_mean": 0.13952625798992813,
+    "controller_time_max_ms_ci95": [
+      0.10358750575687736,
+      0.18718983960570762
+    ],
+    "deadline_miss_pct_mean": 0.0,
+    "deadline_miss_pct_ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "scenario": "gps_outliers",
+    "estimator": "ekf",
+    "controller": "mpc",
+    "runs": 100,
+    "failed_runs": 0,
+    "completed_rate": 0.99,
+    "stayed_on_track_rate": 0.55,
+    "success_rate": 0.0,
+    "cross_track_rmse_m_mean": 1.7068171799270495,
+    "cross_track_rmse_m_ci95": [
+      1.580716963215897,
+      1.8601552042412552
+    ],
+    "cross_track_p95_m_mean": 3.8199737075113127,
+    "cross_track_p95_m_ci95": [
+      3.498992382900724,
+      4.219901738054706
+    ],
+    "cross_track_max_m_mean": 5.270212641473276,
+    "cross_track_max_m_ci95": [
+      4.813780781749172,
+      5.78326070909457
+    ],
+    "estimation_position_rmse_m_mean": 0.6445503438167335,
+    "estimation_position_rmse_m_ci95": [
+      0.5961429394650721,
+      0.7337709163590564
+    ],
+    "outage_estimation_rmse_m_mean": null,
+    "outage_estimation_rmse_m_ci95": null,
+    "physical_limit_violation_pct_mean": 32.33189655172414,
+    "physical_limit_violation_pct_ci95": [
+      31.331573275862066,
+      33.357866379310344
+    ],
+    "saturation_pct_mean": 34.88362068965517,
+    "saturation_pct_ci95": [
+      33.70452586206896,
+      36.06276939655173
+    ],
+    "nis_normalized_mean_mean": 11.6823865053243,
+    "nis_normalized_mean_ci95": [
+      11.147832713872996,
+      12.215510209346974
+    ],
+    "nees_mean_mean": 5.217538023188489,
+    "nees_mean_ci95": [
+      4.979748051141173,
+      5.6211614679086495
+    ],
+    "solver_fallback_pct_mean": 0.017241379310344827,
+    "solver_fallback_pct_ci95": [
+      0.00646551724137931,
+      0.030172413793103446
+    ],
+    "normalized_slack_max_mean": 0.32452180602061637,
+    "normalized_slack_max_ci95": [
+      0.261820332041269,
+      0.405573823957985
+    ],
+    "normalized_slack_mean_mean": 0.001669248974806214,
+    "normalized_slack_mean_ci95": [
+      0.0008917495648414599,
+      0.0029421732991727085
+    ],
+    "controller_time_p50_ms_mean": 3.0887416913174093,
+    "controller_time_p50_ms_ci95": [
+      3.070852557881153,
+      3.108674909482943
+    ],
+    "controller_time_p95_ms_mean": 4.760275152453685,
+    "controller_time_p95_ms_ci95": [
+      4.534141635693957,
+      5.027615605406752
+    ],
+    "controller_time_max_ms_mean": 26.245468365959823,
+    "controller_time_max_ms_ci95": [
+      23.6906742292922,
+      29.07119883503765
+    ],
+    "deadline_miss_pct_mean": 0.0,
+    "deadline_miss_pct_ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "scenario": "gps_outliers",
+    "estimator": "ukf",
+    "controller": "lqr",
+    "runs": 100,
+    "failed_runs": 0,
+    "completed_rate": 0.97,
+    "stayed_on_track_rate": 0.89,
+    "success_rate": 0.0,
+    "cross_track_rmse_m_mean": 1.6794879197401014,
+    "cross_track_rmse_m_ci95": [
+      1.0874586883158543,
+      2.64360475114684
+    ],
+    "cross_track_p95_m_mean": 3.1475898237378113,
+    "cross_track_p95_m_ci95": [
+      2.1789569734024563,
+      4.796488073588777
+    ],
+    "cross_track_max_m_mean": 4.514677169613865,
+    "cross_track_max_m_ci95": [
+      3.269960604924625,
+      6.487580929425497
+    ],
+    "estimation_position_rmse_m_mean": 0.640664530459468,
+    "estimation_position_rmse_m_ci95": [
+      0.5933313815138069,
+      0.7282209121822134
+    ],
+    "outage_estimation_rmse_m_mean": null,
+    "outage_estimation_rmse_m_ci95": null,
+    "physical_limit_violation_pct_mean": 35.38793103448276,
+    "physical_limit_violation_pct_ci95": [
+      33.89838362068966,
+      37.31934267241378
+    ],
+    "saturation_pct_mean": 37.48275862068965,
+    "saturation_pct_ci95": [
+      35.84913793103448,
+      39.34924568965516
+    ],
+    "nis_normalized_mean_mean": 11.682425852851825,
+    "nis_normalized_mean_ci95": [
+      11.136158200030899,
+      12.286314280997555
+    ],
+    "nees_mean_mean": 5.189448386548572,
+    "nees_mean_ci95": [
+      4.969535112990591,
+      5.531708025803798
+    ],
+    "solver_fallback_pct_mean": 0.0,
+    "solver_fallback_pct_ci95": [
+      0.0,
+      0.0
+    ],
+    "normalized_slack_max_mean": null,
+    "normalized_slack_max_ci95": null,
+    "normalized_slack_mean_mean": null,
+    "normalized_slack_mean_ci95": null,
+    "controller_time_p50_ms_mean": 0.006868795026093721,
+    "controller_time_p50_ms_ci95": [
+      0.006834189829532988,
+      0.006907142291311175
+    ],
+    "controller_time_p95_ms_mean": 0.011589036148507143,
+    "controller_time_p95_ms_ci95": [
+      0.010888152163533954,
+      0.012353724741842589
+    ],
+    "controller_time_max_ms_mean": 0.12466172222048044,
+    "controller_time_max_ms_ci95": [
+      0.08914524366264232,
+      0.1678088860353455
+    ],
+    "deadline_miss_pct_mean": 0.0,
+    "deadline_miss_pct_ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "scenario": "gps_outliers",
+    "estimator": "ukf",
+    "controller": "mpc",
+    "runs": 100,
+    "failed_runs": 0,
+    "completed_rate": 0.99,
+    "stayed_on_track_rate": 0.55,
+    "success_rate": 0.0,
+    "cross_track_rmse_m_mean": 1.7139179868542742,
+    "cross_track_rmse_m_ci95": [
+      1.575633575989653,
+      1.8824459900731374
+    ],
+    "cross_track_p95_m_mean": 3.8396828226443738,
+    "cross_track_p95_m_ci95": [
+      3.483300890777981,
+      4.27587670141515
+    ],
+    "cross_track_max_m_mean": 5.29438529769662,
+    "cross_track_max_m_ci95": [
+      4.822414271326646,
+      5.878880194441675
+    ],
+    "estimation_position_rmse_m_mean": 0.644714188472539,
+    "estimation_position_rmse_m_ci95": [
+      0.596343765673684,
+      0.7346344649397846
+    ],
+    "outage_estimation_rmse_m_mean": null,
+    "outage_estimation_rmse_m_ci95": null,
+    "physical_limit_violation_pct_mean": 32.310344827586206,
+    "physical_limit_violation_pct_ci95": [
+      31.27370689655173,
+      33.32974137931034
+    ],
+    "saturation_pct_mean": 34.881465517241374,
+    "saturation_pct_ci95": [
+      33.68744612068966,
+      36.03884698275862
+    ],
+    "nis_normalized_mean_mean": 11.681708750170792,
+    "nis_normalized_mean_ci95": [
+      11.1594226464549,
+      12.229411856916094
+    ],
+    "nees_mean_mean": 5.213963969726904,
+    "nees_mean_ci95": [
+      4.986715974678587,
+      5.584604409872272
+    ],
+    "solver_fallback_pct_mean": 0.010775862068965516,
+    "solver_fallback_pct_ci95": [
+      0.0021551724137931034,
+      0.021551724137931032
+    ],
+    "normalized_slack_max_mean": 0.3292837531307955,
+    "normalized_slack_max_ci95": [
+      0.26353221643842195,
+      0.41237711785512815
+    ],
+    "normalized_slack_mean_mean": 0.001782624251842918,
+    "normalized_slack_mean_ci95": [
+      0.0008939477185019308,
+      0.003232800583333444
+    ],
+    "controller_time_p50_ms_mean": 3.0856606602901593,
+    "controller_time_p50_ms_ci95": [
+      3.069368052019854,
+      3.1025826852273894
+    ],
+    "controller_time_p95_ms_mean": 4.8804950478370275,
+    "controller_time_p95_ms_ci95": [
+      4.649914358307431,
+      5.167462719701868
+    ],
+    "controller_time_max_ms_mean": 25.651377448812127,
+    "controller_time_max_ms_ci95": [
+      23.09938017092645,
+      28.30549970016
+    ],
+    "deadline_miss_pct_mean": 0.0,
+    "deadline_miss_pct_ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "scenario": "noise_mismatch",
+    "estimator": "ekf",
+    "controller": "lqr",
+    "runs": 100,
+    "failed_runs": 0,
+    "completed_rate": 0.22,
+    "stayed_on_track_rate": 0.05,
+    "success_rate": 0.0,
+    "cross_track_rmse_m_mean": 19.522963358839455,
+    "cross_track_rmse_m_ci95": [
+      15.134593548539886,
+      24.645122660701805
+    ],
+    "cross_track_p95_m_mean": 34.56814386874674,
+    "cross_track_p95_m_ci95": [
+      26.94525791551205,
+      43.45461450052317
+    ],
+    "cross_track_max_m_mean": 42.50550346003673,
+    "cross_track_max_m_ci95": [
+      33.805522083146144,
+      52.44508473973398
+    ],
+    "estimation_position_rmse_m_mean": 8.285429857156048,
+    "estimation_position_rmse_m_ci95": [
+      5.173479329989487,
+      11.990056224597394
+    ],
+    "outage_estimation_rmse_m_mean": null,
+    "outage_estimation_rmse_m_ci95": null,
+    "physical_limit_violation_pct_mean": 81.45689655172414,
+    "physical_limit_violation_pct_ci95": [
+      79.34261853448275,
+      83.53022629310344
+    ],
+    "saturation_pct_mean": 80.01939655172414,
+    "saturation_pct_ci95": [
+      77.44159482758621,
+      82.48071120689654
+    ],
+    "nis_normalized_mean_mean": 6.590072198762592,
+    "nis_normalized_mean_ci95": [
+      4.206355459071688,
+      9.320842556622983
+    ],
+    "nees_mean_mean": 144.71791639112575,
+    "nees_mean_ci95": [
+      76.22506470396539,
+      228.4246939685619
+    ],
+    "solver_fallback_pct_mean": 0.0,
+    "solver_fallback_pct_ci95": [
+      0.0,
+      0.0
+    ],
+    "normalized_slack_max_mean": null,
+    "normalized_slack_max_ci95": null,
+    "normalized_slack_mean_mean": null,
+    "normalized_slack_mean_ci95": null,
+    "controller_time_p50_ms_mean": 0.006840621936134994,
+    "controller_time_p50_ms_ci95": [
+      0.00681770579831209,
+      0.006864379480248317
+    ],
+    "controller_time_p95_ms_mean": 0.011132958636153482,
+    "controller_time_p95_ms_ci95": [
+      0.01076798753056209,
+      0.011542542216193389
+    ],
+    "controller_time_max_ms_mean": 0.10719206999056041,
+    "controller_time_max_ms_ci95": [
+      0.08764705617795698,
+      0.12952229432994494
+    ],
+    "deadline_miss_pct_mean": 0.0,
+    "deadline_miss_pct_ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "scenario": "noise_mismatch",
+    "estimator": "ekf",
+    "controller": "mpc",
+    "runs": 100,
+    "failed_runs": 0,
+    "completed_rate": 0.52,
+    "stayed_on_track_rate": 0.0,
+    "success_rate": 0.0,
+    "cross_track_rmse_m_mean": 9.73321300555315,
+    "cross_track_rmse_m_ci95": [
+      7.193291975654375,
+      12.813115324399195
+    ],
+    "cross_track_p95_m_mean": 19.289479149205725,
+    "cross_track_p95_m_ci95": [
+      14.788462102070925,
+      24.867420243665155
+    ],
+    "cross_track_max_m_mean": 24.512242025338313,
+    "cross_track_max_m_ci95": [
+      18.948444770699687,
+      30.469223066241323
+    ],
+    "estimation_position_rmse_m_mean": 9.17455957992662,
+    "estimation_position_rmse_m_ci95": [
+      5.662114808434554,
+      12.9947250119629
+    ],
+    "outage_estimation_rmse_m_mean": null,
+    "outage_estimation_rmse_m_ci95": null,
+    "physical_limit_violation_pct_mean": 69.34698275862068,
+    "physical_limit_violation_pct_ci95": [
+      67.40075431034484,
+      71.30404094827585
+    ],
+    "saturation_pct_mean": 66.78879310344827,
+    "saturation_pct_ci95": [
+      64.98685344827587,
+      68.57823275862069
+    ],
+    "nis_normalized_mean_mean": 10.195394915977555,
+    "nis_normalized_mean_ci95": [
+      3.4464966947839475,
+      22.7361027614163
+    ],
+    "nees_mean_mean": 152.71391556397603,
+    "nees_mean_ci95": [
+      70.43209247867901,
+      268.2847244098416
+    ],
+    "solver_fallback_pct_mean": 0.23922413793103448,
+    "solver_fallback_pct_ci95": [
+      0.15948275862068967,
+      0.3254310344827587
+    ],
+    "normalized_slack_max_mean": 6.593119540994338,
+    "normalized_slack_max_ci95": [
+      4.5457449448687,
+      8.874428246217583
+    ],
+    "normalized_slack_mean_mean": 0.37615451633579455,
+    "normalized_slack_mean_ci95": [
+      0.20714432155504234,
+      0.5554123260105057
+    ],
+    "controller_time_p50_ms_mean": 3.700357847264968,
+    "controller_time_p50_ms_ci95": [
+      3.1864192247448955,
+      4.376738677849062
+    ],
+    "controller_time_p95_ms_mean": 15.881299430620846,
+    "controller_time_p95_ms_ci95": [
+      14.326268111541854,
+      17.476257310392963
+    ],
+    "controller_time_max_ms_mean": 44.355835422175005,
+    "controller_time_max_ms_ci95": [
+      39.64497374079656,
+      50.218364801461576
+    ],
+    "deadline_miss_pct_mean": 0.00646551724137931,
+    "deadline_miss_pct_ci95": [
+      0.0,
+      0.015086206896551721
+    ]
+  },
+  {
+    "scenario": "noise_mismatch",
+    "estimator": "ukf",
+    "controller": "lqr",
+    "runs": 100,
+    "failed_runs": 0,
+    "completed_rate": 0.23,
+    "stayed_on_track_rate": 0.05,
+    "success_rate": 0.0,
+    "cross_track_rmse_m_mean": 20.701291122942493,
+    "cross_track_rmse_m_ci95": [
+      15.68684928625871,
+      26.558310757069858
+    ],
+    "cross_track_p95_m_mean": 36.33370340092458,
+    "cross_track_p95_m_ci95": [
+      27.089956092778642,
+      46.318522945708686
+    ],
+    "cross_track_max_m_mean": 45.02125637865077,
+    "cross_track_max_m_ci95": [
+      35.08773206202294,
+      57.01928160797143
+    ],
+    "estimation_position_rmse_m_mean": 5.42514679470502,
+    "estimation_position_rmse_m_ci95": [
+      3.350861994777284,
+      7.781474399789126
+    ],
+    "outage_estimation_rmse_m_mean": null,
+    "outage_estimation_rmse_m_ci95": null,
+    "physical_limit_violation_pct_mean": 81.44612068965517,
+    "physical_limit_violation_pct_ci95": [
+      79.23653017241381,
+      83.58415948275861
+    ],
+    "saturation_pct_mean": 81.29525862068965,
+    "saturation_pct_ci95": [
+      78.99348060344829,
+      83.67693965517242
+    ],
+    "nis_normalized_mean_mean": 5.019727655665324,
+    "nis_normalized_mean_ci95": [
+      3.335068422924288,
+      6.873856448496663
+    ],
+    "nees_mean_mean": 137.88420916029247,
+    "nees_mean_ci95": [
+      66.08814319773408,
+      228.95854802944226
+    ],
+    "solver_fallback_pct_mean": 0.0,
+    "solver_fallback_pct_ci95": [
+      0.0,
+      0.0
+    ],
+    "normalized_slack_max_mean": null,
+    "normalized_slack_max_ci95": null,
+    "normalized_slack_mean_mean": null,
+    "normalized_slack_mean_ci95": null,
+    "controller_time_p50_ms_mean": 0.007002551574259996,
+    "controller_time_p50_ms_ci95": [
+      0.0069542729906970635,
+      0.007055486290482804
+    ],
+    "controller_time_p95_ms_mean": 0.011656023387331509,
+    "controller_time_p95_ms_ci95": [
+      0.011078176523733413,
+      0.012313140904007005
+    ],
+    "controller_time_max_ms_mean": 0.09649501065723598,
+    "controller_time_max_ms_ci95": [
+      0.07323663486749865,
+      0.1251146552385762
+    ],
+    "deadline_miss_pct_mean": 0.0,
+    "deadline_miss_pct_ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "scenario": "noise_mismatch",
+    "estimator": "ukf",
+    "controller": "mpc",
+    "runs": 100,
+    "failed_runs": 0,
+    "completed_rate": 0.54,
+    "stayed_on_track_rate": 0.0,
+    "success_rate": 0.0,
+    "cross_track_rmse_m_mean": 12.100004853887832,
+    "cross_track_rmse_m_ci95": [
+      7.538624709481238,
+      18.79358277664066
+    ],
+    "cross_track_p95_m_mean": 24.635175866776173,
+    "cross_track_p95_m_ci95": [
+      15.854042940252281,
+      38.97738955784014
+    ],
+    "cross_track_max_m_mean": 30.024080937483955,
+    "cross_track_max_m_ci95": [
+      20.49365968587181,
+      44.682605213811854
+    ],
+    "estimation_position_rmse_m_mean": 7.5947798881112165,
+    "estimation_position_rmse_m_ci95": [
+      4.605423114829102,
+      11.074147544197357
+    ],
+    "outage_estimation_rmse_m_mean": null,
+    "outage_estimation_rmse_m_ci95": null,
+    "physical_limit_violation_pct_mean": 69.60775862068965,
+    "physical_limit_violation_pct_ci95": [
+      67.66584051724139,
+      71.55204741379312
+    ],
+    "saturation_pct_mean": 69.26077586206895,
+    "saturation_pct_ci95": [
+      67.24773706896552,
+      71.18981681034482
+    ],
+    "nis_normalized_mean_mean": 5.740695918288508,
+    "nis_normalized_mean_ci95": [
+      3.4823391378689696,
+      8.370830929350957
+    ],
+    "nees_mean_mean": 138.17508742258377,
+    "nees_mean_ci95": [
+      70.6421220506227,
+      225.67238258181408
+    ],
+    "solver_fallback_pct_mean": 0.3685344827586207,
+    "solver_fallback_pct_ci95": [
+      0.2521551724137931,
+      0.4956896551724138
+    ],
+    "normalized_slack_max_mean": 8.539716786540678,
+    "normalized_slack_max_ci95": [
+      5.518519066327285,
+      12.355521445957176
+    ],
+    "normalized_slack_mean_mean": 0.469934230025571,
+    "normalized_slack_mean_ci95": [
+      0.24272048385237754,
+      0.7356460440836261
+    ],
+    "controller_time_p50_ms_mean": 3.8473605742910877,
+    "controller_time_p50_ms_ci95": [
+      3.2503516365832184,
+      4.52723480934219
+    ],
+    "controller_time_p95_ms_mean": 16.537164974608444,
+    "controller_time_p95_ms_ci95": [
+      14.84589862719439,
+      18.205608115617345
+    ],
+    "controller_time_max_ms_mean": 41.587659150827676,
+    "controller_time_max_ms_ci95": [
+      37.58004765820806,
+      46.17268652355415
+    ],
+    "deadline_miss_pct_mean": 0.004310344827586207,
+    "deadline_miss_pct_ci95": [
+      0.0,
+      0.010775862068965516
+    ]
+  },
+  {
+    "scenario": "nominal",
+    "estimator": "ekf",
+    "controller": "lqr",
+    "runs": 100,
+    "failed_runs": 0,
+    "completed_rate": 0.97,
+    "stayed_on_track_rate": 0.89,
+    "success_rate": 0.0,
+    "cross_track_rmse_m_mean": 1.3897996824972023,
+    "cross_track_rmse_m_ci95": [
+      1.0561326632395385,
+      1.9064414056312913
+    ],
+    "cross_track_p95_m_mean": 2.7471455287454245,
+    "cross_track_p95_m_ci95": [
+      2.108548449412951,
+      3.7455527524025065
+    ],
+    "cross_track_max_m_mean": 3.992093858913077,
+    "cross_track_max_m_ci95": [
+      3.1674530812403336,
+      5.076755951069443
+    ],
+    "estimation_position_rmse_m_mean": 0.5848176940173715,
+    "estimation_position_rmse_m_ci95": [
+      0.5771827911963469,
+      0.5927262384119967
+    ],
+    "outage_estimation_rmse_m_mean": null,
+    "outage_estimation_rmse_m_ci95": null,
+    "physical_limit_violation_pct_mean": 34.40301724137931,
+    "physical_limit_violation_pct_ci95": [
+      33.10522629310344,
+      35.933243534482756
+    ],
+    "saturation_pct_mean": 36.66810344827586,
+    "saturation_pct_ci95": [
+      35.30581896551724,
+      38.14660560344828
+    ],
+    "nis_normalized_mean_mean": 1.0027563467220562,
+    "nis_normalized_mean_ci95": [
+      0.9946546084618769,
+      1.0116473545825868
+    ],
+    "nees_mean_mean": 5.046039758962902,
+    "nees_mean_ci95": [
+      4.954501842332142,
+      5.1430075807216955
+    ],
+    "solver_fallback_pct_mean": 0.0,
+    "solver_fallback_pct_ci95": [
+      0.0,
+      0.0
+    ],
+    "normalized_slack_max_mean": null,
+    "normalized_slack_max_ci95": null,
+    "normalized_slack_mean_mean": null,
+    "normalized_slack_mean_ci95": null,
+    "controller_time_p50_ms_mean": 0.006068488582968712,
+    "controller_time_p50_ms_ci95": [
+      0.0060312450950732455,
+      0.006111425915150903
+    ],
+    "controller_time_p95_ms_mean": 0.01097101555205881,
+    "controller_time_p95_ms_ci95": [
+      0.010319204148254352,
+      0.011667140314239072
+    ],
+    "controller_time_max_ms_mean": 0.14405959751456976,
+    "controller_time_max_ms_ci95": [
+      0.09155990066938102,
+      0.22091817980981432
+    ],
+    "deadline_miss_pct_mean": 0.0,
+    "deadline_miss_pct_ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "scenario": "nominal",
+    "estimator": "ekf",
+    "controller": "mpc",
+    "runs": 100,
+    "failed_runs": 0,
+    "completed_rate": 1.0,
+    "stayed_on_track_rate": 0.58,
+    "success_rate": 0.0,
+    "cross_track_rmse_m_mean": 1.6046874674377596,
+    "cross_track_rmse_m_ci95": [
+      1.5207111212791282,
+      1.6933733748170654
+    ],
+    "cross_track_p95_m_mean": 3.585148854982367,
+    "cross_track_p95_m_ci95": [
+      3.3384070709394074,
+      3.820686531334513
+    ],
+    "cross_track_max_m_mean": 4.978133277258857,
+    "cross_track_max_m_ci95": [
+      4.625136228389781,
+      5.341150175179756
+    ],
+    "estimation_position_rmse_m_mean": 0.5861287769564553,
+    "estimation_position_rmse_m_ci95": [
+      0.5786399780744826,
+      0.5942303788816438
+    ],
+    "outage_estimation_rmse_m_mean": null,
+    "outage_estimation_rmse_m_ci95": null,
+    "physical_limit_violation_pct_mean": 31.601293103448274,
+    "physical_limit_violation_pct_ci95": [
+      30.665786637931035,
+      32.54310344827586
+    ],
+    "saturation_pct_mean": 34.178879310344826,
+    "saturation_pct_ci95": [
+      33.09477370689655,
+      35.28469827586207
+    ],
+    "nis_normalized_mean_mean": 1.0028990512416558,
+    "nis_normalized_mean_ci95": [
+      0.9948521646048701,
+      1.0118629894093263
+    ],
+    "nees_mean_mean": 5.051007443339554,
+    "nees_mean_ci95": [
+      4.9569039618916895,
+      5.146243661900517
+    ],
+    "solver_fallback_pct_mean": 0.019396551724137928,
+    "solver_fallback_pct_ci95": [
+      0.00646551724137931,
+      0.034482758620689655
+    ],
+    "normalized_slack_max_mean": 0.26391430135238,
+    "normalized_slack_max_ci95": [
+      0.2210298899583659,
+      0.31005624427884887
+    ],
+    "normalized_slack_mean_mean": 0.0009189243335137163,
+    "normalized_slack_mean_ci95": [
+      0.0006671214279294765,
+      0.0011985189181684458
+    ],
+    "controller_time_p50_ms_mean": 2.9732433293247595,
+    "controller_time_p50_ms_ci95": [
+      2.9358476013003383,
+      3.031549493985949
+    ],
+    "controller_time_p95_ms_mean": 4.444086780189536,
+    "controller_time_p95_ms_ci95": [
+      4.284778710536192,
+      4.618627883790758
+    ],
+    "controller_time_max_ms_mean": 23.63726958981715,
+    "controller_time_max_ms_ci95": [
+      20.727451321174158,
+      26.79033976260689
+    ],
+    "deadline_miss_pct_mean": 0.0021551724137931034,
+    "deadline_miss_pct_ci95": [
+      0.0,
+      0.00646551724137931
+    ]
+  },
+  {
+    "scenario": "nominal",
+    "estimator": "ukf",
+    "controller": "lqr",
+    "runs": 100,
+    "failed_runs": 0,
+    "completed_rate": 0.97,
+    "stayed_on_track_rate": 0.89,
+    "success_rate": 0.0,
+    "cross_track_rmse_m_mean": 1.387535495855165,
+    "cross_track_rmse_m_ci95": [
+      1.0562471229232846,
+      1.905131936071224
+    ],
+    "cross_track_p95_m_mean": 2.7411502933146594,
+    "cross_track_p95_m_ci95": [
+      2.0972398603213724,
+      3.6871968943148055
+    ],
+    "cross_track_max_m_mean": 3.976838187202915,
+    "cross_track_max_m_ci95": [
+      3.1817993343381796,
+      5.10006381399864
+    ],
+    "estimation_position_rmse_m_mean": 0.5847315170222513,
+    "estimation_position_rmse_m_ci95": [
+      0.5768838777166634,
+      0.592490226439702
+    ],
+    "outage_estimation_rmse_m_mean": null,
+    "outage_estimation_rmse_m_ci95": null,
+    "physical_limit_violation_pct_mean": 34.411637931034484,
+    "physical_limit_violation_pct_ci95": [
+      33.06449353448276,
+      35.92473060344828
+    ],
+    "saturation_pct_mean": 36.665948275862064,
+    "saturation_pct_ci95": [
+      35.32747844827586,
+      38.22198275862069
+    ],
+    "nis_normalized_mean_mean": 1.0026395222756894,
+    "nis_normalized_mean_ci95": [
+      0.994335264510234,
+      1.0114235188236314
+    ],
+    "nees_mean_mean": 5.043221721414989,
+    "nees_mean_ci95": [
+      4.950939476818244,
+      5.13878339829816
+    ],
+    "solver_fallback_pct_mean": 0.0,
+    "solver_fallback_pct_ci95": [
+      0.0,
+      0.0
+    ],
+    "normalized_slack_max_mean": null,
+    "normalized_slack_max_ci95": null,
+    "normalized_slack_mean_mean": null,
+    "normalized_slack_mean_ci95": null,
+    "controller_time_p50_ms_mean": 0.006095834542065859,
+    "controller_time_p50_ms_ci95": [
+      0.006062961110728793,
+      0.00613106123637408
+    ],
+    "controller_time_p95_ms_mean": 0.010298812296241517,
+    "controller_time_p95_ms_ci95": [
+      0.0097415964002721,
+      0.010920104170509136
+    ],
+    "controller_time_max_ms_mean": 0.09642124292440712,
+    "controller_time_max_ms_ci95": [
+      0.08050221475423314,
+      0.1158750174799934
+    ],
+    "deadline_miss_pct_mean": 0.0,
+    "deadline_miss_pct_ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "scenario": "nominal",
+    "estimator": "ukf",
+    "controller": "mpc",
+    "runs": 100,
+    "failed_runs": 0,
+    "completed_rate": 1.0,
+    "stayed_on_track_rate": 0.58,
+    "success_rate": 0.0,
+    "cross_track_rmse_m_mean": 1.604755804639942,
+    "cross_track_rmse_m_ci95": [
+      1.5157690684160985,
+      1.6948496930531445
+    ],
+    "cross_track_p95_m_mean": 3.584914125727033,
+    "cross_track_p95_m_ci95": [
+      3.3317346132455654,
+      3.8285078052332158
+    ],
+    "cross_track_max_m_mean": 4.978120680023153,
+    "cross_track_max_m_ci95": [
+      4.6614591667466225,
+      5.353451862581804
+    ],
+    "estimation_position_rmse_m_mean": 0.5860821784019378,
+    "estimation_position_rmse_m_ci95": [
+      0.57867627644038,
+      0.5940934199046315
+    ],
+    "outage_estimation_rmse_m_mean": null,
+    "outage_estimation_rmse_m_ci95": null,
+    "physical_limit_violation_pct_mean": 31.575431034482758,
+    "physical_limit_violation_pct_ci95": [
+      30.635721982758625,
+      32.5625
+    ],
+    "saturation_pct_mean": 34.16810344827586,
+    "saturation_pct_ci95": [
+      33.03421336206897,
+      35.23060344827586
+    ],
+    "nis_normalized_mean_mean": 1.002842820675665,
+    "nis_normalized_mean_ci95": [
+      0.99448182573781,
+      1.0113567691503416
+    ],
+    "nees_mean_mean": 5.048799429830425,
+    "nees_mean_ci95": [
+      4.957544411458833,
+      5.144251884987295
+    ],
+    "solver_fallback_pct_mean": 0.019396551724137928,
+    "solver_fallback_pct_ci95": [
+      0.008620689655172414,
+      0.03232758620689655
+    ],
+    "normalized_slack_max_mean": 0.26439018138496573,
+    "normalized_slack_max_ci95": [
+      0.22200721404404747,
+      0.31122568815717255
+    ],
+    "normalized_slack_mean_mean": 0.0009228539600765113,
+    "normalized_slack_mean_ci95": [
+      0.0006734842953803386,
+      0.00119305914407149
+    ],
+    "controller_time_p50_ms_mean": 2.9589349729940295,
+    "controller_time_p50_ms_ci95": [
+      2.920482911868021,
+      3.0185241152066737
+    ],
+    "controller_time_p95_ms_mean": 4.438935743644833,
+    "controller_time_p95_ms_ci95": [
+      4.29537488806527,
+      4.607743645153822
+    ],
+    "controller_time_max_ms_mean": 24.16426038951613,
+    "controller_time_max_ms_ci95": [
+      21.378999835025752,
+      27.30367544657201
+    ],
+    "deadline_miss_pct_mean": 0.0021551724137931034,
+    "deadline_miss_pct_ci95": [
+      0.0,
+      0.00646551724137931
+    ]
+  }
+]

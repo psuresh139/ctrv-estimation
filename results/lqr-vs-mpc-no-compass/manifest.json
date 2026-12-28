@@ -1,0 +1,113 @@
+{
+  "schema_version": 2,
+  "fingerprint": "6aae9e59683e4d501e6db47c5f6adcfa3769ae3c7a610e1cb248e29996cc8768",
+  "provenance": {
+    "source_sha256": "7afe21adc9d8105a470905bc4fb449ed9a193cf193375fb11966062a5d6ae5e0",
+    "git_commit": "74e97479d1046932536b84877330186484d0575c",
+    "git_status": "",
+    "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 11:23:37) [Clang 14.0.6 ]",
+    "platform": "macOS-15.5-arm64-arm-64bit-Mach-O",
+    "dependencies": {
+      "contourpy": "1.3.2",
+      "cycler": "0.12.1",
+      "fonttools": "4.58.5",
+      "iniconfig": "2.1.0",
+      "jinja2": "3.1.6",
+      "joblib": "1.5.1",
+      "kiwisolver": "1.4.8",
+      "markupsafe": "3.0.2",
+      "matplotlib": "3.10.0",
+      "numpy": "2.2.6",
+      "osqp": "1.0.4",
+      "packaging": "25.0",
+      "pillow": "11.2.1",
+      "pip": "25.1.1",
+      "pluggy": "1.6.0",
+      "pyparsing": "3.2.3",
+      "pytest": "8.3.4",
+      "python-dateutil": "2.9.0.post0",
+      "scipy": "1.15.3",
+      "setuptools": "80.9.0",
+      "six": "1.17.0"
+    },
+    "thread_settings": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    }
+  },
+  "configuration": {
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "scenarios": [
+      "nominal",
+      "gps_loss_5s",
+      "gps_loss_10s"
+    ],
+    "estimators": [
+      "ekf",
+      "ukf"
+    ],
+    "controllers": [
+      "lqr",
+      "mpc"
+    ],
+    "heading_sigma_deg": null,
+    "save_traces": false,
+    "mpc_config": {
+      "horizon": 20,
+      "terminal_multiplier": 10.0,
+      "rate_weights": [
+        0.5,
+        5.0
+      ],
+      "slack_quadratic": 10000.0,
+      "slack_linear": 1000.0,
+      "eps_abs": 1e-05,
+      "eps_rel": 1e-05,
+      "max_iter": 4000,
+      "actuator_tolerance": 0.0001,
+      "rho": 3.0
+    },
+    "limits": {
+      "max_speed": 15.0,
+      "max_accel": 3.0,
+      "max_braking": 5.0,
+      "max_lateral_accel": 3.0,
+      "max_yaw_rate": 0.6,
+      "max_yaw_accel": 1.5,
+      "wheelbase": 2.7,
+      "max_steering": 0.6108652381980153,
+      "max_steering_rate": 0.7853981633974483
+    }
+  },
+  "bootstrap_seed": 2026,
+  "workers": 4,
+  "reference_duration_s": 46.400000000000006,
+  "reference_arc_length_m": 374.188095668992,
+  "state": "complete",
+  "success_definition": ">=98% final progress; endpoint/cross-track <=5m; zero sampled physical violations",
+  "model_limitations": "Kinematic CTRV; linearized soft envelope constraints are not nonlinear safety guarantees.",
+  "runs": 240,
+  "execution_failures": 0
+}
