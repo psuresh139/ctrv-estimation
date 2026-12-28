@@ -20,13 +20,16 @@ arr = np.ctypeslib.ndpointer(dtype=np.float64, flags=("C_CONTIGUOUS", "ALIGNED")
 lib.ctrv_design.argtypes = [ct.c_int, arr, ct.c_double, arr, ct.c_char_p]
 lib.ctrv_simulate.argtypes = [
     ct.c_int,
+    ct.c_int,
     arr,
     arr,
     arr,
-    *([ct.c_int] * 4),
+    *([ct.c_int] * 5),
     arr,
     ct.c_char_p,
 ]
+lib.ctrv_filter.argtypes = [ct.c_int, *([arr] * 3), *([ct.c_int] * 2), arr, ct.c_char_p]
+SPEED_SD, YAW_RATE_SD = 0.1, 0.01  # match include/ctrv/core.hpp
 CASES = (
     "nominal",
     "gps_loss_10s",
@@ -51,7 +54,7 @@ def checked(x, shape):
 
 
 def route(name="slalom"):
-    if name != "slalom":
+    if name not in ("slalom", "slalom_reserve"):
         raise ValueError(f"unknown bundled route: {name}")
     return np.loadtxt(ROOT / "data" / f"{name}.csv", delimiter=",", skiprows=1)
 
@@ -65,11 +68,15 @@ def design(path, effort=1.0):
     return out
 
 
-def disturbances(n, seed, case):
-    """Body-frame normals, additive sensor errors and independent availability masks."""
+def disturbances(n, seed, case, odometry=False):
+    """Body-frame normals, additive sensor errors and independent availability masks.
+
+    odometry appends wheel-speed and gyro errors from their own stream, so the
+    first ten columns do not depend on it.
+    """
     if case not in CASES:
         raise ValueError(case)
-    a, b, c = map(np.random.default_rng, np.random.SeedSequence(seed).spawn(3))
+    a, b, c, e = map(np.random.default_rng, np.random.SeedSequence(seed).spawn(4))
     d = np.ones((n, 10))
     d[:, :5] = a.standard_normal((n, 5))
     d[:, 5:8] = b.standard_normal((n, 3)) * [1, 1, np.deg2rad(5)]
@@ -81,31 +88,47 @@ def disturbances(n, seed, case):
         d[:, 5:7] += [3, -2]
     elif case == "noise_mismatch":
         d[:, :5] *= 2
+    if odometry:
+        d = np.c_[d, e.standard_normal((n, 2)) * [SPEED_SD, YAW_RATE_SD]]
     return d
 
 
 def simulate(
-    path, gains, draws, method="ekf", gated=True, replay=False, increments=False
+    path,
+    gains,
+    draws,
+    method="ekf",
+    gated=True,
+    replay=False,
+    increments=False,
+    limited=False,
 ):
-    """Rows correspond to t=0.1,...,T. replay uses truth feedback, never the estimate."""
+    """Rows correspond to t=0.1,...,T. replay uses truth feedback, never the estimate.
+
+    draws with 12 columns add wheel-speed and gyro measurements. limited holds
+    the command inside the vehicle limits instead of only clipping the inputs.
+    """
     n = len(path) - 1
     if method not in ("ekf", "ukf") or not 0 < n <= 2**31 // 45:
         raise ValueError("invalid method or path")
     # 0 accepts all, 1 gates the joint observation, 2 always accepts heading and gates GPS.
     if gated not in (0, 1, 2):
         raise ValueError("invalid gate mode")
-    draws = checked(draws, (n, 10))
-    if not np.isin(draws[:, 8:], [0, 1]).all():
+    columns = 12 if np.shape(draws)[1:] == (12,) else 10
+    draws = checked(draws, (n, columns))
+    if not np.isin(draws[:, 8:10], [0, 1]).all():
         raise ValueError("invalid observation mask")
-    out = np.empty((n, 45))
+    out = np.empty((n, 47))
     call(
         lib.ctrv_simulate,
         n,
+        columns,
         checked(path, (n + 1, 7)),
         checked(gains, (n, 2, 5)),
         draws,
         method == "ukf",
         int(gated),
+        bool(limited),
         bool(replay),
         bool(increments),
         out,
@@ -119,5 +142,37 @@ def simulate(
         nis=out[:, 39],
         dof=out[:, 40],
         rejected=out[:, 41].astype(bool),
-        z=out[:, 42:45],
+        z=out[:, 42:47],
+    )
+
+
+def estimate(start, u, z, method="ekf", gated=True):
+    """Run one filter over recorded commands and observations, without feedback.
+
+    z has columns x, y, heading, speed and yaw rate. NaN marks a missing sensor.
+    """
+    n = len(u)
+    if method not in ("ekf", "ukf") or gated not in (0, 1, 2) or not n:
+        raise ValueError("invalid method, gate mode or length")
+    z = np.require(z, dtype=np.float64, requirements=["C", "A"])
+    pairs = np.isnan(z[:, [0, 3]]) == np.isnan(z[:, [1, 4]]) if z.shape == (n, 5) else 0
+    if not np.all(pairs) or np.isinf(z).any():
+        raise ValueError("expected five columns with paired GPS and odometry gaps")
+    out = np.empty((n, 33))
+    call(
+        lib.ctrv_filter,
+        n,
+        checked(start, (5,)),
+        checked(u, (n, 2)),
+        z,
+        method == "ukf",
+        int(gated),
+        out,
+    )
+    return dict(
+        estimate=out[:, :5],
+        p=out[:, 5:30].reshape(-1, 5, 5),
+        nis=out[:, 30],
+        dof=out[:, 31],
+        rejected=out[:, 32].astype(bool),
     )

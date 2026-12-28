@@ -60,6 +60,10 @@ def rms2(err):
     return np.sqrt(np.mean(np.sum(err**2, axis=1))) if len(err) else None
 
 
+def wheel_angle(speed, yaw_rate):
+    return np.arctan(2.7 * yaw_rate / np.maximum(0.1, speed))
+
+
 def metrics(track, trace):
     x = trace["truth"]
     e = x - trace["estimate"]
@@ -81,16 +85,26 @@ def metrics(track, trace):
     end = np.linalg.norm(x[-1, :2] - track.xy[-1])
     v, w = x[:, 2], x[:, 4]
     v0, w0 = track.path[0, [2, 4]]
-    steering = np.arctan(2.7 * np.r_[w0, w] / np.maximum(0.1, np.r_[v0, v]))
+    before_v, before_w = np.r_[v0, v[:-1]], np.r_[w0, w[:-1]]
+    steering = wheel_angle(np.r_[v0, v], np.r_[w0, w])
+    # The steering change the controller asked for, without the random kick to
+    # speed and yaw rate that the simulator adds afterwards.
+    asked = wheel_angle(before_v + 0.1 * u[:, 0], before_w + 0.1 * u[:, 1])
     lateral = abs(v * w)
     excess = np.maximum(lateral - 3, 0.0)
-    violation = (
-        (v > 15 + 1e-8)
-        | (abs(w) > 0.6 + 1e-8)
-        | (lateral > 3 + 1e-8)
-        | (abs(steering[1:]) > np.deg2rad(35) + 1e-8)
-        | (abs(np.diff(steering)) / 0.1 > np.deg2rad(45) + 1e-8)
+    over = dict(
+        speed=v > 15 + 1e-8,
+        yaw_rate=abs(w) > 0.6 + 1e-8,
+        lateral=lateral > 3 + 1e-8,
+        steering=abs(steering[1:]) > np.deg2rad(35) + 1e-8,
     )
+    state = np.any(list(over.values()), axis=0)
+    over["steering_rate"] = abs(np.diff(steering)) / 0.1 > np.deg2rad(45) + 1e-8
+    over["commanded_steering_rate"] = (
+        abs(asked - steering[:-1]) / 0.1 > np.deg2rad(45) + 1e-8
+    )
+    violation = state | over["steering_rate"]
+    commanded = state | over["commanded_steering_rate"]
     done = progress[-1] >= 0.98 and end <= 5
     # Missing samples interrupt a run of rejected GPS measurements.
     breaks = np.flatnonzero(np.r_[True, ~(gps & trace["rejected"]), True])
@@ -113,7 +127,10 @@ def metrics(track, trace):
         completed=int(done),
         on_track=int(max(cross) <= 5),
         strict=int(done and max(cross) <= 5 and not violation.any()),
+        strict_commanded=int(done and max(cross) <= 5 and not commanded.any()),
         violation_pct=100 * violation.mean(),
+        commanded_violation_pct=100 * commanded.mean(),
+        **{f"{k}_violation_pct": 100 * x.mean() for k, x in over.items()},
         lateral_excess_integral_mps=0.1 * sum(excess),
         lateral_peak_mps2=max(lateral),
         clipped_pct=100 * (abs(u - trace["raw"]) > 1e-10).any(axis=1).mean(),
@@ -123,8 +140,8 @@ def metrics(track, trace):
 
 
 def block(job):
-    track, case, seed, split = job
-    d = lab.disturbances(len(track.path) - 1, seed, case)
+    track, case, seed, split, limited = job
+    d = lab.disturbances(len(track.path) - 1, seed, case, odometry=limited)
     rows = []
     fixed = None
     for mode in ("replay", "feedback"):
@@ -144,7 +161,13 @@ def block(job):
                 )
                 try:
                     trace = lab.simulate(
-                        track.path, track.gains[effort], d, method, gate, replay
+                        track.path,
+                        track.gains[effort],
+                        d,
+                        method,
+                        gate,
+                        replay,
+                        limited=limited,
                     )
                     if replay:
                         if fixed is None:
@@ -192,7 +215,7 @@ def summarize(rows, folder):
                 **means,
                 run_p95_cross_rmse_m=np.percentile(
                     [r["cross_rmse_m"] for r in values], 95
-                )
+                ),
             )
         )
         route, case, mode, method, g, r = key
@@ -210,6 +233,7 @@ def summarize(rows, folder):
                             "cross_rmse_m",
                             "completed",
                             "violation_pct",
+                            "commanded_violation_pct",
                             "max_gps_rejection_s",
                         ]
                     ),
@@ -233,6 +257,7 @@ def summarize(rows, folder):
                     [
                         "cross_rmse_m",
                         "violation_pct",
+                        "commanded_violation_pct",
                         "completed",
                         "lateral_excess_integral_mps",
                         "clipped_pct",
@@ -248,7 +273,12 @@ def summarize(rows, folder):
                     (
                         ["position_rmse_m", "outage_rmse_m"]
                         if mode == "replay"
-                        else ["cross_rmse_m", "completed", "violation_pct"]
+                        else [
+                            "cross_rmse_m",
+                            "completed",
+                            "violation_pct",
+                            "commanded_violation_pct",
+                        ]
                     ),
                 )
             )
@@ -268,7 +298,7 @@ def summarize(rows, folder):
                         n=len(diff),
                         delta=diff.mean(),
                         lo95=lo,
-                        hi95=hi
+                        hi95=hi,
                     )
                 )
     write_csv(folder / "summary.csv", summaries)
@@ -286,6 +316,11 @@ def main():
         action="store_true",
         help="compare joint gating to trusted compass + conditional GPS gate",
     )
+    cli.add_argument(
+        "--baseline",
+        action="store_true",
+        help="original route and sensors, with inputs clipped but no limit handling",
+    )
     args = cli.parse_args()
     if min(args.seeds, args.workers) < 1 or args.start < 0:
         cli.error("positive counts and nonnegative seeds required")
@@ -299,6 +334,7 @@ def main():
     ] + [lab.ROOT / "CMakeLists.txt"]
     meta = dict(
         split=args.split,
+        baseline=args.baseline,
         start=args.start,
         seeds=args.seeds,
         workers=args.workers,
@@ -314,8 +350,8 @@ def main():
     )
     start = perf_counter()
     jobs = [
-        (t, c, s, args.split)
-        for t in (Track("slalom"),)
+        (t, c, s, args.split, not args.baseline)
+        for t in (Track("slalom" if args.baseline else "slalom_reserve"),)
         for c in lab.CASES
         for s in range(args.start, args.start + args.seeds)
     ]
