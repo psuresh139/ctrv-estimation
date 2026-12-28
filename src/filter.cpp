@@ -18,6 +18,28 @@ Cov stabilize(const Cov &m) {
   return eig.eigenvectors() * eig.eigenvalues().cwiseMax(floor).asDiagonal() *
          eig.eigenvectors().transpose();
 }
+Innovation correct(Belief &b, const Eigen::MatrixXd &h,
+                   const Eigen::MatrixXd &r, const Eigen::VectorXd &residual,
+                   bool gated) {
+  const int m = int(residual.size());
+  const Eigen::MatrixXd ph = b.p * h.transpose();
+  Eigen::LLT<Eigen::MatrixXd> solve(h * ph + r);
+  if (solve.info() != Eigen::Success)
+    throw std::runtime_error("innovation covariance failed");
+  double nis = residual.dot(solve.solve(residual));
+  if (!std::isfinite(nis))
+    throw std::runtime_error("nonfinite innovation");
+  constexpr double critical[] = {0, 6.6348966010212145, 9.21034037197618,
+                                 11.344866730144373};
+  if (gated && nis > critical[m])
+    return {nis, m, true};
+  const Eigen::MatrixXd k = solve.solve(ph.transpose()).transpose();
+  b.x += k * residual;
+  b.x[3] = wrap(b.x[3]);
+  const Cov ikh = Cov::Identity() - k * h;
+  b.p = stabilize(ikh * b.p * ikh.transpose() + k * r * k.transpose());
+  return {nis, m, false};
+}
 } // namespace
 Belief initial(const State &x) {
   State mean = x + State(2, 2, .5, .1, .05);
@@ -78,22 +100,14 @@ Innovation update(Belief &b, const Observation &obs, bool gated) {
     r(m - 1, m - 1) = heading_sd * heading_sd;
     residual[m - 1] = wrap(obs.z[2] - b.x[3]);
   }
-  const Eigen::MatrixXd ph = b.p * h.transpose();
-  Eigen::LLT<Eigen::MatrixXd> solve(h * ph + r);
-  if (solve.info() != Eigen::Success)
-    throw std::runtime_error("innovation covariance failed");
-  double nis = residual.dot(solve.solve(residual));
-  if (!std::isfinite(nis))
-    throw std::runtime_error("nonfinite innovation");
-  constexpr double critical[] = {0, 6.6348966010212145, 9.21034037197618,
-                                 11.344866730144373};
-  if (gated && nis > critical[m])
-    return {nis, m, true};
-  const Eigen::MatrixXd k = solve.solve(ph.transpose()).transpose();
-  b.x += k * residual;
-  b.x[3] = wrap(b.x[3]);
-  const Cov ikh = Cov::Identity() - k * h;
-  b.p = stabilize(ikh * b.p * ikh.transpose() + k * r * k.transpose());
-  return {nis, m, false};
+  return correct(b, h, r, residual, gated);
+}
+void update_odometry(Belief &b, const Eigen::Vector2d &z) {
+  Eigen::MatrixXd h = Eigen::MatrixXd::Zero(2, 5);
+  h(0, 2) = h(1, 4) = 1;
+  const Eigen::MatrixXd r =
+      Eigen::Vector2d(speed_sd * speed_sd, yaw_rate_sd * yaw_rate_sd)
+          .asDiagonal();
+  correct(b, h, r, z - Eigen::Vector2d(b.x[2], b.x[4]), false);
 }
 } // namespace ctrv
