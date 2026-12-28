@@ -13,5 +13,5 @@ COPY python/ python/
 COPY tests/ tests/
 COPY data/ data/
 COPY examples/ examples/
-RUN cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build --parallel 2 && ctest --test-dir build --output-on-failure && python -B tests/invariants.py && python -B tests/gates.py
+RUN cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build --parallel 2 && ctest --test-dir build --output-on-failure && python -B tests/invariants.py && python -B tests/gates.py && python -B tests/parity.py && python -B tests/limits.py
 CMD ["python", "-B", "examples/gps_outage.py", "/output"]
