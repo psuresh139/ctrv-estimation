@@ -2,6 +2,12 @@
 
 A CPU benchmark for tracking through simulated sensor outages. The C++17 core runs constant-turn-rate dynamics, EKF and UKF state estimation, and a finite-horizon LTV-LQR controller. A checked NumPy interface generates seeded faults, runs closed-loop scenarios, and scores estimation and tracking separately.
 
+[![Two simulated cars recovering after GPS returns, seen from matched chase cameras](docs/media/gps-recovery-chase.gif)](docs/gps-recovery.md)
+
+*Two research controllers replay the same GPS outage. Of eight validation pairs, this one has the largest gap in time spent off the route. It comes from the eight-state Python study on the `archive/ctrv-lab` branch, not from the C++ example below. [Watch both clips and see all eight pairs](docs/gps-recovery.md).*
+
+## GPS outage in the C++ benchmark
+
 ![Native C++ closed-loop slalom with a simulated GPS outage](docs/gps-outage.png)
 
 [View both GPS-outage demos and the metric comparison](docs/gps-outage.md). Start here to see where estimation error and route tracking differ.
