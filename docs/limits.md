@@ -46,7 +46,7 @@ The original columns are unchanged: `violation_pct` and `strict` still count eve
 
 ## What still does not work
 
-- **Doubled disturbances.** The limited car almost always leaves the route. One typical kick is then larger than the steering is allowed to undo in one step. Without the limiter the same car finishes about 85% of the time, by breaking the limits.
+- **Doubled disturbances.** The limited car almost always leaves the route. One typical kick is then larger than the steering is allowed to undo in one step. Without the limiter the same car finishes about 85% of the time, by breaking the limits. In an earlier Python study, [MPC finished this case more often than LQR](python-mpc-study.md), also while breaking them.
 - **The limiter costs a few runs.** About 1.3% of fault-free runs do not finish. Without the limiter, none of the 400 tested failed.
 - **The added sensors are idealized.** They are unbiased and never drop out. In 150 fault-free runs, small constant errors (0.15 m/s and 0.01 rad/s) left 98% finishing. At twice the speed error and three times the yaw-rate error, only 27% finished, because the filter does not estimate sensor bias.
 
