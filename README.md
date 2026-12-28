@@ -50,4 +50,4 @@ The benchmark uses paired draws in six synthetic conditions. It writes to a new 
 
 State is x, y, speed, heading and yaw rate. Inputs are longitudinal and yaw acceleration. Use the typed C++ interface in `include/ctrv/core.hpp` or the validating Python wrapper. The C bridge is internal.
 
-This is a simulation benchmark. The displayed trajectory pair is illustrative. See [research evidence and limits](docs/research-evidence.md) for archived results and open issues.
+This is a simulation benchmark. The displayed trajectory pair is illustrative. The controller clips its two inputs but does not enforce the lateral acceleration, yaw rate or steering limits that the benchmark scores, so no closed-loop run currently passes the strict check, even without faults. See [research evidence and limits](docs/research-evidence.md) for archived results and open issues.
